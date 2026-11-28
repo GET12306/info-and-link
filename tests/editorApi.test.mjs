@@ -139,6 +139,37 @@ test("resource navigation includes the first date from a separate activity sched
   assert.equal(result.body.activityReferences[0].category, "Program")
 })
 
+test("the cast editor can resolve both references and refuses to orphan saved entries", async t => {
+  const { directory, parentPath, request } = await childScheduleFixture(t)
+  const performerPath = path.join(directory, "performers.yaml")
+  const castPath = path.join(directory, "activity-casts.yaml")
+  const performer = { id: "example-performer", name: "Example performer" }
+  const performerSource = JSON.stringify([performer])
+  await writeFile(performerPath, performerSource)
+  await writeFile(castPath, "[]\n")
+
+  const castApi = "/__activity-editor/data/activity-casts"
+  const performerApi = "/__activity-editor/data/performers"
+  const initial = await request("GET", undefined, castApi)
+  assert.equal(initial.status, 200)
+  assert.deepEqual(initial.body.performerReferences, [performer])
+  assert.equal(initial.body.activityReferences[0].id, base.id)
+  const cast = { activityId: base.id, coverage: "partial", sourceUrl: "https://example.com/cast", members: [{ performerId: "unknown" }] }
+  assert.equal((await request("PUT", { entries: [cast], revision: initial.body.revision }, castApi)).status, 422)
+  assert.equal(await readFile(castPath, "utf8"), "[]\n")
+  cast.members[0].performerId = performer.id
+  const saved = await request("PUT", { entries: [cast], revision: initial.body.revision }, castApi)
+  assert.equal(saved.status, 200)
+
+  const performers = await request("GET", undefined, performerApi)
+  const activities = await request("GET")
+  const parentSource = await readFile(parentPath, "utf8")
+  assert.equal((await request("PUT", { entries: [], revision: performers.body.revision }, performerApi)).status, 422)
+  assert.equal((await request("PUT", { activities: [], revision: activities.body.revision })).status, 422)
+  assert.equal(await readFile(performerPath, "utf8"), performerSource)
+  assert.equal(await readFile(parentPath, "utf8"), parentSource)
+})
+
 test("the activity API reads and saves common performances in their child YAML without duplicating them", async t => {
   const { parentPath, childPath, request } = await childScheduleFixture(t)
   const initialParent = await readFile(parentPath, "utf8")

@@ -10,6 +10,8 @@ import { useEditorAutoRefresh, useUnsavedChanges } from "./useEditorAutoRefresh"
 import { EMPTY_LOCALIZED_TEXT, setOptional, type EditorActivity } from "./activityEditorValues"
 import { LocalizedEditor, ScalarField, VenueEditor } from "./ActivityEditorFields"
 import { PerformanceEditor, RecurrenceEditor } from "./ActivityScheduleEditor"
+import { FieldEditor } from "./ResourceEditorApp"
+import { ACTIVITY_SOURCE_FIELD } from "./resourceEditorSchema"
 import { TicketEditor } from "./ActivityTicketEditor"
 import { ACTIVITY_CATEGORY_ORDER, type ActivityCategory } from "../config/activityCategories"
 import { activityDateLabel, activityReference, activitySearchText, compareEditorActivities } from "./activityNavigation"
@@ -306,6 +308,8 @@ export default function ActivityEditorApp({ active = true }: { active?: boolean 
                   />
                   <LocalizedEditor label="venueNote" value={selectedActivity.venueNote} onChange={(value) => updateLocalized("venueNote", value)} />
                   <LocalizedEditor label="description" value={selectedActivity.description} multiline onChange={(value) => updateLocalized("description", value)} />
+                  <FieldEditor key={selectedId} field={ACTIVITY_SOURCE_FIELD} path="" record={selectedActivity}
+                    onChange={record => updateSelected(record as EditorActivity)} />
                 </section>
               ))}
 

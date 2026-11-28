@@ -851,8 +851,15 @@
   category: "Live"
   scheduleLabel: |
     2026.07.18-19
-  startDate: "2026-07-18"
-  endDate: "2026-07-19"
+  performances:
+    - startAt: "2026-07-18T18:00"
+      label: { ja: "DAY1", en: "Day 1" }
+      milestones:
+        - { kind: "doors", at: "16:30" }
+    - startAt: "2026-07-19T18:00"
+      label: { ja: "DAY2", en: "Day 2" }
+      milestones:
+        - { kind: "doors", at: "16:30" }
   title:
     ja: "MyGO!!!!! 9th LIVE「つなぎ目の向こうに」"
     en: "MyGO!!!!! 9th LIVE 「Beyond the Seam」"
@@ -1328,8 +1335,34 @@
 - id: "2025-assault-lily-shinsetsu-odaiba"
   category: "Stage"
   scheduleLabel: "2025.09.20-25"
-  startDate: "2025-09-20"
-  endDate: "2025-09-25"
+  performances:
+    - startAt: "2025-09-20T13:00"
+      milestones:
+        - { kind: "doors", at: "12:15" }
+    - startAt: "2025-09-20T18:00"
+      milestones:
+        - { kind: "doors", at: "17:15" }
+    - startAt: "2025-09-21T13:00"
+      milestones:
+        - { kind: "doors", at: "12:15" }
+    - startAt: "2025-09-21T18:00"
+      milestones:
+        - { kind: "doors", at: "17:15" }
+    - startAt: "2025-09-22T18:30"
+      milestones:
+        - { kind: "doors", at: "17:45" }
+    - startAt: "2025-09-23T13:00"
+      milestones:
+        - { kind: "doors", at: "12:15" }
+    - startAt: "2025-09-23T18:00"
+      milestones:
+        - { kind: "doors", at: "17:15" }
+    - startAt: "2025-09-24T18:30"
+      milestones:
+        - { kind: "doors", at: "17:45" }
+    - startAt: "2025-09-25T12:00"
+      milestones:
+        - { kind: "doors", at: "11:15" }
   title:
     ja: "舞台「アサルトリリィ」-眞說・御台場迎撃戦-"
     en: "Assault Lily: The True Story of the Odaiba Counteroffensive"
@@ -1896,6 +1929,8 @@
   scheduleLabel: "2025.12.06 18:00"
   performances:
     - startAt: "2025-12-06T18:00"
+      milestones:
+        - { kind: "doors", at: "16:30" }
   title:
     ja: "MyGO!!!!! 8th LIVE「想いのかたちが積もるとき」"
     en: "MyGO!!!!! 8th LIVE: When the Shapes of Our Feelings Accumulate"
@@ -1997,11 +2032,15 @@
   category: "Live"
   scheduleLabel: "2025.04.26-27"
   performances:
-    - occursOn: "2025-04-26"
+    - startAt: "2025-04-26T18:00"
+      milestones:
+        - { kind: "doors", at: "16:30" }
       label:
         ja: "DAY1"
         en: "Day 1"
-    - occursOn: "2025-04-27"
+    - startAt: "2025-04-27T16:30"
+      milestones:
+        - { kind: "doors", at: "15:00" }
       label:
         ja: "DAY2"
         en: "Day 2"
@@ -2180,11 +2219,15 @@
   category: "Live"
   scheduleLabel: "2024.07.27-28"
   performances:
-    - occursOn: "2024-07-27"
+    - startAt: "2024-07-27T18:00"
+      milestones:
+        - { kind: "doors", at: "17:00" }
       label:
         ja: "DAY1"
         en: "Day 1"
-    - occursOn: "2024-07-28"
+    - startAt: "2024-07-28T17:00"
+      milestones:
+        - { kind: "doors", at: "16:00" }
       label:
         ja: "DAY2"
         en: "Day 2"
@@ -3050,11 +3093,16 @@
   performances:
     - startAt: "2025-12-24T18:30"
       endAt: "2025-12-24T22:30"
+      milestones:
+        - { kind: "doors", at: "17:30" }
   title:
     ja: "MyGO!!!!!×Ave Mujica「わかれ道の、その先へ」LIVE FILM クリスマス轟音上映会"
     en: "MyGO!!!!! x Ave Mujica 'Wakaremichi no, Sono Saki e' Live Film Christmas Screening"
   venueIds: [ "hikosen-theater" ]
-  link: "https://www.eventernote.com/events/454540"
+  link: "https://hikosen-theater.com/2025%E5%B9%B412%E6%9C%88/24-2.html"
+  sources:
+    - url: "https://www.eventernote.com/events/454540"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2025-nijigasaki-final-chapter-2-stage-greetings"
   category: "Event"
@@ -3073,7 +3121,10 @@
     ja: "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第2章』京都・大阪舞台挨拶"
     en: "Love Live! Nijigasaki Final Chapter Part 2 Kyoto/Osaka Stage Greetings"
   venueIds: [ "movix-kyoto", "namba-parks-cinema" ]
-  link: "https://www.eventernote.com/events/446637"
+  link: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter2/detail.php?p=01_5355"
+  sources:
+    - url: "https://www.eventernote.com/events/446637"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2025-assault-lily-shinsetsu-talk-event"
   category: "Event"
@@ -3085,7 +3136,10 @@
     ja: "舞台『アサルトリリィ』-眞說・御台場迎撃戦- トークイベント"
     en: "Assault Lily: The True Story of the Odaiba Counteroffensive Talk Event"
   venueIds: [ "theatre-1010" ]
-  link: "https://www.eventernote.com/events/439275"
+  link: "https://assaultlily-stage.jp/2509stage/"
+  sources:
+    - url: "https://www.eventernote.com/events/439275"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2025-eternalize-love-release-event-osaka"
   category: "Event"
@@ -3097,7 +3151,10 @@
     ja: "『Eternalize Love!!』発売記念イベント 大阪"
     en: "'Eternalize Love!!' Release Event in Osaka"
   venueIds: [ "abeno-qs-mall-sky-court" ]
-  link: "https://www.eventernote.com/events/421414"
+  link: "https://lantis.jp/topics/event/5308/"
+  sources:
+    - url: "https://www.eventernote.com/events/421414"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2025-animejapan-nijigasaki-news-stage"
   category: "Event"
@@ -3109,7 +3166,10 @@
     ja: "AnimeJapan 2025『虹ヶ咲学園スクールアイドル同好会 最新情報発表会』"
     en: "AnimeJapan 2025: Nijigasaki High School Idol Club News Presentation"
   venueIds: [ "tokyo-big-sight" ]
-  link: "https://www.eventernote.com/events/413066"
+  link: "https://anime-japan.jp/2025/stage/green/"
+  sources:
+    - url: "https://www.eventernote.com/events/413066"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2025-chikanaso-after-school-talk-23"
   category: "Event"
@@ -3169,11 +3229,16 @@
   performances:
     - startAt: "2024-11-10T13:00"
       endAt: "2024-11-10T15:00"
+      milestones:
+        - { kind: "doors", at: "12:30" }
   title:
     ja: "AK-GARDEN【26】アサルトリリィ基調講演 ALPC24"
     en: "AK-GARDEN 26 Assault Lily Keynote ALPC24"
   venueIds: [ "tokyo-trade-center-hamamatsucho" ]
-  link: "https://www.eventernote.com/events/396898"
+  link: "https://assaultlily-stage.jp/cat_event/385/"
+  sources:
+    - url: "https://www.eventernote.com/events/396898"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2024-mygo-movie-part-2-stage-greetings"
   category: "Event"
@@ -3187,7 +3252,10 @@
     ja: "劇場版『BanG Dream! It's MyGO!!!!! 後編』公開記念舞台挨拶"
     en: "BanG Dream! It's MyGO!!!!! Movie Part 2 Opening Stage Greetings"
   venueIds: [ "grand-cinema-sunshine" ]
-  link: "https://www.eventernote.com/events/398023"
+  link: "https://mygo-movie.bang-dream.com/event/"
+  sources:
+    - url: "https://www.eventernote.com/events/398023"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2024-voice-plus-vol-8-handover-events"
   category: "Event"
@@ -3357,11 +3425,16 @@
   performances:
     - startAt: "2024-06-16T13:00"
       endAt: "2024-06-16T15:00"
+      milestones:
+        - { kind: "doors", at: "12:30" }
   title:
     ja: "AK-GARDEN25トークショー『第2回東京圏防衛構想会議』"
     en: "AK-GARDEN 25 Talk Show: 2nd Tokyo Area Defense Planning Conference"
   venueIds: [ "tokyo-trade-center-hamamatsucho" ]
-  link: "https://www.eventernote.com/events/380244"
+  link: "https://assaultlily-stage.jp/cat_event/354/"
+  sources:
+    - url: "https://www.eventernote.com/events/380244"
+      label: { ja: "Eventernote（旧参照先）", en: "Eventernote (previous reference)" }
 
 - id: "2024-coco-birthday-live-im-here"
   category: "Live"

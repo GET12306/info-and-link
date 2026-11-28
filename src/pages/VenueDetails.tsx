@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react"
-import { useParams } from "react-router-dom"
+import { useMemo, useState, type ReactNode } from "react"
+import { Link, useLocation, useParams } from "react-router-dom"
 import { Building2, Check, Copy, ExternalLink, MapPinned, Train, Users } from "lucide-react"
 import ExternalAnchor from "../components/ExternalAnchor"
 import { PageHeader, PageLayout } from "../components/PageLayout"
@@ -11,6 +11,12 @@ import {
   getVenueNavigationText,
 } from "../data/venues"
 import type { Language, LocalizedText, Venue } from "../types"
+import { ACTIVITIES_BY_VENUE } from "../data/activityVenues"
+import { CatalogGrid } from "../components/ArchiveCatalog"
+import ActivityIndexEntry from "../components/ActivityIndexEntry"
+import { sortActivityRecords } from "../utils/activityIndex"
+import useJapanNow from "../hooks/useJapanNow"
+import { TRANSLATIONS } from "../i18n"
 
 function localize(value: LocalizedText | undefined, lang: Language) {
   return value?.[lang] || value?.ja || value?.en || ""
@@ -65,7 +71,11 @@ function DetailCard({ icon: Icon, title, children }: {
 export default function VenueDetails({ lang }: { lang: Language }) {
   const { venueId = "" } = useParams()
   const venue = getVenue(venueId)
+  const now = useJapanNow()
+  const t = TRANSLATIONS[lang]
+  const fromDirectory = (useLocation().state as { fromVenueArchive?: boolean } | null)?.fromVenueArchive
   const [copied, setCopied] = useState<"name" | "address" | null>(null)
+  const records = useMemo(() => sortActivityRecords(ACTIVITIES_BY_VENUE.get(venueId) ?? [], activity => activity), [venueId])
 
   if (!venue) {
     return (
@@ -93,7 +103,8 @@ export default function VenueDetails({ lang }: { lang: Language }) {
       <PageHeader
         title={getVenueName(venue, lang)}
         subtitle={venue.formalName ? localize(venue.formalName, lang) : undefined}
-        backLink={{ to: "/activities", label: lang === "ja" ? "活動情報へ戻る" : "Back to events" }}
+        backLink={fromDirectory ? { to: "/museum/venues", label: t.venue_archive }
+          : { to: "/activities", label: lang === "ja" ? "活動情報へ戻る" : "Back to events" }}
       >
         {venue.status && (
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -128,6 +139,16 @@ export default function VenueDetails({ lang }: { lang: Language }) {
             </ExternalAnchor>
           </div>
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-serif">{t.venue_activity_records}</h2>
+          {!fromDirectory && <Link to="/museum/venues" className="text-xs text-coco-ink/60 hover:text-coco-accent">{t.venue_archive}</Link>}
+        </div>
+        {records.length > 0 ? <CatalogGrid>
+          {records.map(activity => <ActivityIndexEntry key={activity.id} activity={activity} lang={lang} now={now} />)}
+        </CatalogGrid> : <p className="text-sm text-coco-ink/60">{t.museum_search_no_results}</p>}
       </section>
 
       <div className="grid gap-4 md:grid-cols-2">

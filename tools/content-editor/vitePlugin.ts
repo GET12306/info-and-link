@@ -11,6 +11,7 @@ import { RESOURCE_DOCUMENT_KEYS, type ResourceDocumentKey } from "../../src/edit
 import { activityReference } from "../../src/editor/activityNavigation"
 import { validateResourceDocument } from "../../src/editor/resourceValidation"
 import { validateVenues } from "../../src/editor/venueValidation"
+import { isRecord } from "../../src/utils/contentValidation"
 
 import { replaceFile, withFileWrite } from "./fileWrites"
 import { readActivityDocuments, serializeActivityDocuments, writeActivityDocuments } from "./activityDocuments"
@@ -20,6 +21,24 @@ const VENUE_API_PATH = "/__activity-editor/venues"
 const RESOURCE_API_PREFIX = "/__activity-editor/data/"
 const MAX_REQUEST_BYTES = 2 * 1024 * 1024
 const DATA_UPDATED_EVENT = "content-editor:data-updated"
+
+function recordIds(entries: unknown[]) {
+  return new Set(entries.flatMap(entry => isRecord(entry) && typeof entry.id === "string" ? [entry.id] : []))
+}
+
+async function readPerformerRecords(dataDirectory: string) {
+  const source = await readFile(path.join(dataDirectory, "performers.yaml"), "utf8")
+  return parseListDocument(source).activities
+}
+
+async function readCastRecords(dataDirectory: string) {
+  const file = path.join(dataDirectory, "activity-casts.yaml")
+  const source = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return "[]"
+    throw error
+  })
+  return parseListDocument(source).activities
+}
 
 function revisionFor(source: string) {
   return createHash("sha256").update(source).digest("hex")
@@ -103,6 +122,7 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
         const isActivity = requestUrl.pathname === API_PATH
         const isVenue = requestUrl.pathname === VENUE_API_PATH
         const documentKey = resourceKey as ResourceDocumentKey | null
+        const referencesActivities = documentKey === "activity-resources" || documentKey === "activity-casts"
         const currentPath = isActivity
           ? dataPath
           : isVenue ? venuePath : path.join(dataDirectory, `${documentKey}.yaml`)
@@ -139,8 +159,11 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               revision: revisionFor(source),
               modifiedAt: fileStat.mtime.toISOString(),
               path: `src/data/${filename}`,
-              ...(documentKey === "activity-resources" ? {
+              ...(referencesActivities ? {
                 activityReferences: (await readActivityDocuments(dataDirectory)).activities.map(activityReference),
+              } : {}),
+              ...(documentKey === "activity-casts" ? {
+                performerReferences: await readPerformerRecords(dataDirectory),
               } : {}),
             })
           }
@@ -170,6 +193,15 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               if (issues.some(issue => issue.severity === "error")) {
                 return sendJson(response, 422, { error: "数据校验失败", issues })
               }
+              const nextIds = recordIds(entries)
+              const originalIds = recordIds(snapshot.activities)
+              const castIssues = (await readCastRecords(dataDirectory)).flatMap((entry, index) => {
+                const id = isRecord(entry) ? entry.activityId : undefined
+                return typeof id === "string" && originalIds.has(id) && !nextIds.has(id)
+                  ? [{ path: `activity-casts[${index}].activityId`, message: `活动 ${id} 仍有关联出演名单` }]
+                  : []
+              })
+              if (castIssues.length) return sendJson(response, 422, { error: "请先解除出演名单的关联", issues: castIssues })
               const serialized = serializeActivityDocuments(snapshot, entries as Activity[])
               const verificationIssues = validateActivities(serialized.activities, venueIds)
               if (verificationIssues.some(issue => issue.severity === "error")) {
@@ -180,12 +212,19 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               return sendJson(response, 200, { revision: saved.revision, modifiedAt: saved.modifiedAt, issues })
             })
 
-            return await withFileWrite(currentPath, async () => {
-              const references = documentKey === "activity-resources"
+            const managesCastReferences = documentKey === "activity-casts" || documentKey === "performers"
+            return await withFileWrite(managesCastReferences ? dataPath : currentPath, async () => {
+              const references = referencesActivities
                 ? new Map((await readActivityDocuments(dataDirectory)).activities.map(item => [item.id, activityReference(item)]))
                 : undefined
               const activityIds = references ? new Set(references.keys()) : undefined
-              const issues = isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references)
+              const performerIds = documentKey === "activity-casts"
+                ? recordIds(await readPerformerRecords(dataDirectory))
+                : undefined
+              const issues = isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references, performerIds)
+              if (documentKey === "performers") {
+                issues.push(...validateResourceDocument("activity-casts", await readCastRecords(dataDirectory), undefined, undefined, recordIds(entries)))
+              }
               const errors = isVenue
                 ? issues.filter((issue) => "severity" in issue && issue.severity === "error")
                 : issues
@@ -206,7 +245,7 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               const verification = isVenue
                 ? parseVenueDocument(nextSource).venues
                 : parseListDocument(nextSource).activities
-              const verificationIssues = isVenue ? validateVenues(verification) : validateResourceDocument(documentKey!, verification, activityIds, references)
+              const verificationIssues = isVenue ? validateVenues(verification) : validateResourceDocument(documentKey!, verification, activityIds, references, performerIds)
               const verificationErrors = isVenue
                 ? verificationIssues.filter((issue) => "severity" in issue && issue.severity === "error")
                 : verificationIssues

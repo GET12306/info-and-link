@@ -1,11 +1,13 @@
 import { isRecord, isNonempty, isHttpUrl, isCalendarDate } from "../utils/contentValidation"
-import { RESOURCE_EDITOR_DOCUMENTS, RESOURCE_LINK_FIELDS, type EditorField, type ResourceDocumentKey } from "./resourceEditorSchema"
+import { ACTIVITY_SOURCE_FIELD, RESOURCE_EDITOR_DOCUMENTS, RESOURCE_LINK_FIELDS, type EditorField, type ResourceDocumentKey } from "./resourceEditorSchema"
 import type { ActivityReference } from "./resourceEditorSchema"
 
 export interface ResourceValidationIssue {
   path: string
   message: string
 }
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 function validateField(value: unknown, field: EditorField, path: string, issues: ResourceValidationIssue[]) {
   if (value === undefined || value === null) {
@@ -101,11 +103,18 @@ function validateField(value: unknown, field: EditorField, path: string, issues:
   }
 }
 
+export function validateActivitySources(value: unknown, path: string) {
+  const issues: ResourceValidationIssue[] = []
+  validateField(value, ACTIVITY_SOURCE_FIELD, path, issues)
+  return issues
+}
+
 export function validateResourceDocument(
   key: ResourceDocumentKey,
   value: unknown,
   activityIds?: ReadonlySet<string>,
-  activityReferences?: ReadonlyMap<string, ActivityReference>
+  activityReferences?: ReadonlyMap<string, ActivityReference>,
+  performerIds?: ReadonlySet<string>
 ): ResourceValidationIssue[] {
   const issues: ResourceValidationIssue[] = []
   if (!Array.isArray(value)) return [{ path: key, message: "顶层必须是列表" }]
@@ -119,7 +128,7 @@ export function validateResourceDocument(
       validateField(field.kind === "resourceTarget" ? entry : entry[field.key], field,
         field.kind === "resourceTarget" ? path : `${path}.${field.key}`, issues)
     }
-    if (key === "activity-resources" && activityIds && isNonempty(entry.activityId) && !activityIds.has(entry.activityId)) {
+    if ((key === "activity-resources" || key === "activity-casts") && activityIds && isNonempty(entry.activityId) && !activityIds.has(entry.activityId)) {
       issues.push({ path: `${path}.activityId`, message: "activities.yaml 中找不到这个 id" })
     }
     if (key === "activity-resources" && entry.performance !== undefined && activityReferences &&
@@ -132,9 +141,29 @@ export function validateResourceDocument(
     if (key === "activity-resources" && entry.url !== undefined) {
       issues.push({ path: `${path}.url`, message: "链接应作为带 date 的对象填写在 links[] 中" })
     }
-    if ((key === "magazines" || key === "daily-posts" || key === "archived-accounts") && isNonempty(entry.id)) {
+    if (key === "performers" && (!isNonempty(entry.id) || !SLUG.test(entry.id))) {
+      issues.push({ path: `${path}.id`, message: "ID 只能使用小写字母、数字和单个连字符" })
+    }
+    if ((key === "magazines" || key === "daily-posts" || key === "archived-accounts" || key === "performers") && isNonempty(entry.id)) {
       if (uniqueIds.has(entry.id)) issues.push({ path: `${path}.id`, message: "id 不能重复" })
       uniqueIds.add(entry.id)
+    }
+    if (key === "activity-casts") {
+      if (isNonempty(entry.activityId)) {
+        if (!SLUG.test(entry.activityId)) issues.push({ path: `${path}.activityId`, message: "活动 ID 格式无效" })
+        if (uniqueIds.has(entry.activityId)) issues.push({ path: `${path}.activityId`, message: "同一活动只能有一份名单" })
+        uniqueIds.add(entry.activityId)
+      }
+      const members = new Set<string>()
+      if (Array.isArray(entry.members)) entry.members.forEach((member, memberIndex) => {
+        if (!isRecord(member) || !isNonempty(member.performerId)) return
+        const memberPath = `${path}.members[${memberIndex}].performerId`
+        if (!SLUG.test(member.performerId) || (performerIds && !performerIds.has(member.performerId))) {
+          issues.push({ path: memberPath, message: "请使用 performers.yaml 中已登记的 ID" })
+        }
+        if (members.has(member.performerId)) issues.push({ path: memberPath, message: "同一名单不能重复收录一人" })
+        members.add(member.performerId)
+      })
     }
   })
   return issues

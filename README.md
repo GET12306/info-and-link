@@ -183,6 +183,7 @@ Required fields:
 - `timeZone`: optional IANA time zone for all machine-readable activity and recurrence times. Omit it to author in `Asia/Tokyo` (UTC+9), even when an event takes place in Hong Kong or Taiwan. Set `Asia/Hong_Kong` or `Asia/Taipei` only when the source schedule is actually published in that local time.
 - `title.ja` and `title.en`: bilingual title.
 - `link`: source or official activity information URL.
+- `sources`: optional reference links with `url` and `label` (plain text or ja/en). When replacing an Eventernote URL in `link` with the verified official event page, retain the old reference here.
 
 Recommended fields:
 
@@ -195,6 +196,39 @@ Recommended fields:
 - `recurrence`: marks an ongoing program and describes its schedule. Use `type: manual` for confirmed irregular appearances, `type: monthly` for a fixed monthly weekday, or the bounded `type: weekly` rule described below.
 - `venueIds`: stable IDs from `src/data/venues.yaml`, shared by activity, ticket, and calendar displays. Use `venueNote.ja` / `venueNote.en` for an area or an unannounced venue; the legacy `venue` field is no longer displayed.
 - `description.ja` and `description.en`: role, appearance note, or other short context. Use `venueIds` / `venueNote` for venue information.
+
+### Cast records and venue lookup
+
+The Museum's **Co-performers** directory searches the names, aliases, and
+permanent IDs in `src/data/performers.yaml`. To record participation, create
+one entry per activity in `src/data/activity-casts.yaml`:
+
+```yaml
+- activityId: "example-activity"
+  coverage: "partial"
+  sourceUrl: "https://example.com/event/cast"
+  members:
+    - performerId: "example-listed-performer"
+    - performerId: "example-confirmed-performer"
+      role: { ja: "ゲスト", en: "Guest" }
+      sharedAppearance:
+        kind: "in-frame"
+        url: "https://example.com/event/recap"
+        note: { ja: "昼公演の集合写真", en: "Matinee group photo" }
+```
+
+Use `complete` when the record includes everyone named by the cited roster in
+the activity's scope. Announced cast lists, alternate casts and opening acts
+can be recorded without a `sharedAppearance`. Add that field only when a source
+documents the performer and Coco together (`on-stage` or `in-frame`). Include the
+date, performance, or timestamp as a note when the evidence only covers part of
+the activity. The local editor has **Performers** and **Activity Casts** tabs.
+
+The Museum's **Venues** directory searches both current and former names. The
+venue page lists all activities with the same `venueIds` reference. Keep the
+same ID through a rename and update the venue's `name`, `formerName` or
+`aliases`. Free-text `venueNote` is display information and is not matched as
+a venue ID.
 
 Date behavior:
 

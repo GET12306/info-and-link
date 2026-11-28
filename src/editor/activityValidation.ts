@@ -5,6 +5,7 @@ import { ACTIVITY_SCHEDULE_FILE_PATTERN } from "../utils/activityScheduleFiles"
 import { getMonthlyPerformances, monthlyRuleIssues } from "../utils/monthlySchedule"
 import type { Activity } from "../types"
 import { hasActivityScheduleDates, hasTicketScheduleDates } from "../utils/scheduleDisplay"
+import { validateActivitySources } from "./resourceValidation"
 
 export interface ActivityValidationIssue {
   path: string
@@ -511,6 +512,7 @@ export function validateActivities(value: unknown, venueIds?: ReadonlySet<string
     if (!isHttpUrl(activity.link)) {
       issues.push({ path: `${path}.link`, message: "活动链接必须是 HTTP(S) URL", severity: "error" })
     }
+    issues.push(...validateActivitySources(activity.sources, `${path}.sources`).map(issue => ({ ...issue, severity: "error" as const })))
     validateOptionalDate(activity.startDate, `${path}.startDate`, issues)
     validateOptionalDate(activity.endDate, `${path}.endDate`, issues)
     if (typeof activity.startDate === "string" && typeof activity.endDate === "string" && activity.endDate < activity.startDate) {

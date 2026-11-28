@@ -1,5 +1,5 @@
 import { useActivityHighlight } from "../hooks/useActivityHighlight"
-import { useLocation } from "react-router-dom"
+import { useLocation, useSearchParams } from "react-router-dom"
 import { TRANSLATIONS } from "../i18n"
 import ACTIVITIES from "../data/activities"
 import type { Activity, Language } from "../types"
@@ -18,7 +18,9 @@ import { PageHeader, PageLayout } from "../components/PageLayout"
 export default function Activities({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
   const location = useLocation()
-  const highlighted = useActivityHighlight((location.state as { activityId?: string })?.activityId, "event-", location.state)
+  const [params] = useSearchParams()
+  const activityId = params.get("activity") ?? (location.state as { activityId?: string })?.activityId
+  const highlighted = useActivityHighlight(activityId, "event-", location.key)
   const now = useJapanNow()
   const activities = ACTIVITIES as Activity[]
   const currentActivities = getCurrentActivities(activities, now)

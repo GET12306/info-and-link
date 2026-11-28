@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react"
-import { ArrowRight, BookOpen, CalendarDays, Camera, Film, Radio, Search, Users, X } from "lucide-react"
+import { ArrowRight, BookOpen, CalendarDays, Camera, Film, MapPin, Radio, Search, Users, X } from "lucide-react"
 import { Link } from "react-router-dom"
 import { PageHeader, PageLayout } from "../components/PageLayout"
 import { CatalogFilterBar } from "../components/ArchiveCatalog"
@@ -25,6 +25,10 @@ export default function Museum({ lang }: { lang: Language }) {
     { value: "accounts" as const, to: "/museum/accounts", title: t.archived_accounts, description: t.museum_accounts_description, icon: Users },
   ]
   const collectionLabels = Object.fromEntries(collections.map(({ value, title }) => [value, title])) as Record<MuseumCollection, string>
+  const directories = [
+    { to: "/museum/performers", title: t.performer_archive, description: t.performer_archive_description, icon: Users },
+    { to: "/museum/venues", title: t.venue_archive, description: t.venue_archive_description, icon: MapPin },
+  ]
   const dateQuery = normalizeMuseumDateQuery(dateInput)
   const searchActive = Boolean(query.trim() || dateInput.trim() || collection !== "all")
   const filters: { value: MuseumFilter; label: string }[] = [
@@ -45,7 +49,7 @@ export default function Museum({ lang }: { lang: Language }) {
         </p>
       </PageHeader>
       <nav aria-label={t.museum_collections} className="grid gap-4 sm:grid-cols-2">
-        {collections.map(({ to, title, description, icon: Icon }, index) => (
+        {[...collections, ...directories].map(({ to, title, description, icon: Icon }, index) => (
           <Link
             key={to}
             to={to}

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react"
+import { useLocation, useSearchParams } from "react-router-dom"
 import { TRANSLATIONS } from "../i18n"
 import ACTIVITIES from "../data/activities"
 import type { Activity, Language } from "../types"
@@ -18,6 +19,9 @@ export default function PastActivities({ lang }: { lang: Language }) {
   const now = useJapanNow()
   const [filter, setFilter] = useState<ActivityFilter>("all")
   const [focusedActivityId, setFocusedActivityId] = useState<string | null>(null)
+  const [params] = useSearchParams()
+  const requestedActivityId = params.get("activity")
+  const locationKey = useLocation().key
   const activities = useMemo(() => getPastActivities(ACTIVITIES as Activity[], now), [now])
   const visible = filter === "all" ? activities : activities.filter(activity => activity.category === filter)
   const filters: { value: ActivityFilter; label: string }[] = [
@@ -28,10 +32,16 @@ export default function PastActivities({ lang }: { lang: Language }) {
   ]
 
   useEffect(() => {
+    if (requestedActivityId) {
+      setFilter("all")
+      setFocusedActivityId(requestedActivityId)
+    }
+  }, [requestedActivityId, locationKey])
+
+  useEffect(() => {
     if (!focusedActivityId) return
     const element = document.getElementById(`archive-activity-${focusedActivityId}`)
-    if (!element) return
-    element.scrollIntoView({ behavior: "smooth", block: "start" })
+    element?.scrollIntoView({ behavior: "smooth", block: "start" })
     setFocusedActivityId(null)
   }, [filter, focusedActivityId])
 

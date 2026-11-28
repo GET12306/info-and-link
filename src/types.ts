@@ -76,7 +76,39 @@ export interface Activity {
   venueNote?: LocalizedText;
   description?: LocalizedText;
   link: string;
+  sources?: ActivitySource[];
   ticketInfo?: TicketInfo;
+}
+
+export interface ActivitySource {
+  url: string;
+  label: ArchiveText;
+}
+
+export interface Performer {
+  id: string;
+  name: ArchiveText;
+  aliases?: string[];
+}
+
+export interface SharedAppearance {
+  kind: "on-stage" | "in-frame";
+  url: string;
+  note?: ArchiveText;
+}
+
+export interface ActivityCastMember {
+  performerId: string;
+  role?: ArchiveText;
+  sharedAppearance?: SharedAppearance;
+}
+
+/** Full or partial roster for the activity scope recorded in activities.yaml. */
+export interface ActivityCast {
+  activityId: string;
+  coverage: "complete" | "partial";
+  sourceUrl: string;
+  members: ActivityCastMember[];
 }
 
 export interface VenueSource {

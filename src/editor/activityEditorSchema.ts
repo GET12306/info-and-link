@@ -60,6 +60,7 @@ export const ACTIVITY_EDITOR_SECTIONS: readonly ActivityEditorSection[] = [
         label: "link",
         input: "url",
         required: true,
+        description: "核实到活动官方页时，将旧索引链接移到 sources。",
         placeholder: "https://example.com/event",
       },
     ],
@@ -115,5 +116,6 @@ export const ACTIVITY_EDITOR_KNOWN_FIELDS = new Set([
   "venueNote",
   "description",
   "link",
+  "sources",
   "ticketInfo",
 ])

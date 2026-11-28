@@ -7,6 +7,7 @@ import ActivityPerformanceDetails from "./ActivityPerformanceDetails"
 import ExternalAnchor from "./ExternalAnchor"
 import VenueLabel from "./VenueLabel"
 import ActivityResourcesDisclosure from "./ActivityResourcesDisclosure"
+import ActivityArchiveReferences from "./ActivityArchiveReferences"
 import { getActivityDisplaySchedule } from "../utils/activityDisplaySchedule"
 import { hasEpisodeArchive } from "../utils/programEpisodes"
 import ProgramEpisodes from "./ProgramEpisodes"
@@ -87,6 +88,7 @@ export default function ActivityRow({
               startLabel={activity.category === "Program" ? t.milestone_update : undefined}
             />)}
           <ActivityResourcesDisclosure activityId={activity.id} lang={lang} variant="activity" />
+          <ActivityArchiveReferences activity={activity} lang={lang} />
         </div>
 
         {ticketAction && (

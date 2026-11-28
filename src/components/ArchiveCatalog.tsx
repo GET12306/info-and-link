@@ -4,12 +4,12 @@ import { Link } from "react-router-dom"
 import ExternalAnchor from "./ExternalAnchor"
 
 /** Compact archive primitives, independent of the spacious event-page layout. */
-export function ArchiveCatalog({ title, backLabel, children }: {
-  title: string; backLabel: string; children: ReactNode
+export function ArchiveCatalog({ title, backLabel, backTo = "/museum", children }: {
+  title: string; backLabel: string; backTo?: string; children: ReactNode
 }) {
   return <div className="archive-catalog">
     <header className="catalog-header">
-      <Link to="/museum" className="inline-flex items-center gap-2 text-xs text-coco-ink/60 hover:text-coco-accent"><ArrowLeft className="h-3.5 w-3.5" />{backLabel}</Link>
+      <Link to={backTo} className="inline-flex items-center gap-2 text-xs text-coco-ink/60 hover:text-coco-accent"><ArrowLeft className="h-3.5 w-3.5" />{backLabel}</Link>
       <h1 className="mt-4 text-3xl font-serif sm:text-4xl">{title}</h1>
     </header>
     {children}

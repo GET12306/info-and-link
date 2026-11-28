@@ -1,4 +1,4 @@
-export const RESOURCE_DOCUMENT_KEYS = ["activity-resources", "daily-posts", "archived-accounts", "magazines", "notes", "programs"] as const
+export const RESOURCE_DOCUMENT_KEYS = ["activity-resources", "performers", "activity-casts", "daily-posts", "archived-accounts", "magazines", "notes", "programs"] as const
 export type ResourceDocumentKey = typeof RESOURCE_DOCUMENT_KEYS[number]
 
 export interface ActivityReference {
@@ -26,6 +26,14 @@ export interface EditorField {
 const STATUS = ["available", "expired"] as const
 const KINDS = ["announcement", "merchandise", "post", "photo", "video", "report", "other"] as const
 const PLATFORMS = ["x", "instagram", "youtube", "web", "other"] as const
+export const SHARED_APPEARANCE_KINDS = ["on-stage", "in-frame"] as const
+export const ACTIVITY_SOURCE_FIELD: EditorField = {
+  key: "sources", kind: "array",
+  item: { key: "source", kind: "object", required: true, fields: [
+    { key: "url", kind: "url", required: true },
+    { key: "label", kind: "archiveText", required: true },
+  ] },
+}
 
 export const RESOURCE_LINK_FIELDS: readonly EditorField[] = [
   { key: "url", kind: "url", required: true },
@@ -81,6 +89,37 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
       { key: "links", kind: "array", required: true, item: { key: "links[]", kind: "object", fields: ACTIVITY_RESOURCE_LINK_FIELDS } },
     ],
     create: () => ({ activityId: "", kind: "post", platform: "x", title: { ja: "", en: "" }, links: [{ url: "", date: "" }] }),
+  },
+  performers: {
+    label: "Performers",
+    filename: "performers.yaml",
+    description: "演员资料与检索用别名。ID 建立后请保留，改名时更新 name 或 aliases。",
+    fields: [
+      { key: "id", kind: "text", required: true },
+      { key: "name", kind: "archiveText", required: true },
+      { key: "aliases", kind: "array", item: { key: "alias", kind: "text", required: true } },
+    ],
+    create: () => ({ id: "", name: { ja: "", en: "" } }),
+  },
+  "activity-casts": {
+    label: "Activity Casts",
+    filename: "activity-casts.yaml",
+    description: "同一活动记录一份名单。请在同台或同框有独立证据时，为对应出演者添加 sharedAppearance。",
+    fields: [
+      { key: "activityId", kind: "text", required: true },
+      { key: "coverage", kind: "select", required: true, options: ["partial", "complete"] },
+      { key: "sourceUrl", kind: "url", required: true },
+      { key: "members", kind: "array", required: true, item: { key: "member", kind: "object", required: true, fields: [
+        { key: "performerId", kind: "text", required: true },
+        { key: "role", kind: "archiveText" },
+        { key: "sharedAppearance", kind: "object", fields: [
+          { key: "kind", kind: "select", required: true, options: SHARED_APPEARANCE_KINDS },
+          { key: "url", kind: "url", required: true },
+          { key: "note", kind: "archiveText" },
+        ] },
+      ] } },
+    ],
+    create: () => ({ activityId: "", coverage: "partial", sourceUrl: "", members: [] }),
   },
   "daily-posts": {
     label: "Everyday Posts",

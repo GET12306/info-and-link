@@ -1,0 +1,88 @@
+import { useMemo, useState } from "react"
+import { Link, useParams } from "react-router-dom"
+import { ArchiveCatalog, CatalogEntry, CatalogEntryTitle, CatalogFilterBar, CatalogGrid } from "../components/ArchiveCatalog"
+import ActivityIndexEntry from "../components/ActivityIndexEntry"
+import { CastEvidence } from "../components/ActivityArchiveReferences"
+import ACTIVITIES from "../data/activities"
+import { ACTIVITY_CASTS } from "../data/activityCasts"
+import { COCO_PERFORMER_ID, PERFORMERS, PERFORMERS_BY_ID } from "../data/performers"
+import useJapanNow from "../hooks/useJapanNow"
+import { TRANSLATIONS } from "../i18n"
+import type { Language } from "../types"
+import { indexActivitiesByPerformer, matchesDirectoryQuery, sortActivityRecords } from "../utils/activityIndex"
+import { localizedText } from "../utils/localizedText"
+
+const byPerformer = indexActivitiesByPerformer(ACTIVITIES, ACTIVITY_CASTS)
+type CastFilter = "all" | "confirmed" | "listed"
+
+function PerformerDirectory({ lang }: { lang: Language }) {
+  const t = TRANSLATIONS[lang]
+  const [query, setQuery] = useState("")
+  const performers = PERFORMERS.filter(performer => performer.id !== COCO_PERFORMER_ID &&
+    matchesDirectoryQuery(query, [
+      performer.id, localizedText(performer.name, "ja"), localizedText(performer.name, "en"), ...(performer.aliases ?? []),
+    ])
+  ).map(performer => ({ ...performer, label: localizedText(performer.name, lang) }))
+    .sort((a, b) => a.label.localeCompare(b.label, lang))
+
+  return <ArchiveCatalog title={t.performer_archive} backLabel={t.back_to_museum}>
+    <div className="catalog-toolbar">
+      <label>
+        <span className="mb-1.5 block text-xs text-coco-ink/60">{t.performer_search}</span>
+        <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
+      </label>
+    </div>
+    {performers.length > 0 ? <CatalogGrid>
+      {performers.map(performer => <CatalogEntry key={performer.id}>
+        <CatalogEntryTitle>
+          <Link to={`/museum/performers/${performer.id}`} className="hover:text-coco-accent">{performer.label}</Link>
+        </CatalogEntryTitle>
+        <p className="mt-1 text-xs text-coco-ink/55">
+          {t.activity_record_count.replace("{count}", String(byPerformer.get(performer.id)?.length ?? 0))}
+        </p>
+      </CatalogEntry>)}
+    </CatalogGrid> : <p className="text-sm text-coco-ink/60">{t.museum_search_no_results}</p>}
+  </ArchiveCatalog>
+}
+
+function PerformerDetails({ performerId, lang }: { performerId: string; lang: Language }) {
+  const t = TRANSLATIONS[lang]
+  const now = useJapanNow()
+  const [filter, setFilter] = useState<CastFilter>("all")
+  const performer = PERFORMERS_BY_ID.get(performerId)
+  const records = useMemo(() => sortActivityRecords(byPerformer.get(performerId) ?? [], record => record.activity), [performerId])
+  const visible = records.filter(({ member }) =>
+    filter === "all" || (filter === "confirmed") === Boolean(member.sharedAppearance))
+
+  return <ArchiveCatalog
+    title={performer ? localizedText(performer.name, lang) : t.performer_not_found}
+    backTo="/museum/performers" backLabel={t.performer_archive}
+  >
+    {records.length > 0 && <>
+      <p className="text-sm leading-6 text-coco-ink/60">{t.cast_filter_explanation}</p>
+      <CatalogFilterBar<CastFilter> label={t.cast_filter_label} value={filter} onChange={setFilter} options={[
+        { value: "all", label: t.museum_search_all },
+        { value: "confirmed", label: t.cast_confirmed },
+        { value: "listed", label: t.cast_listed },
+      ]} />
+    </>}
+    <p role="status" className="text-xs text-coco-ink/55">{t.activity_record_count.replace("{count}", String(visible.length))}</p>
+    {visible.length > 0 ? <CatalogGrid>
+      {visible.map(({ activity, member }) => <ActivityIndexEntry key={activity.id} activity={activity} lang={lang} now={now}>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
+          <CastEvidence member={member} lang={lang} />
+          {member.role && <span className="text-xs text-coco-ink/55">{localizedText(member.role, lang)}</span>}
+        </div>
+        {member.sharedAppearance?.note && <p className="mt-1 text-xs leading-5 text-coco-ink/55">
+          {localizedText(member.sharedAppearance.note, lang)}
+        </p>}
+      </ActivityIndexEntry>)}
+    </CatalogGrid> : <p className="text-sm text-coco-ink/60">{t.museum_search_no_results}</p>}
+  </ArchiveCatalog>
+}
+
+export default function PerformerArchive({ lang }: { lang: Language }) {
+  const { performerId } = useParams()
+  return performerId ? <PerformerDetails key={performerId} performerId={performerId} lang={lang} />
+    : <PerformerDirectory lang={lang} />
+}

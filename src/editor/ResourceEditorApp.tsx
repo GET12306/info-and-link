@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AlertCircle, ChevronDown, ChevronUp, Copy, FileCode2, Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react"
 import { stringify } from "yaml"
+import type { Performer } from "../types"
 import {
   RESOURCE_EDITOR_DOCUMENTS,
   RESOURCE_LINK_FIELDS,
@@ -20,6 +21,7 @@ type ResourceResponse = {
   entries: RecordValue[]
   revision: string
   activityReferences?: ActivityReference[]
+  performerReferences?: Performer[]
   error?: string
 }
 
@@ -81,12 +83,13 @@ function createFieldValue(field: EditorField): unknown {
   return field.kind === "select" ? field.options?.[0] ?? "" : ""
 }
 
-function FieldEditor({ field, path, record, onChange, activityTitles }: {
+export function FieldEditor({ field, path, record, onChange, activityTitles, activityListId }: {
   field: EditorField
   path: string
   record: RecordValue
   onChange: (next: RecordValue) => void
   activityTitles?: ReadonlyMap<string, string>
+  activityListId?: string
 }) {
   const value = field.kind === "resourceTarget" ? record : record[field.key]
   const [textMode, setTextMode] = useState(() => isRecord(value) ? "localized" : "plain")
@@ -189,13 +192,13 @@ function FieldEditor({ field, path, record, onChange, activityTitles }: {
       {field.options?.map(option => <option key={option} value={option}>{option}</option>)}
     </select><ChevronDown /></span>
       : field.key === "activityId" && activityTitles ? <>
-        <input list="activity-ids" value={activityId} placeholder={field.placeholder} onChange={event => change(event.target.value)} />
+        <input list={activityListId} value={activityId} placeholder={field.placeholder} onChange={event => change(event.target.value)} />
         {activityId && <small className={activityTitle ? "activity-reference-preview" : "activity-reference-preview missing"}>
           {activityTitle ? <>关联活动：<strong>{activityTitle}</strong></> : "activities.yaml 中没有匹配的活动标题"}
         </small>}
       </>
       : field.multiline ? <textarea rows={3} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />
-        : <input type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
+        : <input type={field.kind === "url" ? "url" : "text"} list={field.key === "performerId" ? "cast-performer-ids" : undefined} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
   </label>
 }
 
@@ -225,6 +228,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   const [savedEntries, setSavedEntries] = useState<RecordValue[]>([])
   const [revision, setRevision] = useState("")
   const [activityReferences, setActivityReferences] = useState<ActivityReference[]>([])
+  const [performerReferences, setPerformerReferences] = useState<Performer[]>([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
@@ -240,17 +244,23 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   const referencesById = useMemo(() => new Map(activityReferences.map(activity => [activity.id, activity])), [activityReferences])
   const sortedReferences = useMemo(() => [...activityReferences].sort(compareEditorActivities), [activityReferences])
   const activityIds = useMemo(() => activityReferences.map(activity => activity.id), [activityReferences])
-  const selectedActivityId = documentKey === "activity-resources" ? String(selected?.activityId ?? "") : ""
+  const performerIds = useMemo(() => new Set(performerReferences.map(performer => performer.id)), [performerReferences])
+  const hasActivityReference = documentKey === "activity-resources" || documentKey === "activity-casts"
+  const activityListId = documentKey === "activity-casts" ? "cast-activity-ids" : "activity-ids"
+  const selectedActivityId = hasActivityReference ? String(selected?.activityId ?? "") : ""
   const selectedActivityTitle = activityTitles.get(selectedActivityId)
   const unknownFields = selected ? unknownFieldNames(selected, schema.fields) : []
-  const issues = useMemo(() => validateResourceDocument(documentKey, entries, documentKey === "activity-resources" ? new Set(activityIds) : undefined, referencesById), [documentKey, entries, activityIds, referencesById])
+  const issues = useMemo(() => validateResourceDocument(
+    documentKey, entries, hasActivityReference ? new Set(activityIds) : undefined, referencesById,
+    documentKey === "activity-casts" ? performerIds : undefined,
+  ), [documentKey, entries, hasActivityReference, activityIds, referencesById, performerIds])
   const selectedIssues = issues.filter(issue => issue.path === `${documentKey}[${selectedIndex}]` || issue.path.startsWith(`${documentKey}[${selectedIndex}].`))
   const isActivityResource = documentKey === "activity-resources"
   const visibleEntries = entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => {
     const activity = referencesById.get(String(entry.activityId ?? ""))
     const linkLabels = Array.isArray(entry.links) ? entry.links.filter(isRecord).map(link => localizedSearchText(link.label)) : []
     return (!isActivityResource || !category || activity?.category === category) &&
-    [localizedSearchText(entry.title), ...linkLabels, String(entry.id ?? ""), String(entry.activityId ?? ""), String(entry.performance ?? ""), activitySearchText(activity),
+    [localizedSearchText(entry.title ?? entry.name), ...(Array.isArray(entry.aliases) ? entry.aliases : []), ...linkLabels, String(entry.id ?? ""), String(entry.activityId ?? ""), String(entry.performance ?? ""), activitySearchText(activity),
       String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry)]
       .join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   })
@@ -264,6 +274,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
       setSavedEntries(structuredClone(payload.entries))
       setRevision(payload.revision)
       setActivityReferences(payload.activityReferences ?? [])
+      setPerformerReferences(payload.performerReferences ?? [])
       setSelectedIndex(0)
     }).catch(error => { if (!cancelled) setMessage(error instanceof Error ? error.message : "读取失败") })
       .finally(() => { if (!cancelled) setLoading(false) })
@@ -275,6 +286,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     fetchLatest: () => fetchEntries(documentKey),
     onRefresh: (payload) => {
       setActivityReferences(payload.activityReferences ?? [])
+      setPerformerReferences(payload.performerReferences ?? [])
       if (payload.revision === revision) return
       setEntries(payload.entries)
       setSavedEntries(structuredClone(payload.entries))
@@ -295,6 +307,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
       setSavedEntries(structuredClone(payload.entries))
       setRevision(payload.revision)
       setActivityReferences(payload.activityReferences ?? [])
+      setPerformerReferences(payload.performerReferences ?? [])
       setSelectedIndex(index => Math.min(index, Math.max(0, payload.entries.length - 1)))
       setMessage("")
     } catch (error) { setMessage(error instanceof Error ? error.message : "读取失败") }
@@ -350,7 +363,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     {isActivityResource ? <span className="resource-list-copy">
       <span className="resource-list-heading"><strong>{localizedLabel(entry.title) || "未命名资源"}</strong><b className="resource-kind-badge">{String(entry.kind || "unset")}</b></span>
       <small className="resource-list-meta">{[resourceDateLabel(entry), entry.platform].filter(Boolean).join(" · ")}</small>
-    </span> : <span><strong>{localizedLabel(entry.title) || "未命名记录"}</strong><small>{String(entry.id ?? entry.date ?? entry.publicationDate ?? `#${index + 1}`)}</small></span>}
+    </span> : <span><strong>{localizedLabel(entry.title ?? entry.name) || activityTitles.get(String(entry.activityId)) || "未命名记录"}</strong><small>{String(entry.id ?? entry.activityId ?? entry.date ?? entry.publicationDate ?? `#${index + 1}`)}</small></span>}
     {issues.some(issue => issue.path.startsWith(`${documentKey}[${index}]`)) && <AlertCircle className="error-icon" />}
   </button>
 
@@ -403,14 +416,17 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
             <h2>{selectedActivityTitle || selectedActivityId || "未选择活动"}</h2>
             <p className="record-resource-title">{localizedLabel(selected.title) || "未命名资源"}</p>
             <code>{selectedActivityId || `#${selectedIndex + 1}`}</code>
-          </> : <><span>{schema.label}</span><h2>{localizedLabel(selected.title) || "未命名记录"}</h2><code>{String(selected.id ?? `#${selectedIndex + 1}`)}</code></>}
+          </> : <><span>{schema.label}</span><h2>{localizedLabel(selected.title ?? selected.name) || selectedActivityTitle || "未命名记录"}</h2><code>{String(selected.id ?? selected.activityId ?? `#${selectedIndex + 1}`)}</code></>}
         </div>
           <div><button type="button" className="secondary-button" onClick={duplicate}><Copy /> 复制</button><button type="button" className="danger-button" onClick={remove}><Trash2 /> 删除</button></div>
         </div>
         <section className="editor-section"><div className="section-heading"><div><h2>记录字段</h2><p>字段名称对应 YAML；optional 留空时会省略。嵌套项目可添加、删除和调整顺序。</p>
           {isActivityResource && <p>title 是合集名称（如本人、官方、事务所、其他演员）；links[].label 是每条链接的具体内容概括，只有一条链接时也会显示。</p>}
         </div></div>
-          {documentKey === "activity-resources" && <datalist id="activity-ids">{sortedReferences.map(activity => <option value={activity.id} label={`${localizedLabel(activity.title) || activity.id} · ${activityDateLabel(activity)}`} key={activity.id} />)}</datalist>}
+          {hasActivityReference && <datalist id={activityListId}>{sortedReferences.map(activity => <option value={activity.id} label={`${localizedLabel(activity.title) || activity.id} · ${activityDateLabel(activity)}`} key={activity.id} />)}</datalist>}
+          {documentKey === "activity-casts" && <datalist id="cast-performer-ids">{performerReferences.map(performer =>
+            <option key={performer.id} value={performer.id} label={localizedLabel(performer.name)} />
+          )}</datalist>}
           <div className="resource-fields" key={selectedIndex}>{schema.fields.map(field => isActivityResource && field.key === "title"
             ? <ActivityResourceTitleEditor key={`title-${selectedIndex}`} value={selected.title} onChange={title => updateSelected({ ...selected, title })}>
               <FieldEditor field={field} path="" record={selected} onChange={updateSelected} />
@@ -427,7 +443,8 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
                 {Boolean(selected.performance) && !referencesById.get(selectedActivityId)?.performances?.some(item => item.key === selected.performance) && <option value={String(selected.performance)}>未匹配：{String(selected.performance)}</option>}
                 {referencesById.get(selectedActivityId)?.performances?.map(item => <option key={item.key} value={item.key}>{item.title}</option>)}
               </select>
-            </label> : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected} activityTitles={activityTitles} />)}</div>
+            </label> : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected}
+              activityTitles={activityTitles} activityListId={hasActivityReference ? activityListId : undefined} />)}</div>
         </section>
         {unknownFields.length > 0 && <section className="editor-section warning-section"><h2>尚未配置的字段</h2><p>这些字段会原样保留，但尚无专用输入框：{unknownFields.join(", ")}</p></section>}
         <section className="editor-section yaml-section"><button type="button" className="yaml-toggle" onClick={() => setShowYaml(value => !value)}><FileCode2 /> YAML 预览 {showYaml ? <ChevronUp /> : <ChevronDown />}</button>{showYaml && <pre>{stringify(selected, { lineWidth: 0, defaultStringType: "QUOTE_DOUBLE" })}</pre>}</section>
