@@ -1,4 +1,5 @@
 import type { Activity, ActivityCast } from "../types"
+import { getSharedCastPerformances, type TimedPerformance } from "./activityCastSchedule"
 import { getActivityOccurrences } from "./activitySchedule"
 import { getActivityStatus } from "./activityStatus"
 
@@ -16,13 +17,14 @@ export function indexActivitiesByVenue(activities: Activity[]) {
 
 export function indexActivitiesByPerformer(activities: Activity[], casts: ActivityCast[]) {
   const activitiesById = new Map(activities.map(activity => [activity.id, activity]))
-  const index = new Map<string, { activity: Activity; cast: ActivityCast; member: ActivityCast["members"][number] }[]>()
+  const index = new Map<string, { activity: Activity; member: ActivityCast["members"][number]; sharedPerformances: TimedPerformance[] }[]>()
   for (const cast of casts) {
     const activity = activitiesById.get(cast.activityId)
     if (!activity) continue
+    const shared = getSharedCastPerformances(activity, cast)
     for (const member of cast.members) {
       const records = index.get(member.performerId) ?? []
-      records.push({ activity, cast, member })
+      records.push({ activity, member, sharedPerformances: shared.get(member.performerId) ?? [] })
       index.set(member.performerId, records)
     }
   }

@@ -154,20 +154,31 @@ test("the cast editor can resolve both references and refuses to orphan saved en
   assert.equal(initial.status, 200)
   assert.deepEqual(initial.body.performerReferences, [performer])
   assert.equal(initial.body.activityReferences[0].id, base.id)
+  assert.equal(initial.body.activityReferences[0].castPerformances[0].key, "2026-10-10T18:00")
   const cast = { activityId: base.id, coverage: "partial", sourceUrl: "https://example.com/cast", members: [{ performerId: "unknown" }] }
   assert.equal((await request("PUT", { entries: [cast], revision: initial.body.revision }, castApi)).status, 422)
   assert.equal(await readFile(castPath, "utf8"), "[]\n")
   cast.members[0].performerId = performer.id
+  cast.members[0].performances = ["2026-10-10T12:00"]
+  assert.equal((await request("PUT", { entries: [cast], revision: initial.body.revision }, castApi)).status, 422)
+  cast.members[0].performances = ["2026-10-10T18:00"]
   const saved = await request("PUT", { entries: [cast], revision: initial.body.revision }, castApi)
   assert.equal(saved.status, 200)
 
   const performers = await request("GET", undefined, performerApi)
   const activities = await request("GET")
   const parentSource = await readFile(parentPath, "utf8")
+  const changed = structuredClone(activities.body.activities)
+  changed[0].performances[0].startAt = "2026-10-10T12:00"
+  assert.equal((await request("PUT", { activities: changed, revision: activities.body.revision })).status, 422)
   assert.equal((await request("PUT", { entries: [], revision: performers.body.revision }, performerApi)).status, 422)
   assert.equal((await request("PUT", { activities: [], revision: activities.body.revision })).status, 422)
   assert.equal(await readFile(performerPath, "utf8"), performerSource)
   assert.equal(await readFile(parentPath, "utf8"), parentSource)
+
+  cast.members[0].performances = []
+  assert.equal((await request("PUT", { entries: [cast], revision: saved.body.revision }, castApi)).status, 200)
+  assert.deepEqual(parse(await readFile(castPath, "utf8"))[0].members[0].performances, [])
 })
 
 test("the activity API reads and saves common performances in their child YAML without duplicating them", async t => {

@@ -1,76 +1,57 @@
 # 名单以活动 ID 关联 activities.yaml，以 performerId 关联 performers.yaml。
 # complete 指已录入本记录范围内来源列出的全部表演者，partial 指部分收录。
-# 名单不等于同台。sharedAppearance 仅在照片、影像或演后记录明确证明时填写。
+# defaultPerformances: all 适用于整个阵容的场次。轮换演员可单独指定 performances。
+# performances: [] 记录演出名单中没有可关联场次的人（如另行安排的开场嘉宾）。
 
 - activityId: "2024-mygo-6th-live"
   coverage: "complete"
   sourceUrl: "https://prtimes.jp/main/html/rd/p/000007937.000014827.html"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000007937.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000007937.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000007937.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "kohinata-mika"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000007937.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
 
 - activityId: "2024-mygo-7th-live"
   coverage: "complete"
   sourceUrl: "https://bushiroad.co.jp/media/244f6c05fea42f04"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.co.jp/media/244f6c05fea42f04"
-        note: { ja: "主催者の開催報告とステージ写真", en: "Organizer’s recap and stage photo" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.co.jp/media/244f6c05fea42f04"
-        note: { ja: "主催者の開催報告とステージ写真", en: "Organizer’s recap and stage photo" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.co.jp/media/244f6c05fea42f04"
-        note: { ja: "主催者の開催報告とステージ写真", en: "Organizer’s recap and stage photo" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
     - performerId: "nakamachi-arale"
+      performances: []
       role: { ja: "オープニングアクト（夢限大みゅーたいぷ）", en: "Opening act (Yumemita)" }
     - performerId: "miyanaga-nonoka"
+      performances: []
       role: { ja: "オープニングアクト（夢限大みゅーたいぷ）", en: "Opening act (Yumemita)" }
     - performerId: "minetsuki-ritsu"
+      performances: []
       role: { ja: "オープニングアクト（夢限大みゅーたいぷ）", en: "Opening act (Yumemita)" }
     - performerId: "sengoku-yuno"
+      performances: []
       role: { ja: "オープニングアクト（夢限大みゅーたいぷ）", en: "Opening act (Yumemita)" }
     - performerId: "fuji-miyako"
+      performances: []
       role: { ja: "オープニングアクト（夢限大みゅーたいぷ）", en: "Opening act (Yumemita)" }
 
 - activityId: "2024-mygo-movie-part-2-stage-greetings"
   coverage: "complete"
   sourceUrl: "https://mygo-movie.bang-dream.com/event/"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: { ja: "高松燈役", en: "Tomori Takamatsu" }
@@ -86,47 +67,21 @@
 - activityId: "2025-animejapan-nijigasaki-news-stage"
   coverage: "complete"
   sourceUrl: "https://animedb.jp/2025/03/17839?range=1"
+  defaultPerformances: "all"
   members:
     - performerId: "yano-hinaki"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "onishi-aguri"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "kubota-miyu"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "murakami-natsumi"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "hayashi-coco"
     - performerId: "tanaka-chiemi"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "koizumi-moeka"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
     - performerId: "uchida-shu"
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://animedb.jp/2025/03/17839?range=1"
-        note: { ja: "ステージ写真のキャプションに氏名を記載", en: "Named in the caption of the stage photo" }
 
 - activityId: "2025-nijigasaki-final-chapter-2-stage-greetings"
   coverage: "complete"
   sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter2/detail.php?p=01_5355"
+  defaultPerformances: "all"
   members:
     - performerId: "kubota-miyu"
     - performerId: "hayashi-coco"
@@ -135,6 +90,7 @@
 - activityId: "2025-eternalize-love-release-event-osaka"
   coverage: "complete"
   sourceUrl: "https://lantis.jp/topics/event/5308/"
+  defaultPerformances: "all"
   members:
     - performerId: "onishi-aguri"
     - performerId: "hayashi-coco"
@@ -142,6 +98,7 @@
 - activityId: "2025-assault-lily-shinsetsu-talk-event"
   coverage: "complete"
   sourceUrl: "https://assaultlily-stage.jp/2509stage/"
+  defaultPerformances: "all"
   members:
     - performerId: "yokoyama-yui"
     - performerId: "iwata-haruki"
@@ -161,6 +118,7 @@
 - activityId: "2024-ak-garden-26-assault-lily-keynote"
   coverage: "complete"
   sourceUrl: "https://assaultlily-stage.jp/cat_event/385/"
+  defaultPerformances: "all"
   members:
     - performerId: "omori-rio"
     - performerId: "hayashida-mahiro"
@@ -172,6 +130,7 @@
 - activityId: "2025-wakaremichi-live-film-christmas-screening"
   coverage: "complete"
   sourceUrl: "https://hikosen-theater.com/2025%E5%B9%B412%E6%9C%88/24-2.html"
+  defaultPerformances: "all"
   members:
     - performerId: "kohinata-mika"
       role: { ja: "12月24日の登壇者", en: "December 24 stage guest" }
@@ -181,31 +140,16 @@
 - activityId: "2025-mygo-avemujica-wakaremichi"
   coverage: "complete"
   sourceUrl: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "kohinata-mika"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
     - performerId: "sasaki-rico"
@@ -216,47 +160,24 @@
       role: "Ave Mujica"
     - performerId: "watase-yuzuki"
       role: "Ave Mujica / CRYCHIC"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告・CRYCHIC「春日影」", en: "CRYCHIC’s Haruhikage performance in the organizer’s recap" }
     - performerId: "takao-kanon"
       role: "Ave Mujica / CRYCHIC"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000008613.000014827.html"
-        note: { ja: "開催報告・CRYCHIC「春日影」", en: "CRYCHIC’s Haruhikage performance in the organizer’s recap" }
     - performerId: "handa-hazuki"
       role: "sumimi"
 
 - activityId: "2025-mygo-avemujica-shanghai-extra"
   coverage: "complete"
   sourceUrl: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "kohinata-mika"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告の出演者・MyGO!!!!! の演奏記録", en: "MyGO!!!!! performance in the organizer’s recap" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
     - performerId: "sasaki-rico"
@@ -267,90 +188,56 @@
       role: "Ave Mujica"
     - performerId: "watase-yuzuki"
       role: "Ave Mujica / CRYCHIC"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告・CRYCHIC「春日影」", en: "CRYCHIC’s Haruhikage performance in the organizer’s recap" }
     - performerId: "takao-kanon"
       role: "Ave Mujica / CRYCHIC"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009005.000014827.html"
-        note: { ja: "開催報告・CRYCHIC「春日影」", en: "CRYCHIC’s Haruhikage performance in the organizer’s recap" }
     - performerId: "handa-hazuki"
       role: "sumimi"
 
 - activityId: "2025-mygo-8th-live"
   coverage: "complete"
   sourceUrl: "https://bushiroad.com/media/ac1a5d897d363fbc"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.com/media/ac1a5d897d363fbc"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.com/media/ac1a5d897d363fbc"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.com/media/ac1a5d897d363fbc"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "kohinata-mika"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://bushiroad.com/media/ac1a5d897d363fbc"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
 
 - activityId: "2026-mygo-9th-live"
   coverage: "complete"
   sourceUrl: "https://prtimes.jp/main/html/rd/p/000009627.000014827.html"
+  defaultPerformances: "all"
   members:
     - performerId: "yomiya-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009627.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "tateishi-rin"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009627.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "aoki-hina"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009627.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "kohinata-mika"
       role: "MyGO!!!!!"
-      sharedAppearance:
-        kind: "on-stage"
-        url: "https://prtimes.jp/main/html/rd/p/000009627.000014827.html"
-        note: { ja: "主催者の開催報告とライブ写真", en: "Organizer’s recap and live photos" }
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
     - performerId: "yakushiji-riu"
+      performances: []
       role: "DAY1 · millsage"
     - performerId: "tachibana-mei"
+      performances: []
       role: "DAY2 · 一家Dumb Rock!"
     - performerId: "suzumi-ouka"
+      performances: []
       role: "DAY2 · 一家Dumb Rock!"
 
 - activityId: "2024-ak-garden-25-defense-conference"
   coverage: "complete"
   sourceUrl: "https://assaultlily-stage.jp/cat_event/354/"
+  defaultPerformances: "all"
   members:
     - performerId: "ishii-haruna"
     - performerId: "fukuoka-seina"
@@ -366,6 +253,7 @@
 - activityId: "2025-assault-lily-shinsetsu-odaiba"
   coverage: "complete"
   sourceUrl: "https://assaultlily-stage.jp/2509stage/2509stage_cast/"
+  defaultPerformances: "all"
   members:
     - performerId: "yokoyama-yui"
       role: "天野天葉役"
@@ -392,9 +280,11 @@
     - performerId: "hayashida-mahiro"
       role: "菱田治役"
     - performerId: "harusaki-non"
-      role: "藤田槿役（9月23日〜25日）"
+      performances: ["show-06", "show-07", "show-08", "show-09"]
+      role: "藤田槿役"
     - performerId: "makihara-yui"
-      role: "藤田槿役（9月20日〜22日）"
+      performances: ["show-01", "show-02", "show-03", "show-04", "show-05"]
+      role: "藤田槿役"
     - performerId: "tasaki-reina"
       role: "川端蛍役"
     - performerId: "tachibana-rio"

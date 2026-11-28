@@ -91,16 +91,11 @@ export interface Performer {
   aliases?: string[];
 }
 
-export interface SharedAppearance {
-  kind: "on-stage" | "in-frame";
-  url: string;
-  note?: ArchiveText;
-}
-
 export interface ActivityCastMember {
   performerId: string;
   role?: ArchiveText;
-  sharedAppearance?: SharedAppearance;
+  /** Timed performance IDs or startAt values. An empty list overrides the roster default. */
+  performances?: string[];
 }
 
 /** Full or partial roster for the activity scope recorded in activities.yaml. */
@@ -108,6 +103,7 @@ export interface ActivityCast {
   activityId: string;
   coverage: "complete" | "partial";
   sourceUrl: string;
+  defaultPerformances?: "all";
   members: ActivityCastMember[];
 }
 

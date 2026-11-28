@@ -160,7 +160,8 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               modifiedAt: fileStat.mtime.toISOString(),
               path: `src/data/${filename}`,
               ...(referencesActivities ? {
-                activityReferences: (await readActivityDocuments(dataDirectory)).activities.map(activityReference),
+                activityReferences: (await readActivityDocuments(dataDirectory)).activities.map(
+                  item => activityReference(item, documentKey === "activity-casts")),
               } : {}),
               ...(documentKey === "activity-casts" ? {
                 performerReferences: await readPerformerRecords(dataDirectory),
@@ -195,7 +196,8 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               }
               const nextIds = recordIds(entries)
               const originalIds = recordIds(snapshot.activities)
-              const castIssues = (await readCastRecords(dataDirectory)).flatMap((entry, index) => {
+              const castRecords = await readCastRecords(dataDirectory)
+              const castIssues = castRecords.flatMap((entry, index) => {
                 const id = isRecord(entry) ? entry.activityId : undefined
                 return typeof id === "string" && originalIds.has(id) && !nextIds.has(id)
                   ? [{ path: `activity-casts[${index}].activityId`, message: `活动 ${id} 仍有关联出演名单` }]
@@ -207,6 +209,13 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               if (verificationIssues.some(issue => issue.severity === "error")) {
                 return sendJson(response, 500, { error: "序列化后的 YAML 未通过校验", issues: verificationIssues })
               }
+              if (castRecords.length) {
+                const references = new Map(serialized.activities.map(item => [item.id, activityReference(item, true)]))
+                const referenceIssues = validateResourceDocument("activity-casts", castRecords, undefined, references)
+                if (referenceIssues.length) {
+                  return sendJson(response, 422, { error: "请先更新出演名单中的场次关联", issues: referenceIssues })
+                }
+              }
               await writeActivityDocuments(dataDirectory, snapshot, serialized.documents)
               const saved = await readActivityDocuments(dataDirectory)
               return sendJson(response, 200, { revision: saved.revision, modifiedAt: saved.modifiedAt, issues })
@@ -215,7 +224,8 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
             const managesCastReferences = documentKey === "activity-casts" || documentKey === "performers"
             return await withFileWrite(managesCastReferences ? dataPath : currentPath, async () => {
               const references = referencesActivities
-                ? new Map((await readActivityDocuments(dataDirectory)).activities.map(item => [item.id, activityReference(item)]))
+                ? new Map((await readActivityDocuments(dataDirectory)).activities.map(
+                  item => [item.id, activityReference(item, documentKey === "activity-casts")]))
                 : undefined
               const activityIds = references ? new Set(references.keys()) : undefined
               const performerIds = documentKey === "activity-casts"

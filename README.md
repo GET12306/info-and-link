@@ -207,22 +207,27 @@ one entry per activity in `src/data/activity-casts.yaml`:
 - activityId: "example-activity"
   coverage: "partial"
   sourceUrl: "https://example.com/event/cast"
+  defaultPerformances: "all"
   members:
-    - performerId: "example-listed-performer"
-    - performerId: "example-confirmed-performer"
+    - performerId: "example-regular-performer"
+    - performerId: "example-alternate-performer"
       role: { ja: "ゲスト", en: "Guest" }
-      sharedAppearance:
-        kind: "in-frame"
-        url: "https://example.com/event/recap"
-        note: { ja: "昼公演の集合写真", en: "Matinee group photo" }
+      performances: ["show-02"]
+    - performerId: "example-opening-act"
+      performances: []
 ```
 
 Use `complete` when the record includes everyone named by the cited roster in
-the activity's scope. Announced cast lists, alternate casts and opening acts
-can be recorded without a `sharedAppearance`. Add that field only when a source
-documents the performer and Coco together (`on-stage` or `in-frame`). Include the
-date, performance, or timestamp as a note when the evidence only covers part of
-the activity. The local editor has **Performers** and **Activity Casts** tabs.
+the activity's scope. Co-performance is calculated from the overlap with Coco's
+timed performances. Use `defaultPerformances: "all"` if the roster generally
+applies to all performances and use `members[].performances` for exceptions.
+Ordinary members inherit the default. An empty list overrides it when the
+performer has no linked slot. If the lineup varies substantially, omit the
+default and fill in each known assignment. Use the performance's `id`, or its
+`startAt` if the performance has no ID. Dates without a start time do not count
+as matches. If the activity includes performances without Coco, add her as a
+member and list her own slots. The local editor has **Performers** and
+**Activity Casts** tabs.
 
 The Museum's **Venues** directory searches both current and former names. The
 venue page lists all activities with the same `venueIds` reference. Keep the

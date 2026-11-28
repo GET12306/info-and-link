@@ -1,19 +1,25 @@
 import type { Activity } from "../types"
+import { castPerformanceKey, getCastPerformances } from "../utils/activityCastSchedule"
 import { getActivityOccurrences } from "../utils/activitySchedule"
 import type { ActivityReference } from "./resourceEditorSchema"
 import { programEpisodeLabel } from "../utils/programEpisodes"
 
-export function activityReference(activity: Activity): ActivityReference {
-  const first = getActivityOccurrences(activity)[0]
+export function activityReference(activity: Activity, includeCastPerformances = false): ActivityReference {
+  const occurrences = getActivityOccurrences(activity)
+  const first = occurrences[0]
   return {
     id: activity.id,
     title: activity.title,
     category: activity.category,
     scheduleLabel: activity.scheduleLabel,
-    performances: activity.recurrence?.type === "manual" ? getActivityOccurrences(activity).map(item => ({
+    performances: activity.recurrence?.type === "manual" ? occurrences.map(item => ({
       key: item.startAt ?? item.date,
       title: `${item.date} · ${programEpisodeLabel(item, "ja")}`,
     })) : undefined,
+    ...(includeCastPerformances ? { castPerformances: getCastPerformances(occurrences).map(item => ({
+      key: castPerformanceKey(item),
+      title: [item.startAt.replace("T", " "), item.label?.ja].filter(Boolean).join(" · "),
+    })) } : {}),
     ...(first ? { startAt: first.startAt ?? first.date, startInstant: first.startInstant } : {}),
   }
 }

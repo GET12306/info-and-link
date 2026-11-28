@@ -1,4 +1,4 @@
-import { isRecord, isNonempty, isHttpUrl, isCalendarDate } from "../utils/contentValidation"
+import { isRecord, isNonempty, isHttpUrl, isCalendarDate, isCalendarDateTime } from "../utils/contentValidation"
 import { ACTIVITY_SOURCE_FIELD, RESOURCE_EDITOR_DOCUMENTS, RESOURCE_LINK_FIELDS, type EditorField, type ResourceDocumentKey } from "./resourceEditorSchema"
 import type { ActivityReference } from "./resourceEditorSchema"
 
@@ -155,14 +155,30 @@ export function validateResourceDocument(
         uniqueIds.add(entry.activityId)
       }
       const members = new Set<string>()
+      const performanceKeys = activityReferences
+        ? new Set(activityReferences.get(String(entry.activityId))?.castPerformances?.map(item => item.key))
+        : undefined
       if (Array.isArray(entry.members)) entry.members.forEach((member, memberIndex) => {
         if (!isRecord(member) || !isNonempty(member.performerId)) return
-        const memberPath = `${path}.members[${memberIndex}].performerId`
+        const memberPath = `${path}.members[${memberIndex}]`
+        const performerPath = `${memberPath}.performerId`
         if (!SLUG.test(member.performerId) || (performerIds && !performerIds.has(member.performerId))) {
-          issues.push({ path: memberPath, message: "请使用 performers.yaml 中已登记的 ID" })
+          issues.push({ path: performerPath, message: "请使用 performers.yaml 中已登记的 ID" })
         }
-        if (members.has(member.performerId)) issues.push({ path: memberPath, message: "同一名单不能重复收录一人" })
+        if (members.has(member.performerId)) issues.push({ path: performerPath, message: "同一名单不能重复收录一人" })
         members.add(member.performerId)
+        const assigned = new Set<string>()
+        if (Array.isArray(member.performances)) member.performances.forEach((performance, performanceIndex) => {
+          if (!isNonempty(performance)) return
+          const performancePath = `${memberPath}.performances[${performanceIndex}]`
+          if ((!SLUG.test(performance) && !isCalendarDateTime(performance)) ||
+              (performanceKeys && !performanceKeys.has(performance))) {
+            issues.push({ path: performancePath, message: "请选择该活动日程中已登记的场次 ID 或开始时间" })
+          } else if (assigned.has(performance)) {
+            issues.push({ path: performancePath, message: "同一出演者的场次不能重复" })
+          }
+          assigned.add(performance)
+        })
       })
     }
   })

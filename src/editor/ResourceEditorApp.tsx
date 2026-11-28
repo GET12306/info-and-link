@@ -132,13 +132,19 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
   if (field.kind === "array") {
     const items = Array.isArray(value) ? value : []
     return <div className="resource-complex-field">
-      <div className="resource-field-heading"><strong>{label}</strong></div>
-      {items.length === 0 && <p className="empty-copy">尚无项目</p>}
+      <div className="resource-field-heading"><strong>{label}</strong>
+        {field.preserveEmpty && (value === undefined
+          ? <button type="button" className="quiet-button" onClick={() => change([])}>设为空列表</button>
+          : <button type="button" className="quiet-button" onClick={() => change(undefined)}>沿用默认值</button>)}
+      </div>
+      {items.length === 0 && <p className="empty-copy">{field.preserveEmpty
+        ? value === undefined ? "沿用默认值" : "没有关联场次"
+        : "尚无项目"}</p>}
       <div className="card-stack">{items.map((item, index) => <div className="item-card" key={index}>
         <div className="item-toolbar"><strong>{name}[{index}]</strong><span>
           <button type="button" disabled={index === 0} aria-label="向上移动" onClick={() => { const next = [...items]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; change(next) }}><ChevronUp /></button>
           <button type="button" disabled={index === items.length - 1} aria-label="向下移动" onClick={() => { const next = [...items]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; change(next) }}><ChevronDown /></button>
-          <button type="button" className="danger-icon" aria-label="删除" onClick={() => change(items.length === 1 && !field.required ? undefined : items.filter((_, itemIndex) => index !== itemIndex))}><Trash2 /></button>
+          <button type="button" className="danger-icon" aria-label="删除" onClick={() => change(items.length === 1 && !field.required && !field.preserveEmpty ? undefined : items.filter((_, itemIndex) => index !== itemIndex))}><Trash2 /></button>
         </span></div>
         {field.item?.kind === "resourceLink" ? <ResourceLinkEditor value={item} path={`${name}[${index}]`} onChange={nextValue => change(items.map((current, itemIndex) => itemIndex === index ? nextValue : current))} />
           : field.item?.kind === "object" ? <div className="resource-fields">{field.item.fields?.map(child => <FieldEditor key={child.key} field={child} path={`${name}[${index}]`} record={isRecord(item) ? item : {}} onChange={nextValue => change(items.map((current, itemIndex) => itemIndex === index ? nextValue : current))} />)}</div>
@@ -198,7 +204,7 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
         </small>}
       </>
       : field.multiline ? <textarea rows={3} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />
-        : <input type={field.kind === "url" ? "url" : "text"} list={field.key === "performerId" ? "cast-performer-ids" : undefined} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
+        : <input type={field.kind === "url" ? "url" : "text"} list={field.suggestionsId} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
   </label>
 }
 
@@ -426,6 +432,9 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
           {hasActivityReference && <datalist id={activityListId}>{sortedReferences.map(activity => <option value={activity.id} label={`${localizedLabel(activity.title) || activity.id} · ${activityDateLabel(activity)}`} key={activity.id} />)}</datalist>}
           {documentKey === "activity-casts" && <datalist id="cast-performer-ids">{performerReferences.map(performer =>
             <option key={performer.id} value={performer.id} label={localizedLabel(performer.name)} />
+          )}</datalist>}
+          {documentKey === "activity-casts" && <datalist id="cast-performance-keys">{referencesById.get(selectedActivityId)?.castPerformances?.map(performance =>
+            <option key={performance.key} value={performance.key} label={performance.title} />
           )}</datalist>}
           <div className="resource-fields" key={selectedIndex}>{schema.fields.map(field => isActivityResource && field.key === "title"
             ? <ActivityResourceTitleEditor key={`title-${selectedIndex}`} value={selected.title} onChange={title => updateSelected({ ...selected, title })}>

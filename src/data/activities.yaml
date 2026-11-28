@@ -1337,30 +1337,39 @@
   scheduleLabel: "2025.09.20-25"
   performances:
     - startAt: "2025-09-20T13:00"
+      id: "show-01"
       milestones:
         - { kind: "doors", at: "12:15" }
     - startAt: "2025-09-20T18:00"
+      id: "show-02"
       milestones:
         - { kind: "doors", at: "17:15" }
     - startAt: "2025-09-21T13:00"
+      id: "show-03"
       milestones:
         - { kind: "doors", at: "12:15" }
     - startAt: "2025-09-21T18:00"
+      id: "show-04"
       milestones:
         - { kind: "doors", at: "17:15" }
     - startAt: "2025-09-22T18:30"
+      id: "show-05"
       milestones:
         - { kind: "doors", at: "17:45" }
     - startAt: "2025-09-23T13:00"
+      id: "show-06"
       milestones:
         - { kind: "doors", at: "12:15" }
     - startAt: "2025-09-23T18:00"
+      id: "show-07"
       milestones:
         - { kind: "doors", at: "17:15" }
     - startAt: "2025-09-24T18:30"
+      id: "show-08"
       milestones:
         - { kind: "doors", at: "17:45" }
     - startAt: "2025-09-25T12:00"
+      id: "show-09"
       milestones:
         - { kind: "doors", at: "11:15" }
   title:
@@ -1940,12 +1949,13 @@
 - id: "2025-mygo-avemujica-shanghai-extra"
   category: "Live"
   scheduleLabel: "2025.10.11-12"
+  timeZone: "Asia/Shanghai"
   performances:
-    - occursOn: "2025-10-11"
+    - startAt: "2025-10-11T19:00"
       label:
         ja: "DAY1"
         en: "Day 1"
-    - occursOn: "2025-10-12"
+    - startAt: "2025-10-12T18:00"
       label:
         ja: "DAY2"
         en: "Day 2"

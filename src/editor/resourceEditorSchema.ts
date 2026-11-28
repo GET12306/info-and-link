@@ -9,6 +9,7 @@ export interface ActivityReference {
   startAt?: string
   startInstant?: number
   performances?: Array<{ key: string; title: string }>
+  castPerformances?: Array<{ key: string; title: string }>
 }
 
 export interface EditorField {
@@ -18,6 +19,8 @@ export interface EditorField {
   multiline?: boolean
   format?: "date" | "publicationDate"
   placeholder?: string
+  suggestionsId?: string
+  preserveEmpty?: boolean
   options?: readonly string[]
   fields?: readonly EditorField[]
   item?: EditorField
@@ -26,7 +29,6 @@ export interface EditorField {
 const STATUS = ["available", "expired"] as const
 const KINDS = ["announcement", "merchandise", "post", "photo", "video", "report", "other"] as const
 const PLATFORMS = ["x", "instagram", "youtube", "web", "other"] as const
-export const SHARED_APPEARANCE_KINDS = ["on-stage", "in-frame"] as const
 export const ACTIVITY_SOURCE_FIELD: EditorField = {
   key: "sources", kind: "array",
   item: { key: "source", kind: "object", required: true, fields: [
@@ -104,19 +106,18 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
   "activity-casts": {
     label: "Activity Casts",
     filename: "activity-casts.yaml",
-    description: "同一活动记录一份名单。请在同台或同框有独立证据时，为对应出演者添加 sharedAppearance。",
+    description: "共演按同一场次计算。阵容通用时可将 defaultPerformances 设为 all，轮换演员再单独填写 performances。空列表表示没有可关联的场次，省略则沿用默认值。",
     fields: [
       { key: "activityId", kind: "text", required: true },
       { key: "coverage", kind: "select", required: true, options: ["partial", "complete"] },
       { key: "sourceUrl", kind: "url", required: true },
+      { key: "defaultPerformances", kind: "select", options: ["all"] },
       { key: "members", kind: "array", required: true, item: { key: "member", kind: "object", required: true, fields: [
-        { key: "performerId", kind: "text", required: true },
+        { key: "performerId", kind: "text", required: true, suggestionsId: "cast-performer-ids" },
         { key: "role", kind: "archiveText" },
-        { key: "sharedAppearance", kind: "object", fields: [
-          { key: "kind", kind: "select", required: true, options: SHARED_APPEARANCE_KINDS },
-          { key: "url", kind: "url", required: true },
-          { key: "note", kind: "archiveText" },
-        ] },
+        { key: "performances", kind: "array", preserveEmpty: true,
+          item: { key: "performance", kind: "text", required: true, suggestionsId: "cast-performance-keys" },
+        },
       ] } },
     ],
     create: () => ({ activityId: "", coverage: "partial", sourceUrl: "", members: [] }),

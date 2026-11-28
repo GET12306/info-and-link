@@ -2,18 +2,21 @@ import { useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { ArchiveCatalog, CatalogEntry, CatalogEntryTitle, CatalogFilterBar, CatalogGrid } from "../components/ArchiveCatalog"
 import ActivityIndexEntry from "../components/ActivityIndexEntry"
-import { CastEvidence } from "../components/ActivityArchiveReferences"
+import { CastScheduleLabel } from "../components/ActivityArchiveReferences"
 import ACTIVITIES from "../data/activities"
 import { ACTIVITY_CASTS } from "../data/activityCasts"
 import { COCO_PERFORMER_ID, PERFORMERS, PERFORMERS_BY_ID } from "../data/performers"
 import useJapanNow from "../hooks/useJapanNow"
 import { TRANSLATIONS } from "../i18n"
 import type { Language } from "../types"
+import { castPerformanceKey } from "../utils/activityCastSchedule"
 import { indexActivitiesByPerformer, matchesDirectoryQuery, sortActivityRecords } from "../utils/activityIndex"
 import { localizedText } from "../utils/localizedText"
+import { formatScheduleDateTime } from "../utils/scheduleDisplay"
+import { dateTimeForViewer } from "../utils/timeZone"
 
 const byPerformer = indexActivitiesByPerformer(ACTIVITIES, ACTIVITY_CASTS)
-type CastFilter = "all" | "confirmed" | "listed"
+type CastFilter = "all" | "shared" | "no-shared"
 
 function PerformerDirectory({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
@@ -51,8 +54,8 @@ function PerformerDetails({ performerId, lang }: { performerId: string; lang: La
   const [filter, setFilter] = useState<CastFilter>("all")
   const performer = PERFORMERS_BY_ID.get(performerId)
   const records = useMemo(() => sortActivityRecords(byPerformer.get(performerId) ?? [], record => record.activity), [performerId])
-  const visible = records.filter(({ member }) =>
-    filter === "all" || (filter === "confirmed") === Boolean(member.sharedAppearance))
+  const visible = records.filter(({ sharedPerformances }) =>
+    filter === "all" || (filter === "shared") === (sharedPerformances.length > 0))
 
   return <ArchiveCatalog
     title={performer ? localizedText(performer.name, lang) : t.performer_not_found}
@@ -62,20 +65,24 @@ function PerformerDetails({ performerId, lang }: { performerId: string; lang: La
       <p className="text-sm leading-6 text-coco-ink/60">{t.cast_filter_explanation}</p>
       <CatalogFilterBar<CastFilter> label={t.cast_filter_label} value={filter} onChange={setFilter} options={[
         { value: "all", label: t.museum_search_all },
-        { value: "confirmed", label: t.cast_confirmed },
-        { value: "listed", label: t.cast_listed },
+        { value: "shared", label: t.cast_shared },
+        { value: "no-shared", label: t.cast_no_shared },
       ]} />
     </>}
     <p role="status" className="text-xs text-coco-ink/55">{t.activity_record_count.replace("{count}", String(visible.length))}</p>
     {visible.length > 0 ? <CatalogGrid>
-      {visible.map(({ activity, member }) => <ActivityIndexEntry key={activity.id} activity={activity} lang={lang} now={now}>
+      {visible.map(({ activity, member, sharedPerformances }) => <ActivityIndexEntry key={activity.id} activity={activity} lang={lang} now={now}>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
-          <CastEvidence member={member} lang={lang} />
+          <CastScheduleLabel count={sharedPerformances.length} lang={lang} />
           {member.role && <span className="text-xs text-coco-ink/55">{localizedText(member.role, lang)}</span>}
         </div>
-        {member.sharedAppearance?.note && <p className="mt-1 text-xs leading-5 text-coco-ink/55">
-          {localizedText(member.sharedAppearance.note, lang)}
-        </p>}
+        {sharedPerformances.length > 0 && <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-5 text-coco-ink/55">
+          {sharedPerformances.map(performance => <li key={castPerformanceKey(performance)}>
+            <time dateTime={new Date(performance.startInstant).toISOString()}>
+              {formatScheduleDateTime(dateTimeForViewer(performance.startInstant))}
+            </time>
+          </li>)}
+        </ul>}
       </ActivityIndexEntry>)}
     </CatalogGrid> : <p className="text-sm text-coco-ink/60">{t.museum_search_no_results}</p>}
   </ArchiveCatalog>
