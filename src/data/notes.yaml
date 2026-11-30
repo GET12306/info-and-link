@@ -68,10 +68,10 @@
     en: "Part 1: Chapter 2: Getting to the Heart of the Matter"
   link: "https://mantan-web.jp/article/20251108dog00m200004000c.html"
   relatedLinks:
-  - url: "https://mantan-web.jp/article/20251108dog00m200005000c.html"
-    title:
-      ja: "その2 それぞれの成長"
-      en: "Part 2: Their Individual Growth"
+    - url: "https://mantan-web.jp/article/20251108dog00m200005000c.html"
+      title:
+        ja: "その2 それぞれの成長"
+        en: "Part 2: Their Individual Growth"
 
 - title:
     ja: "虹ヶ咲AJ2025ステージ！"
@@ -124,14 +124,14 @@
     en: "Interview on the NEXT SKY"
   link: https://febri.jp/topics/nijigasaki_ova_1/
   relatedLinks:
-  - url: https://febri.jp/topics/nijigasaki_ova_2/
-    title:
-      ja: "その2"
-      en: "Part 2"
-  - url: https://febri.jp/topics/nijigasaki_ova_3/
-    title:
-      ja: "その3"
-      en: "Part 3"
+    - url: https://febri.jp/topics/nijigasaki_ova_2/
+      title:
+        ja: "その2"
+        en: "Part 2"
+    - url: https://febri.jp/topics/nijigasaki_ova_3/
+      title:
+        ja: "その3"
+        en: "Part 3"
 
 - title:
     ja: "【第13回「声優アワード」受賞者インタビュー】新人女優賞 林鼓子さん"
@@ -141,3 +141,8 @@
     ja: "個人インタビュー"
     en: "Individual Interview"
   link: "https://webnewtype.com/report/cast/186033.html"
+- title:
+    ja: "来年１月続編決定！テレビアニメ『BanG Dream! MyGO!!!!! // Ave Mujica』"
+    en: "Sequel Confirmed for Next January! TV Anime “BanG Dream! MyGO!!!!! // Ave Mujica”"
+  link: "https://news.livedoor.com/article/detail/32879415/"
+  date: "2026-11-23"

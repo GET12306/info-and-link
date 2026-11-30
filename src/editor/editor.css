@@ -284,7 +284,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .localized-field label > span { display: block; margin-bottom: 6px; color: #716862; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
 .localized-field > small { display: block; margin-top: 7px; color: #8b827c; font-size: 11px; line-height: 1.5; }
 
-.venue-yaml-section { padding-bottom: 18px; }
+.record-id-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.record-id-row code { overflow-wrap: anywhere; }
+.copy-id-button { min-height: 28px; padding: 0 4px; }
+.performance-id-field { flex: 1 1 180px; }
+.performance-id-field + .copy-id-button { align-self: flex-end; min-height: 39px; }
+.venue-section-heading { align-items: center; }
 .venue-yaml-input {
   min-height: 560px !important;
   padding: 16px !important;
@@ -331,6 +336,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .resource-complex-field .nested-card { border: 1px solid var(--line); }
 .resource-link-editor { min-width: 0; }
 .resource-localized-field { margin-top: 0; }
+.cast-member { padding: 8px 0; border-top: 1px solid var(--line); }
+.cast-member-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.cast-member-row > input { width: auto; min-width: min(100%, 175px); flex: 1 1 175px; }
+.cast-member-row > button { margin-left: auto; }
+.cast-member-details { display: grid; gap: 12px; margin-top: 8px; padding: 12px; background: white; border-radius: 9px; }
+.cast-member-actions { display: flex; flex-wrap: wrap; gap: 5px 8px; }
+.cast-performance-options { display: grid; gap: 6px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; }
+.cast-performance-options > label { display: flex; align-items: baseline; gap: 6px; }
+.cast-performance-options > button { justify-self: start; overflow-wrap: anywhere; }
 
 @media (max-width: 1280px) {
   .field-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -339,4 +353,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 960px) {
   .field-grid, .field-grid.three, .field-grid.four, .resource-fields { grid-template-columns: minmax(0, 1fr); }
   .wide-two { grid-column: auto; }
+}
+
+@media (min-width: 741px) {
+  .daily-post-fields { grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr); }
 }

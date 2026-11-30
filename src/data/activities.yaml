@@ -4215,10 +4215,22 @@
       label:
         ja: "第4回"
         en: "Fourth"
-  venueIds: [ "hikosen-theater" ]
+  venueIds:
+    - "hikosen-theater"
   description:
     ja: "政姫／熊谷直実 役。その記憶が交差し、時を巡る者たちの物語が動き出す。"
     en: "As Masahime / Naomi Kumagai. As those memories intertwine, the story of those who travel through time begins to unfold."
+  ticketInfo:
+    entries:
+      - type:
+          ja: "FC会員先行"
+          en: "FC Member Pre-sale"
+        startAt: "2026-11-30"
+        endAt: "2026-12-06"
+    link: "https://fan.pia.jp/cocohayashi/ticket/detail/14/?page=0&ptag="
+    price:
+      ja: "SS席 15,000円（特典付き） S席   11,500円 A席   10,500円"
+      en: "SS Seats: 15,000 yen (includes special goods) S Seats: 11,500 yen A Seats: 10,500 yen"
 - id: "2027-02-lovelive-15th-encore-tokyo"
   category: "Live"
   scheduleLabel: "2027.02.13-02.14"
@@ -4480,3 +4492,20 @@
           en: "General Sale"
         startAt: "2026-12-12T12:00"
         scheduleLabel: "2026.12.12 12:00"
+- id: "2026-11-mygo-radio-advertise-cafe"
+  category: "Program"
+  title:
+    ja: "望月理恵のエンタメカフェ"
+    en: "Rie Mochizuki's Entertainment Café"
+  link: "https://www.ntv.co.jp/mochicafe/articles/4770z6i8w9lylejrutsb.html"
+  performances:
+    - startAt: "2026-11-23T08:50"
+      endAt: "2026-11-23T09:00"
+    - startAt: "2026-11-24T08:50"
+      endAt: "2026-11-24T09:00"
+    - startAt: "2026-11-25T08:50"
+      endAt: "2026-11-25T09:00"
+    - startAt: "2026-11-26T08:50"
+      endAt: "2026-11-26T09:00"
+    - startAt: "2026-11-27T08:50"
+      endAt: "2026-11-27T09:00"

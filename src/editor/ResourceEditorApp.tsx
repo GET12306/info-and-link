@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { RecordId } from "./CopyIdButton"
 import { AlertCircle, ChevronDown, ChevronUp, Copy, FileCode2, Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react"
 import { stringify } from "yaml"
 import type { Performer } from "../types"
@@ -132,19 +133,13 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
   if (field.kind === "array") {
     const items = Array.isArray(value) ? value : []
     return <div className="resource-complex-field">
-      <div className="resource-field-heading"><strong>{label}</strong>
-        {field.preserveEmpty && (value === undefined
-          ? <button type="button" className="quiet-button" onClick={() => change([])}>设为空列表</button>
-          : <button type="button" className="quiet-button" onClick={() => change(undefined)}>沿用默认值</button>)}
-      </div>
-      {items.length === 0 && <p className="empty-copy">{field.preserveEmpty
-        ? value === undefined ? "沿用默认值" : "没有关联场次"
-        : "尚无项目"}</p>}
+      <div className="resource-field-heading"><strong>{label}</strong></div>
+      {items.length === 0 && <p className="empty-copy">尚无项目</p>}
       <div className="card-stack">{items.map((item, index) => <div className="item-card" key={index}>
         <div className="item-toolbar"><strong>{name}[{index}]</strong><span>
           <button type="button" disabled={index === 0} aria-label="向上移动" onClick={() => { const next = [...items]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; change(next) }}><ChevronUp /></button>
           <button type="button" disabled={index === items.length - 1} aria-label="向下移动" onClick={() => { const next = [...items]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; change(next) }}><ChevronDown /></button>
-          <button type="button" className="danger-icon" aria-label="删除" onClick={() => change(items.length === 1 && !field.required && !field.preserveEmpty ? undefined : items.filter((_, itemIndex) => index !== itemIndex))}><Trash2 /></button>
+          <button type="button" className="danger-icon" aria-label="删除" onClick={() => change(items.length === 1 && !field.required ? undefined : items.filter((_, itemIndex) => index !== itemIndex))}><Trash2 /></button>
         </span></div>
         {field.item?.kind === "resourceLink" ? <ResourceLinkEditor value={item} path={`${name}[${index}]`} onChange={nextValue => change(items.map((current, itemIndex) => itemIndex === index ? nextValue : current))} />
           : field.item?.kind === "object" ? <div className="resource-fields">{field.item.fields?.map(child => <FieldEditor key={child.key} field={child} path={`${name}[${index}]`} record={isRecord(item) ? item : {}} onChange={nextValue => change(items.map((current, itemIndex) => itemIndex === index ? nextValue : current))} />)}</div>
@@ -204,8 +199,94 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
         </small>}
       </>
       : field.multiline ? <textarea rows={3} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />
-        : <input type={field.kind === "url" ? "url" : "text"} list={field.suggestionsId} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
+        : <input type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
   </label>
+}
+
+function CastMembersEditor({ record, onChange, performers, performances = [] }: {
+  record: RecordValue
+  onChange: (next: RecordValue) => void
+  performers: Performer[]
+  performances?: ActivityReference["castPerformances"]
+}) {
+  const [expanded, setExpanded] = useState<number | null>(null)
+  const members: unknown[] = Array.isArray(record.members) ? record.members : []
+  const update = (next: unknown[]) => onChange({ ...record, members: next })
+  const all = record.defaultPerformances === "all"
+  const labels = new Map(performers.map(({ id, name }) => [id, `${localizedLabel(name)} · ${id}`]))
+  const ids = new Map([...labels].map(([id, label]) => [label, id]))
+  const knownKeys = new Set(performances.map(performance => performance.key))
+
+  return <section className="resource-complex-field cast-members">
+    <div className="resource-field-heading">
+      <strong>出演人员（{members.length}）</strong>
+      <button type="button" className="secondary-button" onClick={() => update([...members, { performerId: "" }])}><Plus /> 添加出演者</button>
+    </div>
+    <datalist id="cast-performer-ids">{[...labels].map(([id, label]) =>
+      <option key={id} value={label} />
+    )}</datalist>
+    {members.map((item, index) => {
+      const member = isRecord(item) ? item : {}
+      const performerId = String(member.performerId ?? "")
+      const selected = Array.isArray(member.performances) ? member.performances as string[] : undefined
+      const summary = selected ? selected.length ? `${selected.length} 个指定场次` : "无关联场次" : all ? "全部场次" : "待指定场次"
+      const updateMember = (next: RecordValue) => update(members.map((current, position) => position === index ? next : current))
+      const assign = (keys?: string[]) => {
+        const next = { ...member }
+        if (keys) next.performances = keys
+        else delete next.performances
+        updateMember(next)
+      }
+      const move = (target: number) => {
+        const next = [...members]
+        next.splice(index, 1)
+        next.splice(target, 0, item)
+        update(next)
+        setExpanded(target)
+      }
+      return <div className="cast-member" key={index}>
+        <div className="cast-member-row">
+          <input className="resource-text-input" list="cast-performer-ids" aria-label={`第 ${index + 1} 位出演者`}
+            placeholder="搜索已登记的姓名或 ID" value={labels.get(performerId) ?? performerId}
+            onChange={event => updateMember({ ...member, performerId: ids.get(event.target.value) ?? event.target.value })} />
+          <button type="button" className="quiet-button" aria-expanded={expanded === index}
+            aria-label={`第 ${index + 1} 位出演者的角色与场次`}
+            onClick={() => setExpanded(expanded === index ? null : index)}>
+            {expanded === index ? <ChevronUp /> : <ChevronDown />} {summary}
+          </button>
+        </div>
+        {expanded === index && <div className="cast-member-details">
+          <FieldEditor field={{ key: "role", kind: "archiveText" }} path="" record={member} onChange={updateMember} />
+          <fieldset className="cast-performance-options">
+            <legend>演出场次 · {summary}</legend>
+            <div className="cast-member-actions">
+              <button type="button" className="quiet-button" disabled={!selected} onClick={() => assign()}>沿用名单默认</button>
+              <button type="button" className="quiet-button" disabled={selected?.length === 0} onClick={() => assign([])}>设为无关联场次</button>
+            </div>
+            {performances.length === 0 && <p className="empty-copy">请先保存该活动有开演时间的日程。</p>}
+            {performances.map(({ key, title }) => {
+              const checked = selected ? selected.includes(key) : all
+              return <label key={key}><input type="checkbox" checked={checked} onChange={event => {
+                const current = selected ?? (all ? performances.map(item => item.key) : [])
+                assign(event.target.checked ? [...current, key] : current.filter(value => value !== key))
+              }} />{title}</label>
+            })}
+            {selected?.filter(key => !knownKeys.has(key)).map((key, position) =>
+              <button key={position} type="button" className="quiet-button" onClick={() => assign(selected.filter(value => value !== key))}>移除未匹配场次 {String(key)}</button>
+            )}
+          </fieldset>
+          <div className="cast-member-actions">
+            <button type="button" className="quiet-button" disabled={index === 0} onClick={() => move(index - 1)}><ChevronUp /> 上移</button>
+            <button type="button" className="quiet-button" disabled={index === members.length - 1} onClick={() => move(index + 1)}><ChevronDown /> 下移</button>
+            <button type="button" className="quiet-button danger-icon" onClick={() => {
+              update(members.filter((_, position) => position !== index))
+              setExpanded(null)
+            }}><Trash2 /> 移除出演者</button>
+          </div>
+        </div>}
+      </div>
+    })}
+  </section>
 }
 
 function ResourceLinkEditor({ value, path, onChange }: { value: unknown; path: string; onChange: (next: unknown) => void }) {
@@ -421,8 +502,8 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
             <div className="record-eyebrow"><span>{schema.label}</span><b className="resource-kind-badge">{String(selected.kind || "unset")}</b></div>
             <h2>{selectedActivityTitle || selectedActivityId || "未选择活动"}</h2>
             <p className="record-resource-title">{localizedLabel(selected.title) || "未命名资源"}</p>
-            <code>{selectedActivityId || `#${selectedIndex + 1}`}</code>
-          </> : <><span>{schema.label}</span><h2>{localizedLabel(selected.title ?? selected.name) || selectedActivityTitle || "未命名记录"}</h2><code>{String(selected.id ?? selected.activityId ?? `#${selectedIndex + 1}`)}</code></>}
+          </> : <><span>{schema.label}</span><h2>{localizedLabel(selected.title ?? selected.name) || selectedActivityTitle || "未命名记录"}</h2></>}
+          <RecordId id={selected.id} fallback={selectedActivityId || `#${selectedIndex + 1}`} />
         </div>
           <div><button type="button" className="secondary-button" onClick={duplicate}><Copy /> 复制</button><button type="button" className="danger-button" onClick={remove}><Trash2 /> 删除</button></div>
         </div>
@@ -430,13 +511,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
           {isActivityResource && <p>title 是合集名称（如本人、官方、事务所、其他演员）；links[].label 是每条链接的具体内容概括，只有一条链接时也会显示。</p>}
         </div></div>
           {hasActivityReference && <datalist id={activityListId}>{sortedReferences.map(activity => <option value={activity.id} label={`${localizedLabel(activity.title) || activity.id} · ${activityDateLabel(activity)}`} key={activity.id} />)}</datalist>}
-          {documentKey === "activity-casts" && <datalist id="cast-performer-ids">{performerReferences.map(performer =>
-            <option key={performer.id} value={performer.id} label={localizedLabel(performer.name)} />
-          )}</datalist>}
-          {documentKey === "activity-casts" && <datalist id="cast-performance-keys">{referencesById.get(selectedActivityId)?.castPerformances?.map(performance =>
-            <option key={performance.key} value={performance.key} label={performance.title} />
-          )}</datalist>}
-          <div className="resource-fields" key={selectedIndex}>{schema.fields.map(field => isActivityResource && field.key === "title"
+          <div className={documentKey === "daily-posts" ? "resource-fields daily-post-fields" : "resource-fields"} key={selectedIndex}>{schema.fields.map(field => isActivityResource && field.key === "title"
             ? <ActivityResourceTitleEditor key={`title-${selectedIndex}`} value={selected.title} onChange={title => updateSelected({ ...selected, title })}>
               <FieldEditor field={field} path="" record={selected} onChange={updateSelected} />
             </ActivityResourceTitleEditor>
@@ -452,7 +527,23 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
                 {Boolean(selected.performance) && !referencesById.get(selectedActivityId)?.performances?.some(item => item.key === selected.performance) && <option value={String(selected.performance)}>未匹配：{String(selected.performance)}</option>}
                 {referencesById.get(selectedActivityId)?.performances?.map(item => <option key={item.key} value={item.key}>{item.title}</option>)}
               </select>
-            </label> : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected}
+            </label>
+            : documentKey === "activity-casts" && field.key === "defaultPerformances" ? <label className="form-field" key={field.key}>
+              <span>名单默认场次</span>
+              <select value={String(selected.defaultPerformances ?? "")} onChange={event => {
+                const next = { ...selected }
+                if (event.target.value === "all") next.defaultPerformances = "all"
+                else delete next.defaultPerformances
+                updateSelected(next)
+              }}>
+                <option value="">逐人指定</option>
+                <option value="all">全部场次</option>
+              </select>
+            </label>
+            : documentKey === "activity-casts" && field.key === "members"
+              ? <CastMembersEditor key={field.key} record={selected} onChange={updateSelected}
+                performers={performerReferences} performances={referencesById.get(selectedActivityId)?.castPerformances} />
+              : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected}
               activityTitles={activityTitles} activityListId={hasActivityReference ? activityListId : undefined} />)}</div>
         </section>
         {unknownFields.length > 0 && <section className="editor-section warning-section"><h2>尚未配置的字段</h2><p>这些字段会原样保留，但尚无专用输入框：{unknownFields.join(", ")}</p></section>}

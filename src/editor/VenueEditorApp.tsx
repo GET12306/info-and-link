@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AlertCircle, Copy, ExternalLink, Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react"
+import { RecordId } from "./CopyIdButton"
 import { parseDocument, stringify } from "yaml"
-import { isRecord } from "../utils/contentValidation"
+import { isHttpUrl, isRecord } from "../utils/contentValidation"
+import { FieldEditor } from "./ResourceEditorApp"
+import type { EditorField } from "./resourceEditorSchema"
 import { useEditorAutoRefresh, useUnsavedChanges } from "./useEditorAutoRefresh"
 import { validateVenues } from "./venueValidation"
 
@@ -18,6 +21,22 @@ interface VenueResponse {
 }
 
 const API_PATH = "/__activity-editor/venues"
+
+const VENUE_FIELDS: readonly EditorField[] = [
+  { key: "id", kind: "text", required: true },
+  { key: "officialUrl", kind: "url", required: true },
+  { key: "name", kind: "localized", required: true },
+  { key: "address", kind: "object", required: true, fields: [
+    { key: "postalCode", kind: "text" },
+    { key: "region", kind: "localized" },
+    { key: "locality", kind: "localized" },
+    { key: "street", kind: "localized" },
+  ] },
+  { key: "sources", kind: "array", required: true, item: { key: "source", kind: "object", fields: [
+    { key: "label", kind: "text", required: true },
+    { key: "url", kind: "url", required: true },
+  ] } },
+]
 
 function venueYaml(venue: VenueRecord | undefined) {
   return venue
@@ -85,10 +104,12 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
   const [query, setQuery] = useState("")
   const [yamlDraft, setYamlDraft] = useState("")
   const [yamlError, setYamlError] = useState("")
+  const [editingYaml, setEditingYaml] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState("")
   const savingRef = useRef(false)
+  const contentRef = useRef<HTMLElement>(null)
 
   const selectedVenue = venues[selectedIndex]
   const issues = useMemo(() => validateVenues(venues), [venues])
@@ -143,6 +164,12 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
     setYamlDraft(venueYaml(venues[index]))
     setYamlError("")
     setMessage("")
+    contentRef.current?.scrollTo({ top: 0 })
+  }
+
+  const updateVenue = (next: VenueRecord) => {
+    setVenues(current => current.map((venue, index) => index === selectedIndex ? next : venue))
+    setMessage("")
   }
 
   const updateYaml = (draft: string) => {
@@ -153,7 +180,7 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
       if (document.errors.length) throw new Error(document.errors[0].message)
       const next = document.toJS() as unknown
       if (!isRecord(next)) throw new Error("单个场馆必须是 YAML 对象")
-      setVenues(current => current.map((venue, index) => index === selectedIndex ? next : venue))
+      updateVenue(next)
       setYamlError("")
     } catch (error) {
       setYamlError(error instanceof Error ? error.message : "YAML 无法解析")
@@ -196,6 +223,9 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
     setYamlDraft(venueYaml(next))
     setYamlError("")
     setMessage("")
+    setQuery("")
+    setEditingYaml(false)
+    contentRef.current?.scrollTo({ top: 0 })
   }
 
   const duplicateVenue = () => {
@@ -227,7 +257,13 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
   }
 
   const defaultSummary = [defaults.countryCode, defaults.timeZone].filter(Boolean).join(" · ")
-  const officialUrl = typeof selectedVenue?.officialUrl === "string" ? selectedVenue.officialUrl : ""
+  const officialUrl = isHttpUrl(selectedVenue?.officialUrl) ? selectedVenue.officialUrl : ""
+
+  const toggleYaml = () => {
+    if (yamlError) return
+    if (!editingYaml) setYamlDraft(venueYaml(selectedVenue))
+    setEditingYaml(!editingYaml)
+  }
 
   return <div className="editor-shell">
     <header className="editor-header">
@@ -251,7 +287,7 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
         <div className="sidebar-tools">
           <label className="search-field"><Search /><input value={query} placeholder="按名称、别名或 ID 搜索" onChange={event => setQuery(event.target.value)} /></label>
         </div>
-        <div className="sidebar-title"><span>{visibleVenues.length} / {venues.length} 个场馆</span><button type="button" onClick={addVenue}><Plus /> 新建</button></div>
+        <div className="sidebar-title"><span>{visibleVenues.length} / {venues.length} 个场馆</span><button type="button" disabled={loading || saving || Boolean(yamlError)} onClick={addVenue}><Plus /> 新建</button></div>
         <nav className="activity-list" aria-label="场馆列表">
           {visibleVenues.map(({ venue, index }) => {
             const hasError = issues.some(issue => issue.severity === "error" && issue.path.startsWith(`venues[${index}]`))
@@ -263,26 +299,36 @@ export default function VenueEditorApp({ active = true }: { active?: boolean }) 
         </nav>
       </aside>
 
-      <section className="editor-content">
+      <section className="editor-content" ref={contentRef}>
         {loading ? <div className="center-state"><RefreshCw className="spin" /> 正在读取 YAML…</div> : !selectedVenue ? (
           <div className="center-state">请选择或新建一个场馆</div>
         ) : <>
           <div className="record-heading">
-            <div><span>Venue</span><h2>{localizedName(selectedVenue.name) || "未命名场馆"}</h2><code>{String(selectedVenue.id ?? "缺少 ID")}</code></div>
             <div>
-              <button type="button" className="secondary-button" onClick={duplicateVenue}><Copy /> 复制</button>
+              <h2>{localizedName(selectedVenue.name) || "未命名场馆"}</h2>
+              <RecordId id={selectedVenue.id} fallback="缺少 ID" disabled={Boolean(yamlError)} />
+            </div>
+            <div>
+              <button type="button" className="secondary-button" disabled={Boolean(yamlError)} onClick={duplicateVenue}><Copy /> 复制记录</button>
               <button type="button" className="danger-button" onClick={removeVenue}><Trash2 /> 删除</button>
             </div>
           </div>
 
-          <section className="editor-section venue-yaml-section">
-            <div className="section-heading"><div><h2>场馆记录</h2><p>可编辑该场馆的全部字段。日本场馆通常无需重复填写 countryCode 与 timeZone；字符串、数组和嵌套对象均使用 YAML 语法。</p></div></div>
-            <label className="form-field">
-              <span>单个场馆的 YAML <em className="required">required</em></span>
-              <textarea className="venue-yaml-input" spellCheck={false} value={yamlDraft} onChange={event => updateYaml(event.target.value)} />
-              <small>至少需要 id、name、address、officialUrl 和 sources。此处用于编辑数据，新增注释或只调整排版不会写入文件。</small>
-            </label>
-            {yamlError && <p className="inline-error"><AlertCircle /> {yamlError}</p>}
+          <section className="editor-section">
+            <div className="section-heading venue-section-heading">
+              <h2>场馆资料</h2>
+              <button type="button" className="secondary-button" onClick={toggleYaml} disabled={Boolean(yamlError)}>{editingYaml ? "返回表单" : "编辑 YAML"}</button>
+            </div>
+            {editingYaml ? <>
+              <label className="form-field">
+                <span>场馆 YAML</span>
+                <textarea className="venue-yaml-input" spellCheck={false} value={yamlDraft} onChange={event => updateYaml(event.target.value)} />
+                <small>可编辑全部字段，包括别名、容量和交通。注释和排版调整不会写入文件。</small>
+              </label>
+              {yamlError && <p className="inline-error"><AlertCircle /> {yamlError}</p>}
+            </> : <div className="resource-fields" key={selectedIndex}>
+              {VENUE_FIELDS.map(field => <FieldEditor key={field.key} field={field} path="" record={selectedVenue} onChange={updateVenue} />)}
+            </div>}
           </section>
         </>}
       </section>

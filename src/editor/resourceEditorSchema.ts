@@ -19,8 +19,6 @@ export interface EditorField {
   multiline?: boolean
   format?: "date" | "publicationDate"
   placeholder?: string
-  suggestionsId?: string
-  preserveEmpty?: boolean
   options?: readonly string[]
   fields?: readonly EditorField[]
   item?: EditorField
@@ -106,17 +104,17 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
   "activity-casts": {
     label: "Activity Casts",
     filename: "activity-casts.yaml",
-    description: "共演按同一场次计算。阵容通用时可将 defaultPerformances 设为 all，轮换演员再单独填写 performances。空列表表示没有可关联的场次，省略则沿用默认值。",
+    description: "每个活动保存一份名单。阵容固定时选「全部场次」，换角时在对应演员下勾选场次。",
     fields: [
       { key: "activityId", kind: "text", required: true },
       { key: "coverage", kind: "select", required: true, options: ["partial", "complete"] },
       { key: "sourceUrl", kind: "url", required: true },
       { key: "defaultPerformances", kind: "select", options: ["all"] },
       { key: "members", kind: "array", required: true, item: { key: "member", kind: "object", required: true, fields: [
-        { key: "performerId", kind: "text", required: true, suggestionsId: "cast-performer-ids" },
+        { key: "performerId", kind: "text", required: true },
         { key: "role", kind: "archiveText" },
-        { key: "performances", kind: "array", preserveEmpty: true,
-          item: { key: "performance", kind: "text", required: true, suggestionsId: "cast-performance-keys" },
+        { key: "performances", kind: "array",
+          item: { key: "performance", kind: "text", required: true },
         },
       ] } },
     ],
@@ -128,9 +126,9 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
     description: "不依附活动的日常投稿；同一主题可用 links 收纳原帖、转发和回复。",
     fields: [
       { key: "date", kind: "text", format: "date", placeholder: "YYYY-MM-DD" },
+      { key: "url", kind: "url", required: true },
       { key: "title", kind: "archiveText", required: true },
       { key: "description", kind: "archiveText", multiline: true },
-      { key: "url", kind: "url", required: true },
       { key: "links", kind: "array", item: { key: "links[]", kind: "resourceLink", required: true } },
       { key: "platform", kind: "select", options: PLATFORMS },
       { key: "status", kind: "select", options: STATUS },

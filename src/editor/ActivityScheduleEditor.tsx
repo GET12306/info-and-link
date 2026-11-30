@@ -5,6 +5,7 @@ import { ItemToolbar, LocalizedEditor } from "./ActivityEditorFields"
 import { setOptional, type EditorMilestone, type EditorPerformance, type EditorWeeklyOverride } from "./activityEditorValues"
 import { PROGRAM_EPISODE_PAGE_SIZE } from "../utils/programEpisodes"
 import MonthlyRecurrenceFields from "./MonthlyRecurrenceFields"
+import { CopyIdButton, hasRecordId } from "./CopyIdButton"
 
 function MilestoneEditor({
   milestones,
@@ -383,10 +384,13 @@ export function PerformanceEditor({
                   </>
                 )}
               </div>
-              {!recurrenceType && <label className="form-field">
-                <span>performances[].id <em className="optional">optional</em></span>
-                <input type="text" placeholder="show-01（改期时保留）" value={performance.id ?? ""} onChange={event => update(index, setOptional(performance, "id", event.target.value) as EditorPerformance)} />
-              </label>}
+              {!recurrenceType && <div className="record-id-row">
+                <label className="form-field performance-id-field">
+                  <span>performances[].id <em className="optional">optional</em></span>
+                  <input type="text" placeholder="show-01（改期时保留）" value={performance.id ?? ""} onChange={event => update(index, setOptional(performance, "id", event.target.value) as EditorPerformance)} />
+                </label>
+                {hasRecordId(performance.id) && <CopyIdButton key={performance.id} id={performance.id} />}
+              </div>}
               <div className="field-grid three">
                 <label className="form-field">
                   <span>performances[].episode <em className="optional">optional</em></span>

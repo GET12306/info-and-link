@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { RecordId } from "./CopyIdButton"
 import { AlertCircle, CheckCircle2, ChevronDown, ChevronUp, Copy, ExternalLink, FileCode2, Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react"
 import { stringify } from "yaml"
 import type { LocalizedText } from "../types"
@@ -288,7 +289,7 @@ export default function ActivityEditorApp({ active = true }: { active?: boolean 
           ) : (
             <>
               <div className="record-heading">
-                <div><span>{selectedActivity.category}</span><h2>{selectedActivity.title.ja || "未命名活动"}</h2><code>{selectedActivity.id}</code></div>
+                <div><span>{selectedActivity.category}</span><h2>{selectedActivity.title.ja || "未命名活动"}</h2><RecordId id={selectedActivity.id} /></div>
                 <div>
                   <button type="button" className="secondary-button" onClick={duplicateActivity}><Copy /> 复制</button>
                   <button type="button" className="danger-button" onClick={removeActivity}><Trash2 /> 删除</button>

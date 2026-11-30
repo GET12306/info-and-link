@@ -84,6 +84,10 @@
   defaultPerformances: "all"
   members:
     - performerId: "kubota-miyu"
+      performances:
+        - "2025-11-23T12:35"
+        - "2025-11-23T18:00"
+        - "2025-11-23T10:00"
     - performerId: "hayashi-coco"
     - performerId: "tanaka-chiemi"
 
@@ -224,7 +228,7 @@
       role: "MyGO!!!!!"
     - performerId: "hayashi-coco"
       role: "MyGO!!!!!"
-    - performerId: "yakushiji-riu"
+    - performerId: "yakushiji-ria"
       performances: []
       role: "DAY1 · millsage"
     - performerId: "tachibana-mei"
@@ -280,10 +284,10 @@
     - performerId: "hayashida-mahiro"
       role: "菱田治役"
     - performerId: "harusaki-non"
-      performances: ["show-06", "show-07", "show-08", "show-09"]
+      performances: [ "show-06", "show-07", "show-08", "show-09" ]
       role: "藤田槿役"
     - performerId: "makihara-yui"
-      performances: ["show-01", "show-02", "show-03", "show-04", "show-05"]
+      performances: [ "show-01", "show-02", "show-03", "show-04", "show-05" ]
       role: "藤田槿役"
     - performerId: "tasaki-reina"
       role: "川端蛍役"

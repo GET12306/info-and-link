@@ -1341,6 +1341,8 @@
   links:
     - url: "https://www.instagram.com/p/Df_9OR4NCWR/"
       date: "2026-11-21"
+    - url: "https://www.instagram.com/p/DgAjQ0XErpW/"
+      date: "2026-11-22"
 - activityId: "2027-02-100-years-letter"
   kind: "post"
   platform: "x"
@@ -1476,6 +1478,11 @@
       label:
         ja: "矢島美音-2"
         en: "Mion Yajima - 2"
+    - url: "https://x.com/yuki_wr1/status/2126327791587373380"
+      date: "2026-11-27"
+      label:
+        ja: "岡本悠紀"
+        en: "Yuki Okamoto"
 - activityId: "coco-fc2025-event2027-01"
   kind: "post"
   platform: "x"
@@ -1509,3 +1516,14 @@
       label:
         ja: "ありがとうございました"
         en: "Thank you for coming."
+- activityId: "2026-11-mygo-radio-advertise-cafe"
+  kind: "post"
+  platform: "instagram"
+  title:
+    ja: "公式インス"
+    en: "Official Instagram"
+  links:
+    - url: "https://www.instagram.com/p/DgG5sGTzdqK/"
+      date: "2026-11-24"
+    - url: "https://www.instagram.com/p/DgG7TLbTfg6/"
+      date: "2026-11-24"
