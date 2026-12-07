@@ -1,7 +1,7 @@
 # 名单以活动 ID 关联 activities.yaml，以 performerId 关联 performers.yaml。
 # complete 指已录入本记录范围内来源列出的全部表演者，partial 指部分收录。
 # defaultPerformances: all 适用于整个阵容的场次。轮换演员可单独指定 performances。
-# performances: [] 记录演出名单中没有可关联场次的人（如另行安排的开场嘉宾）。
+# performances: [] 记录同一活动中没有可关联场次的人，例如其他轮换组的演员或另行安排的开场嘉宾。
 
 - activityId: "2024-mygo-6th-live"
   coverage: "complete"
@@ -90,6 +90,38 @@
         - "2025-11-23T10:00"
     - performerId: "hayashi-coco"
     - performerId: "tanaka-chiemi"
+
+- activityId: "2026-nijigasaki-8th-live"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=8thlive"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役", en: "Shizuku Osaka" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役（A.L.A.N）", en: "Rina Tennoji (A.L.A.N)" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }
 
 - activityId: "2025-eternalize-love-release-event-osaka"
   coverage: "complete"
@@ -317,3 +349,1521 @@
       role: "巫役"
     - performerId: "sena"
       role: "白雪役"
+
+- activityId: "2027-02-lovelive-15th-encore-tokyo"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
+  defaultPerformances: "all"
+  members:
+    - performerId: "nitta-emi"
+      role: { ja: "高坂穂乃果役", en: "Honoka Kosaka" }
+    - performerId: "uchida-aya"
+      role: { ja: "南 ことり役", en: "Kotori Minami" }
+    - performerId: "iida-riho"
+      role: { ja: "星空 凛役", en: "Rin Hoshizora" }
+    - performerId: "pile"
+      role: { ja: "西木野真姫役", en: "Maki Nishikino" }
+    - performerId: "inami-anju"
+      role: { ja: "高海千歌役", en: "Chika Takami" }
+    - performerId: "aida-rikako"
+      role: { ja: "桜内梨子役", en: "Riko Sakurauchi" }
+    - performerId: "saito-shuka"
+      role: { ja: "渡辺 曜役", en: "You Watanabe" }
+    - performerId: "kobayashi-aika"
+      role: { ja: "津島善子役", en: "Yoshiko Tsushima" }
+    - performerId: "takatsuki-kanako"
+      role: { ja: "国木田花丸役", en: "Hanamaru Kunikida" }
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }
+      performances: ["show-02"]
+    - performerId: "date-sayuri"
+      role: { ja: "澁谷かのん役", en: "Kanon Shibuya" }
+    - performerId: "liyuu"
+      role: { ja: "唐 可可役", en: "Keke Tang" }
+    - performerId: "misaki-nako"
+      role: { ja: "嵐 千砂都役", en: "Chisato Arashi" }
+      performances: ["show-02"]
+    - performerId: "payton-naomi"
+      role: { ja: "平安名すみれ役", en: "Sumire Heanna" }
+    - performerId: "aoyama-nagisa"
+      role: { ja: "葉月 恋役", en: "Ren Hazuki" }
+      performances: ["show-02"]
+    - performerId: "suzuhara-nozomi"
+      role: { ja: "桜小路きな子役", en: "Kinako Sakurakoji" }
+    - performerId: "yabushima-akane"
+      role: { ja: "米女メイ役", en: "Mei Yoneme" }
+    - performerId: "okuma-wakana"
+      role: { ja: "若菜四季役", en: "Shiki Wakana" }
+    - performerId: "emori-aya"
+      role: { ja: "鬼塚夏美役", en: "Natsumi Onitsuka" }
+    - performerId: "yuina"
+      role: { ja: "ウィーン・マルガレーテ役", en: "Margarete Wien" }
+    - performerId: "sakakura-sakura"
+      role: { ja: "鬼塚冬毬役", en: "Tomari Onitsuka" }
+    - performerId: "nirei-nozomi"
+      role: { ja: "日野下花帆役", en: "Kaho Hinoshita" }
+    - performerId: "nonaka-kokona"
+      role: { ja: "村野さやか役", en: "Sayaka Murano" }
+    - performerId: "hanamiya-nina"
+      role: { ja: "乙宗 梢役", en: "Kozue Otomune" }
+      performances: ["show-02"]
+    - performerId: "sasaki-kotoko"
+      role: { ja: "夕霧綴理役", en: "Tsuzuri Yugiri" }
+      performances: ["show-02"]
+    - performerId: "kan-kanna"
+      role: { ja: "大沢瑠璃乃役", en: "Rurino Osawa" }
+    - performerId: "tsukine-kona"
+      role: { ja: "藤島 慈役", en: "Megumi Fujishima" }
+      performances: ["show-02"]
+    - performerId: "sakurai-hina"
+      role: { ja: "百生吟子役", en: "Ginko Momose" }
+    - performerId: "hayama-fuka"
+      role: { ja: "徒町小鈴役", en: "Kosuzu Kachimachi" }
+    - performerId: "kurusu-rin"
+      role: { ja: "安養寺姫芽役", en: "Hime Anyoji" }
+    - performerId: "miyake-miu"
+      role: { ja: "セラス 柳田 リリエンフェルト役", en: "Ceras Yanagida Lilienfeld" }
+    - performerId: "shindo-amane"
+      role: { ja: "桂城 泉役", en: "Izumi Katsuragi" }
+    - performerId: "hoshimiya-juria"
+      role: { ja: "錦上マイカ役", en: "Maika Kinjo" }
+    - performerId: "asahi-kana"
+      role: { ja: "令沢 葵役", en: "Aoi Reisawa" }
+    - performerId: "yuasa-kanae"
+      role: { ja: "紫輪みおん役", en: "Mion Shinowa" }
+    - performerId: "ayasaki-honon"
+      role: { ja: "高橋ポルカ役", en: "Polka Takahashi" }
+    - performerId: "endo-rina"
+      role: { ja: "麻布麻衣役", en: "Mai Azabu" }
+    - performerId: "miyano-seri"
+      role: { ja: "五桐 玲役", en: "Akira Goto" }
+    - performerId: "fujino-kokoro"
+      role: { ja: "駒形花火役", en: "Hanabi Komagata" }
+    - performerId: "sakano-aiu"
+      role: { ja: "金澤奇跡役", en: "Miracle Kanazawa" }
+    - performerId: "seko-ria"
+      role: { ja: "調布のりこ役", en: "Noriko Chofu" }
+    - performerId: "okumura-yuki"
+      role: { ja: "春宮ゆくり役", en: "Yukuri Harumiya" }
+    - performerId: "amasawa-akane"
+      role: { ja: "此花輝夜役", en: "Aurora Konohana" }
+    - performerId: "kotomori-honoka"
+      role: { ja: "山田真緑役", en: "Midori Yamada" }
+    - performerId: "suzunose-aone"
+      role: { ja: "佐々木翔音役", en: "Shion Sasaki" }
+    - performerId: "horiuchi-marina"
+      role: { ja: "椿 ルリカ役（ゲスト出演）", en: "Rurika Tsubaki (guest appearance)" }
+    - performerId: "asai-nanami"
+      role: { ja: "皇 ユズハ役（ゲスト出演）", en: "Yuzuha Sumeragi (guest appearance)" }
+    - performerId: "yasumoto-ayaka"
+      role: { ja: "若槻ミスズ役（ゲスト出演）", en: "Misuzu Wakatsuki (guest appearance)" }
+    - performerId: "an-julia"
+      role: { ja: "北条ユキノ役（ゲスト出演）", en: "Yukino Hojo (guest appearance)" }
+    - performerId: "nakamura-yuna"
+      role: { ja: "来栖トア役（ゲスト出演）", en: "Toa Kurusu (guest appearance)" }
+    - performerId: "shimizu-riko"
+      role: { ja: "天草ヒカル役（ゲスト出演）", en: "Hikaru Amakusa (guest appearance)" }
+    - performerId: "rina"
+      role: { ja: "鈴賀レナ役（ゲスト出演）", en: "Rena Suzuka (guest appearance)" }
+    - performerId: "yura-akari"
+      role: { ja: "三笠マーヤ役（ゲスト出演）", en: "Maya Mikasa (guest appearance)" }
+
+- activityId: "2026-lovelive-15th-festival-eve"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15thzenyasai"
+  defaultPerformances: "all"
+  members:
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "sakurai-hina"
+      role: { ja: "百生吟子役", en: "Ginko Momose" }
+    - performerId: "hayama-fuka"
+      role: { ja: "徒町小鈴役", en: "Kosuzu Kachimachi" }
+    - performerId: "kurusu-rin"
+      role: { ja: "安養寺姫芽役", en: "Hime Anyoji" }
+    - performerId: "miyake-miu"
+      role: { ja: "セラス 柳田 リリエンフェルト役", en: "Ceras Yanagida Lilienfeld" }
+    - performerId: "shindo-amane"
+      role: { ja: "桂城 泉役", en: "Izumi Katsuragi" }
+    - performerId: "horiuchi-marina"
+      role: { ja: "椿 ルリカ役（オープニングアクト／両公演のトークMC）", en: "Rurika Tsubaki (opening act; talk MC at matinee and evening shows)" }
+    - performerId: "miyamoto-karin"
+      role: { ja: "滝沢アンズ役（オープニングアクト）", en: "Anzu Takizawa (opening act)" }
+    - performerId: "asai-nanami"
+      role: { ja: "皇 ユズハ役（オープニングアクト／昼公演のトークMC）", en: "Yuzuha Sumeragi (opening act; matinee talk MC)" }
+    - performerId: "minamino-hana"
+      role: { ja: "若槻ミスズ役（オープニングアクト）", en: "Misuzu Wakatsuki (opening act)" }
+    - performerId: "an-julia"
+      role: { ja: "北条ユキノ役（オープニングアクト／夜公演のトークMC）", en: "Yukino Hojo (opening act; evening talk MC)" }
+    - performerId: "oikawa-yui"
+      role: { ja: "来栖トア役（オープニングアクト）", en: "Toa Kurusu (opening act)" }
+    - performerId: "shimizu-riko"
+      role: { ja: "天草ヒカル役（オープニングアクト）", en: "Hikaru Amakusa (opening act)" }
+    - performerId: "inoue-neo"
+      role: { ja: "鈴賀レナ役（オープニングアクト）", en: "Rena Suzuka (opening act)" }
+    - performerId: "yura-akari"
+      role: { ja: "三笠マーヤ役（オープニングアクト）", en: "Maya Mikasa (opening act)" }
+    - performerId: "murayama-yuka"
+      role: { ja: "晴風サヤカ役（オープニングアクト）", en: "Sayaka Harukaze (opening act)" }
+
+- activityId: "2026-nijigasaki-flower-music-live"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=flower_live"
+  defaultPerformances: "all"
+  members:
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役（タンポポ）", en: "Kasumi Nakasu (Dandelion)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役（タンポポ）", en: "Emma Verde (Dandelion)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役（ヒナギク）", en: "Rina Tennoji (Daisy)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役（ヒナギク）", en: "Shioriko Mifune (Daisy)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役（スズラン）", en: "Ayumu Uehara (Lily of the valley)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役（スズラン）", en: "Karin Asaka (Lily of the valley)" }
+      performances: ["2026-01-17T17:00"]
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役（アサガオ）", en: "Shizuku Osaka (Morning glory)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役（アサガオ）", en: "Kanata Konoe (Morning glory)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役（サボテン）", en: "Setsuna Yuki (Cactus)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役（サボテン）", en: "Mia Taylor (Cactus)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役（ハイビスカス）", en: "Ai Miyashita (Hibiscus)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役（ハイビスカス）", en: "Lanzhu Zhong (Hibiscus)" }
+      performances: ["2026-01-18T16:00"]
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }
+
+- activityId: "2025-lovelive-expo-stage"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=lovelive-expo2025"
+  defaultPerformances: "all"
+  members:
+    - performerId: "nitta-emi"
+      role: { ja: "高坂穂乃果役（μ’s）", en: "Honoka Kosaka (μ’s)" }
+    - performerId: "uchida-aya"
+      role: { ja: "南 ことり役（μ’s）", en: "Kotori Minami (μ’s)" }
+    - performerId: "pile"
+      role: { ja: "西木野真姫役（μ’s）", en: "Maki Nishikino (μ’s)" }
+    - performerId: "saito-shuka"
+      role: { ja: "渡辺 曜役（Aqours）", en: "You Watanabe (Aqours)" }
+    - performerId: "kobayashi-aika"
+      role: { ja: "津島善子役（Aqours）", en: "Yoshiko Tsushima (Aqours)" }
+    - performerId: "furihata-ai"
+      role: { ja: "黒澤ルビィ役（Aqours）", en: "Ruby Kurosawa (Aqours)" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役（虹ヶ咲学園スクールアイドル同好会）", en: "Karin Asaka (Nijigasaki High School Idol Club)" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役（虹ヶ咲学園スクールアイドル同好会）", en: "Setsuna Yuki (Nijigasaki High School Idol Club)" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役（虹ヶ咲学園スクールアイドル同好会）", en: "Emma Verde (Nijigasaki High School Idol Club)" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役（虹ヶ咲学園スクールアイドル同好会）", en: "Rina Tennoji (Nijigasaki High School Idol Club)" }
+    - performerId: "date-sayuri"
+      role: { ja: "澁谷かのん役（Liella!）", en: "Kanon Shibuya (Liella!)" }
+    - performerId: "payton-naomi"
+      role: { ja: "平安名すみれ役（Liella!）", en: "Sumire Heanna (Liella!)" }
+    - performerId: "yabushima-akane"
+      role: { ja: "米女メイ役（Liella!）", en: "Mei Yoneme (Liella!)" }
+    - performerId: "nirei-nozomi"
+      role: { ja: "日野下花帆役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kaho Hinoshita (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "nonaka-kokona"
+      role: { ja: "村野さやか役（蓮ノ空女学院スクールアイドルクラブ）", en: "Sayaka Murano (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "kan-kanna"
+      role: { ja: "大沢瑠璃乃役（蓮ノ空女学院スクールアイドルクラブ）", en: "Rurino Osawa (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "sakurai-hina"
+      role: { ja: "百生吟子役（蓮ノ空女学院スクールアイドルクラブ）", en: "Ginko Momose (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "hayama-fuka"
+      role: { ja: "徒町小鈴役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kosuzu Kachimachi (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "kurusu-rin"
+      role: { ja: "安養寺姫芽役（蓮ノ空女学院スクールアイドルクラブ）", en: "Hime Anyoji (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "miyake-miu"
+      role: { ja: "セラス 柳田 リリエンフェルト役（蓮ノ空女学院スクールアイドルクラブ）", en: "Ceras Yanagida Lilienfeld (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "shindo-amane"
+      role: { ja: "桂城 泉役（蓮ノ空女学院スクールアイドルクラブ）", en: "Izumi Katsuragi (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "ayasaki-honon"
+      role: { ja: "高橋ポルカ役（いきづらい部！／オープニングアクト）", en: "Polka Takahashi (Ikizulive! opening act)" }
+    - performerId: "endo-rina"
+      role: { ja: "麻布麻衣役（いきづらい部！／オープニングアクト）", en: "Mai Azabu (Ikizulive! opening act)" }
+    - performerId: "miyano-seri"
+      role: { ja: "五桐 玲役（いきづらい部！／オープニングアクト）", en: "Akira Goto (Ikizulive! opening act)" }
+    - performerId: "fujino-kokoro"
+      role: { ja: "駒形花火役（いきづらい部！／オープニングアクト）", en: "Hanabi Komagata (Ikizulive! opening act)" }
+    - performerId: "sakano-aiu"
+      role: { ja: "金澤奇跡役（いきづらい部！／オープニングアクト）", en: "Miracle Kanazawa (Ikizulive! opening act)" }
+    - performerId: "seko-ria"
+      role: { ja: "調布のりこ役（いきづらい部！／オープニングアクト）", en: "Noriko Chofu (Ikizulive! opening act)" }
+    - performerId: "okumura-yuki"
+      role: { ja: "春宮ゆくり役（いきづらい部！／オープニングアクト）", en: "Yukuri Harumiya (Ikizulive! opening act)" }
+    - performerId: "amasawa-akane"
+      role: { ja: "此花輝夜役（いきづらい部！／オープニングアクト）", en: "Aurora Konohana (Ikizulive! opening act)" }
+    - performerId: "kotomori-honoka"
+      role: { ja: "山田真緑役（いきづらい部！／オープニングアクト）", en: "Midori Yamada (Ikizulive! opening act)" }
+    - performerId: "suzunose-aone"
+      role: { ja: "佐々木翔音役（いきづらい部！／オープニングアクト）", en: "Shion Sasaki (Ikizulive! opening act)" }
+
+- activityId: "2025-aiscream-topping-live"
+  coverage: "complete"
+  sourceUrl: "https://www.animax.co.jp/programs/NN10003155"
+  defaultPerformances: "all"
+  members:
+    - performerId: "furihata-ai"
+      role: { ja: "黒澤ルビィ役（AiScReam／わいわいわい）", en: "Ruby Kurosawa (AiScReam / YYY)" }
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役（AiScReam／A・ZU・NA）", en: "Ayumu Uehara (AiScReam / A・ZU・NA)" }
+    - performerId: "okuma-wakana"
+      role: { ja: "若菜四季役（AiScReam／5yncri5e!）", en: "Shiki Wakana (AiScReam / 5yncri5e!)" }
+    - performerId: "saito-shuka"
+      role: { ja: "渡辺 曜役（わいわいわい）", en: "You Watanabe (YYY)" }
+    - performerId: "kobayashi-aika"
+      role: { ja: "津島善子役（わいわいわい）", en: "Yoshiko Tsushima (YYY)" }
+    - performerId: "tano-asami"
+      role: { ja: "鹿角聖良役（Saint Snow）", en: "Sarah Kazuno (Saint Snow)" }
+    - performerId: "sato-hinata"
+      role: { ja: "鹿角理亞役（Saint Snow）", en: "Leah Kazuno (Saint Snow)" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役（A・ZU・NA）", en: "Setsuna Yuki (A・ZU・NA)" }
+    - performerId: "misaki-nako"
+      role: { ja: "嵐 千砂都役（5yncri5e!）", en: "Chisato Arashi (5yncri5e!)" }
+    - performerId: "suzuhara-nozomi"
+      role: { ja: "桜小路きな子役（5yncri5e!）", en: "Kinako Sakurakoji (5yncri5e!)" }
+    - performerId: "emori-aya"
+      role: { ja: "鬼塚夏美役（5yncri5e!）", en: "Natsumi Onitsuka (5yncri5e!)" }
+    - performerId: "yuuki-yuna"
+      role: { ja: "柊 摩央役（Sunny Passion）", en: "Mao Hiiragi (Sunny Passion)" }
+    - performerId: "yoshitake-chisato"
+      role: { ja: "聖澤悠奈役（Sunny Passion）", en: "Yuna Hijirisawa (Sunny Passion)" }
+    - performerId: "komiya-arisa"
+      role: { ja: "黒澤ダイヤ役（ラブ♡ブースターゲスト）", en: "Dia Kurosawa (Love♡Booster guest)" }
+    - performerId: "yano-hinaki"
+      role: { ja: "高咲 侑役（ラブ♡ブースターゲスト）", en: "Yu Takasaki (Love♡Booster guest)" }
+    - performerId: "yabushima-akane"
+      role: { ja: "米女メイ役（ラブ♡ブースターゲスト）", en: "Mei Yoneme (Love♡Booster guest)" }
+
+- activityId: "2025-nijigaku-kogai-gakushu-osaka-miyagi"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=fanmeeting2025"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+      performances: ["2025-04-05T18:00", "2025-04-06T13:00", "2025-04-06T17:00"]
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+      performances: ["2025-04-05T18:00", "2025-04-06T13:00", "2025-04-06T17:00"]
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+      performances: ["2025-05-17T18:00", "2025-05-18T13:00", "2025-05-18T17:00"]
+    - performerId: "yano-hinaki"
+      role: { ja: "高咲 侑役", en: "Yu Takasaki" }
+      performances: ["2025-05-17T18:00", "2025-05-18T13:00", "2025-05-18T17:00"]
+
+- activityId: "2024-nijigasaki-7th-live"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=sp_7thlive"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役", en: "Shizuku Osaka" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }
+    # https://x.com/Amiryuami/status/1847977219064524982
+    - performerId: "ryu-ami"
+      role: { ja: "「Cara Tesoro」三線演奏", en: "Sanshin on “Cara Tesoro”" }
+
+- activityId: "2024-2025-lovelive-asia-tour"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=asiatour_2024"
+  defaultPerformances: "all"
+  members:
+    - performerId: "nitta-emi"
+      role: { ja: "高坂穂乃果役（μ’s）", en: "Honoka Kosaka (μ’s)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "uchida-aya"
+      role: { ja: "南 ことり役（μ’s）", en: "Kotori Minami (μ’s)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "pile"
+      role: { ja: "西木野真姫役（μ’s）", en: "Maki Nishikino (μ’s)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "saito-shuka"
+      role: { ja: "渡辺 曜役（Aqours）", en: "You Watanabe (Aqours)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "kobayashi-aika"
+      role: { ja: "津島善子役（Aqours）", en: "Yoshiko Tsushima (Aqours)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "furihata-ai"
+      role: { ja: "黒澤ルビィ役（Aqours／AiScReam（横浜））", en: "Ruby Kurosawa (Aqours / AiScReam in Yokohama)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役（虹ヶ咲学園スクールアイドル同好会／AiScReam（横浜））", en: "Ayumu Uehara (Nijigasaki High School Idol Club / AiScReam in Yokohama)" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役（虹ヶ咲学園スクールアイドル同好会）", en: "Shizuku Osaka (Nijigasaki High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役（虹ヶ咲学園スクールアイドル同好会）", en: "Karin Asaka (Nijigasaki High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役（虹ヶ咲学園スクールアイドル同好会）", en: "Setsuna Yuki (Nijigasaki High School Idol Club)" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役（虹ヶ咲学園スクールアイドル同好会）", en: "Emma Verde (Nijigasaki High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役（虹ヶ咲学園スクールアイドル同好会）", en: "Rina Tennoji (Nijigasaki High School Idol Club)" }
+    - performerId: "date-sayuri"
+      role: { ja: "澁谷かのん役（Liella!）", en: "Kanon Shibuya (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "liyuu"
+      role: { ja: "唐 可可役（Liella!）", en: "Keke Tang (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "misaki-nako"
+      role: { ja: "嵐 千砂都役（Liella!）", en: "Chisato Arashi (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "payton-naomi"
+      role: { ja: "平安名すみれ役（Liella!）", en: "Sumire Heanna (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "aoyama-nagisa"
+      role: { ja: "葉月 恋役（Liella!）", en: "Ren Hazuki (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "suzuhara-nozomi"
+      role: { ja: "桜小路きな子役（Liella!）", en: "Kinako Sakurakoji (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "yabushima-akane"
+      role: { ja: "米女メイ役（Liella!）", en: "Mei Yoneme (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "okuma-wakana"
+      role: { ja: "若菜四季役（Liella!／AiScReam（横浜））", en: "Shiki Wakana (Liella! / AiScReam in Yokohama)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "emori-aya"
+      role: { ja: "鬼塚夏美役（Liella!）", en: "Natsumi Onitsuka (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "yuina"
+      role: { ja: "ウィーン・マルガレーテ役（Liella!）", en: "Margarete Wien (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "sakakura-sakura"
+      role: { ja: "鬼塚冬毬役（Liella!）", en: "Tomari Onitsuka (Liella!)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "nirei-nozomi"
+      role: { ja: "日野下花帆役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kaho Hinoshita (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "nonaka-kokona"
+      role: { ja: "村野さやか役（蓮ノ空女学院スクールアイドルクラブ）", en: "Sayaka Murano (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "hanamiya-nina"
+      role: { ja: "乙宗 梢役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kozue Otomune (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "sasaki-kotoko"
+      role: { ja: "夕霧綴理役（蓮ノ空女学院スクールアイドルクラブ）", en: "Tsuzuri Yugiri (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "kan-kanna"
+      role: { ja: "大沢瑠璃乃役（蓮ノ空女学院スクールアイドルクラブ）", en: "Rurino Osawa (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "tsukine-kona"
+      role: { ja: "藤島 慈役（蓮ノ空女学院スクールアイドルクラブ）", en: "Megumi Fujishima (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "sakurai-hina"
+      role: { ja: "百生吟子役（蓮ノ空女学院スクールアイドルクラブ）", en: "Ginko Momose (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "hayama-fuka"
+      role: { ja: "徒町小鈴役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kosuzu Kachimachi (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "kurusu-rin"
+      role: { ja: "安養寺姫芽役（蓮ノ空女学院スクールアイドルクラブ）", en: "Hime Anyoji (Hasunosora Girls’ High School Idol Club)" }
+      performances: ["2025-02-01T17:00", "2025-02-02T16:30"]
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役（虹ヶ咲学園スクールアイドル同好会）", en: "Ai Miyashita (Nijigasaki High School Idol Club)" }
+      performances: ["2024-12-14T19:00", "2024-12-15T18:00"]
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役（虹ヶ咲学園スクールアイドル同好会）", en: "Shioriko Mifune (Nijigasaki High School Idol Club)" }
+      performances: ["2024-12-14T19:00", "2024-12-15T18:00"]
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役（虹ヶ咲学園スクールアイドル同好会）", en: "Mia Taylor (Nijigasaki High School Idol Club)" }
+      performances: ["2024-12-14T19:00", "2024-12-15T18:00"]
+
+- activityId: "2023-2024-nijigasaki-6th-live"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=sp_6thlive"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役", en: "Shizuku Osaka" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }
+
+- activityId: "2023-nijitabi-fan-meeting-tour"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=fanmeeting2023"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+      performances: [ "2023-05-06T18:00", "2023-05-07T13:00", "2023-05-07T17:00", "2023-05-13T18:00", "2023-05-14T13:00", "2023-05-14T17:00" ]
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+      performances: [ "2023-06-17T18:00", "2023-06-18T13:00", "2023-06-18T17:00", "2023-07-16T18:00", "2023-07-17T13:00", "2023-07-17T17:00" ]
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役", en: "Shizuku Osaka" }
+      performances: [ "2023-05-06T18:00", "2023-05-07T13:00", "2023-05-07T17:00", "2023-07-01T18:00", "2023-07-02T13:00", "2023-07-02T17:00" ]
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+      performances: [ "2023-07-01T18:00", "2023-07-02T13:00", "2023-07-02T17:00" ]
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+      performances: [ "2023-04-22T18:00", "2023-04-23T13:00", "2023-04-23T17:00", "2023-05-13T18:00", "2023-05-14T13:00", "2023-05-14T17:00" ]
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+      performances: [ "2023-07-01T18:00", "2023-07-02T13:00", "2023-07-02T17:00" ]
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+      performances: [ "2023-04-22T18:00", "2023-04-23T13:00", "2023-04-23T17:00", "2023-05-06T18:00", "2023-05-07T13:00", "2023-05-07T17:00" ]
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+      performances: [ "2023-06-17T18:00", "2023-06-18T13:00", "2023-06-18T17:00" ]
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+      performances: [ "2023-07-16T18:00", "2023-07-17T13:00", "2023-07-17T17:00" ]
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+      performances: [ "2023-05-13T18:00", "2023-05-14T13:00", "2023-05-14T17:00", "2023-06-17T18:00", "2023-06-18T13:00", "2023-06-18T17:00" ]
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+      performances: [ "2023-04-22T18:00", "2023-04-23T13:00", "2023-04-23T17:00", "2023-07-16T18:00", "2023-07-17T13:00", "2023-07-17T17:00" ]
+    - performerId: "yano-hinaki"
+      role: { ja: "高咲 侑役", en: "Yu Takasaki" }
+      performances: [ "2023-05-06T18:00", "2023-05-07T13:00", "2023-05-07T17:00" ]
+
+- activityId: "2022-mygo-1st-live"
+  coverage: "complete"
+  sourceUrl: "https://prtimes.jp/main/html/rd/p/000005772.000014827.html"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: { ja: "椎名立希役", en: "Taki Shiina" }
+    - performerId: "morfonica-mika"
+      role: { ja: "サポートドラム（本編1〜9曲目）", en: "Support drums (main-set songs 1–9)" }
+
+- activityId: "2022-mygo-2nd-live"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_2nd/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2022-mygo-3rd-live"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_3rd/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2023-mygo-4th-live"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_4th/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2023-mygo-5th-live"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_5th/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2023-bang-dream-12th-live-mygo"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/12th-live/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2024-mygo-zepp-tour"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_tour2024/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2024-mygo-6th-shanghai-extra"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_6th_shanghai/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2026-mygo-9th-kobe-revival"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_9th_hyogo/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2027-mygo-9th-live-hong-kong"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_9th_hongkong/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2027-04-mygo-10th-live"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo_10th/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2025-mygo-zepp-tour"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/mygo_tour2025_tokyo/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2024-poppinparty-mygo-divide-unite"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/pp_mygo/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "aimi"
+      role: "Poppin'Party"
+    - performerId: "otsuka-sae"
+      role: "Poppin'Party"
+    - performerId: "nishimoto-rimi"
+      role: "Poppin'Party"
+    - performerId: "ohashi-ayaka"
+      role: "Poppin'Party"
+    - performerId: "ito-ayasa"
+      role: "Poppin'Party"
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2025-mygo-togenashi-avoid-note"
+  coverage: "complete"
+  sourceUrl: "https://realsound.jp/2025/02/post-1920024_2.html"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "togetoge-rina"
+      role: &a1
+        ja: "トゲナシトゲアリ"
+        en: "TOGENASHI TOGEARI"
+    - performerId: "togetoge-yuri"
+      role: *a1
+    - performerId: "togetoge-shuri"
+      role: *a1
+
+- activityId: "2026-bang-dream-10th-anniversary-live"
+  coverage: "complete"
+  sourceUrl: "https://bushiroad.com/media/a7ab1168af85dfc3#page=1"
+  defaultPerformances: "all"
+  members:
+    - performerId: "aimi"
+      role: "Poppin'Party"
+    - performerId: "otsuka-sae"
+      role: "Poppin'Party"
+    - performerId: "nishimoto-rimi"
+      role: "Poppin'Party"
+    - performerId: "ohashi-ayaka"
+      role: "Poppin'Party"
+    - performerId: "ito-ayasa"
+      role: "Poppin'Party"
+    - performerId: "sakura-ayane"
+      role: "Afterglow"
+    - performerId: "misawa-sachika"
+      role: "Afterglow"
+    - performerId: "kato-emiri"
+      role: "Afterglow"
+    - performerId: "hikasa-yoko"
+      role: "Afterglow"
+    - performerId: "kanemoto-hisako"
+      role: "Afterglow"
+    - performerId: "maeshima-ami"
+      role: "Pastel＊Palettes"
+    - performerId: "ozawa-ari"
+      role: "Pastel＊Palettes"
+    - performerId: "uesaka-sumire"
+      role: "Pastel＊Palettes"
+    - performerId: "nakagami-ikumi"
+      role: "Pastel＊Palettes"
+    - performerId: "hata-sawako"
+      role: "Pastel＊Palettes"
+    - performerId: "aiba-aina"
+      role: "Roselia"
+    - performerId: "kudo-haruka"
+      role: "Roselia"
+    - performerId: "nakashima-yuki"
+      role: "Roselia"
+    - performerId: "sakuragawa-megu"
+      role: "Roselia"
+    - performerId: "shizaki-kanon"
+      role: "Roselia"
+    - performerId: "ito-miku"
+      role: &a1
+        ja: "ハロー、ハッピーワールド！"
+        en: "Hello, Happy World!"
+    - performerId: "tadokoro-azusa"
+      role: *a1
+    - performerId: "yoshida-yuri"
+      role: *a1
+    - performerId: "toyota-moe"
+      role: *a1
+    - performerId: "kurosawa-tomoyo"
+      role: *a1
+    - performerId: "shindo-amane"
+      role: "Morfonica"
+    - performerId: "suguta-hina"
+      role: "Morfonica"
+    - performerId: "nishio-yuka"
+      role: "Morfonica"
+    - performerId: "morfonica-mika"
+      role: "Morfonica"
+    - performerId: "ayasa"
+      role: "Morfonica"
+    - performerId: "raychell"
+      role: "RAISE A SUILEN"
+    - performerId: "kohara-riko"
+      role: "RAISE A SUILEN"
+    - performerId: "natsume"
+      role: "RAISE A SUILEN"
+    - performerId: "kurachi-reo"
+      role: "RAISE A SUILEN"
+    - performerId: "tsumugi-risa"
+      role: "RAISE A SUILEN"
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "sasaki-rico"
+      role: "Ave Mujica"
+    - performerId: "watase-yuzuki"
+      role: "Ave Mujica"
+    - performerId: "okada-mei"
+      role: "Ave Mujica"
+    - performerId: "yonezawa-akane"
+      role: "Ave Mujica"
+    - performerId: "takao-kanon"
+      role: "Ave Mujica"
+    - performerId: "nakamachi-arale"
+      role: &a2
+        ja: "夢限大みゅーたいぷ"
+        en: "Yumemita"
+    - performerId: "miyanaga-nonoka"
+      role: *a2
+    - performerId: "minetsuki-ritsu"
+      role: *a2
+    - performerId: "fuji-miyako"
+      role: *a2
+    - performerId: "sengoku-yuno"
+      role: *a2
+
+- activityId: "2026-mygo-avemujica-moment-memory"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/mygo-avemujica2026/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "sasaki-rico"
+      role: "Ave Mujica"
+    - performerId: "watase-yuzuki"
+      role: "Ave Mujica"
+    - performerId: "okada-mei"
+      role: "Ave Mujica"
+    - performerId: "yonezawa-akane"
+      role: "Ave Mujica"
+    - performerId: "takao-kanon"
+      role: "Ave Mujica"
+    - performerId: "yakushiji-ria"
+      performances: []
+      role:
+        ja: "オープニングアクト（millsage）"
+        en: "Opening act (millsage)"
+    - performerId: "tachibana-mei"
+      performances: []
+      role: &a1
+        ja: "オープニングアクト（一家Dumb Rock!）"
+        en: "Opening act (一家Dumb Rock!)"
+    - performerId: "suzumi-ouka"
+      performances: []
+      role: *a1
+
+- activityId: "2026-bang-dream-special-live-taipei"
+  coverage: "complete"
+  sourceUrl: "https://bushiroad.com/media/a0df3bb8f92c8a4e#page=1"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "sasaki-rico"
+      role: "Ave Mujica"
+    - performerId: "watase-yuzuki"
+      role: "Ave Mujica"
+    - performerId: "okada-mei"
+      role: "Ave Mujica"
+    - performerId: "yonezawa-akane"
+      role: "Ave Mujica"
+    - performerId: "takao-kanon"
+      role: "Ave Mujica"
+
+- activityId: "2026-music-awards-japan-week"
+  coverage: "complete"
+  sourceUrl: "https://prtimes.jp/main/html/rd/p/000000055.000151661.html"
+  defaultPerformances: "all"
+  members:
+    - performerId: "kawaguchi-rina"
+      role: "CoMETIK"
+    - performerId: "mikawa-hazuki"
+      role: "CoMETIK"
+    - performerId: "ozawa-reina"
+      role: "CoMETIK"
+    - performerId: "oishi-masayoshi"
+    - performerId: "asakura-momo"
+      role: "TrySail"
+    - performerId: "amamiya-sora"
+      role: "TrySail"
+    - performerId: "natsukawa-shiina"
+      role: "TrySail"
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "aida-rikako"
+      role: "Guilty Kiss"
+    - performerId: "kobayashi-aika"
+      role: "Guilty Kiss"
+    - performerId: "suzuki-aina"
+      role: "Guilty Kiss"
+    - performerId: "tano-asami"
+      role: "Saint Snow"
+    - performerId: "sato-hinata"
+      role: "Saint Snow"
+    - performerId: "teddyloid"
+
+- activityId: "2026-luckyfes"
+  coverage: "complete"
+  sourceUrl: "https://luckyfes.com/lineup/8.9"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2026-wonderlivet"
+  coverage: "complete"
+  sourceUrl: "https://bang-dream.com/events/wonderlivet-2026/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+
+- activityId: "2027-anisama-fukuoka-day1"
+  coverage: "partial"
+  sourceUrl: "https://anisama.tv/2027/fukuoka/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "yomiya-hina"
+      role: "MyGO!!!!!"
+    - performerId: "tateishi-rin"
+      role: "MyGO!!!!!"
+    - performerId: "aoki-hina"
+      role: "MyGO!!!!!"
+    - performerId: "kohinata-mika"
+      role: "MyGO!!!!!"
+    - performerId: "hayashi-coco"
+      role: "MyGO!!!!!"
+    - performerId: "oishi-masayoshi"
+    - performerId: "suzuki-konomi"
+    - performerId: "chihara-minori"
+    - performerId: "hikawa-kiyoshi"
+    - performerId: "may-n"
+    - performerId: "reona"
+    - performerId: "yamakita-saki"
+      role: "i☆Ris"
+    - performerId: "serizawa-yu"
+      role: "i☆Ris"
+    - performerId: "akaneya-himika"
+      role: "i☆Ris"
+    - performerId: "wakai-yuki"
+      role: "i☆Ris"
+    - performerId: "kubota-miyu"
+      role: "i☆Ris"
+    - performerId: "kageyama-hironobu"
+      role: "JAM Project"
+    - performerId: "endo-masaaki"
+      role: "JAM Project"
+    - performerId: "kitadani-hiroshi"
+      role: "JAM Project"
+    - performerId: "okui-masami"
+      role: "JAM Project"
+    - performerId: "fukuyama-yoshiki"
+      role: "JAM Project"
+    - performerId: "koyama-takuya"
+      role: { ja: "ヤバイTシャツ屋さん", en: "Yabai T-shirts Yasan" }
+    - performerId: "aribobo"
+      role: { ja: "ヤバイTシャツ屋さん", en: "Yabai T-shirts Yasan" }
+    - performerId: "morimorimoto"
+      role: { ja: "ヤバイTシャツ屋さん", en: "Yabai T-shirts Yasan" }
+    - performerId: "shimizu-yuto-carlos"
+      role: "ANISAMA FUKUOKA BAND"
+    - performerId: "hanagata-maki"
+      role: "ANISAMA FUKUOKA BAND"
+    - performerId: "meguro-ikuya"
+      role: "ANISAMA FUKUOKA BAND"
+    - performerId: "inoue-kaoru"
+      role: "ANISAMA FUKUOKA BAND"
+    - performerId: "yuki-reon"
+      role: "ANISAMA FUKUOKA BAND"
+
+- activityId: "2022-pretty-live-one-for-all"
+  coverage: "complete"
+  sourceUrl: "https://avex.jp/prichan/live/detail.php?id=1000529"
+  defaultPerformances: "all"
+  members:
+    - performerId: "hayashi-coco"
+      role:
+        ja: "桃山みらい役"
+        en: "Mirai Momoyama"
+    - performerId: "atsugi-nanami"
+      role:
+        ja: "青葉りんか役"
+        en: "Rinka Aoba"
+    - performerId: "morishima-yuuka"
+      role:
+        ja: "紫藤める役"
+        en: "Meru Shido"
+    - performerId: "tokui-sora"
+      role:
+        ja: "黒川すず役"
+        en: "Suzu Kurokawa"
+    - performerId: "sasaki-rico"
+      role:
+        ja: "だいあ役"
+        en: "Daia"
+    - performerId: "sashide-maria"
+      role:
+        ja: "輝イブ役"
+        en: "Eve Kagayaki"
+    - performerId: "saiga-mitsuki"
+      role:
+        ja: "ソルル・紫京院ひびき役"
+        en: "Solulu / Hibiki Shikyoin"
+    - performerId: "yamamura-hibiku"
+      role:
+        ja: "ルルナ役"
+        en: "Luluna"
+    - performerId: "watanabe-yui"
+      role:
+        ja: "白玉みかん役"
+        en: "Mikan Shiratama"
+    - performerId: "sanada-asami"
+      role:
+        ja: "ガァルル役"
+        en: "Gaaruru"
+    - performerId: "akasaki-chinatsu"
+      role:
+        ja: "ファルル役"
+        en: "Falulu"
+    - performerId: "sato-azusa"
+      role:
+        ja: "緑風ふわり・ファララ・ア・ラーム役"
+        en: "Fuwari Midorikaze / Falala A Larm"
+    - performerId: "ito-kanae"
+      role:
+        ja: "赤井めが姉ぇ役"
+        en: "Meganee Akai"
+    - performerId: "taichi-you"
+      role:
+        ja: "虹色にの役"
+        en: "Nino Nijiiro"
+    - performerId: "yamada-yuina"
+      role:
+        ja: "幸多みちる役"
+        en: "Michiru Koda"
+    - performerId: "asahina-madoka"
+      role:
+        ja: "華園しゅうか役"
+        en: "Shuka Hanazono"
+    - performerId: "yamashita-seiichiro"
+      role:
+        ja: "夢川ショウゴ役"
+        en: "Shogo Yumekawa"
+    - performerId: "kobayashi-tatsuyuki"
+      role:
+        ja: "三鷹アサヒ役"
+        en: "Asahi Mitaka"
+    - performerId: "tsuchida-reio"
+      role:
+        ja: "高瀬コヨイ役"
+        en: "Koyoi Takase"
+    - performerId: "kawai-kentaro"
+      role:
+        ja: "大江戸シンヤ役"
+        en: "Shinya Oedo"
+    - performerId: "uzawa-shotaro"
+      role:
+        ja: "ウシミツ役"
+        en: "Ushimitsu"
+    - performerId: "iida-riho"
+      role:
+        ja: "香田澄あまり役"
+        en: "Amari Katasumi"
+    - performerId: "tachibana-tatsumaru"
+      role:
+        ja: "マリオ役"
+        en: "Mario"
+    - performerId: "hirose-chinatsu"
+      role:
+        ja: "陽比野まつり役"
+        en: "Matsuri Hibino"
+    - performerId: "uchida-aya"
+      role:
+        ja: "弥生ひな役"
+        en: "Hina Yayoi"
+    - performerId: "sagara-mayu"
+      role:
+        ja: "甘瓜みるき役"
+        en: "Miruki Amauri"
+    - performerId: "suzuki-anna"
+      role:
+        ja: "心愛れもん役"
+        en: "Lemon Kokoa"
+    - performerId: "shoji-umeka"
+      role:
+        ja: "皇あまね役"
+        en: "Amane Sumeragi"
+    - performerId: "fujidera-minori"
+      role:
+        ja: "御芽河あうる役"
+        en: "Auru Omega"
+
+- activityId: "2023-neo-doll-musical"
+  coverage: "complete"
+  sourceUrl: "https://worldcode.co.jp/neodoll/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "hirai-momoka"
+      role:
+        ja: "ツバキ役"
+        en: "Tsubaki"
+    - performerId: "suzumura-seri"
+      role:
+        ja: "リンドウ役（teamRibbon）"
+        en: "Rindō (teamRibbon)"
+    - performerId: "hayashi-coco"
+      role:
+        ja: "スズラン役（teamRibbon）"
+        en: "Suzuran (teamRibbon)"
+    - performerId: "kawasaki-akari"
+      role:
+        ja: "ユリ役（teamRibbon）"
+        en: "Yuri (teamRibbon)"
+    - performerId: "kitahara-yuuna"
+      role:
+        ja: "アザミ役（teamRibbon）"
+        en: "Azami (teamRibbon)"
+    - performerId: "ikuta-teru"
+      performances: []
+      role: { ja: "リンドウ役（teamBloom）", en: "Rindō (teamBloom)" }
+    - performerId: "yajima-minon"
+      performances: []
+      role: { ja: "スズラン役（teamBloom）", en: "Suzuran (teamBloom)" }
+    - performerId: "sato-yuria"
+      performances: []
+      role: { ja: "ユリ役（teamBloom）", en: "Yuri (teamBloom)" }
+    - performerId: "shimono-yuki"
+      performances: []
+      role: { ja: "アザミ役（teamBloom）", en: "Azami (teamBloom)" }
+    - performerId: "hamaura-ayano"
+      role:
+        ja: "ルビー役"
+        en: "Ruby"
+    - performerId: "denya-erika"
+      role:
+        ja: "サファイア役"
+        en: "Sapphire"
+    - performerId: "akane-aya"
+      role:
+        ja: "ガーネット役"
+        en: "Garnet"
+    - performerId: "makiura-itsuki"
+      role:
+        ja: "エメラルド役"
+        en: "Emerald"
+    - performerId: "harune-aki"
+      role:
+        ja: "クリスタル役"
+        en: "Crystal"
+    - performerId: "hiryu-tsukasa"
+      role:
+        ja: "千石博士（A）／桜葉博士（B）"
+        en: "Dr. Sengoku (A) / Dr. Sakuraba (B)"
+    - performerId: "tenju-mitsuki"
+      role:
+        ja: "桜葉博士（A）／千石博士（B）"
+        en: "Dr. Sakuraba (A) / Dr. Sengoku (B)"
+    - performerId: "saiga-mitsuki"
+      role:
+        ja: "声の出演"
+        en: "Voice performer"
+
+- activityId: "2025-hikarare-shi-onnadomo-happy-christmas"
+  coverage: "complete"
+  sourceUrl: "https://artistslinks.com/?p=1061"
+  defaultPerformances: "all"
+  members:
+    - performerId: "aika-ayu"
+      role:
+        ja: "中宮（藤壺）役"
+        en: "Empress (Fujitsubo)"
+    - performerId: "hayashi-coco"
+      role:
+        ja: "葵（葵上）役"
+        en: "Aoi (Aoi no Ue)"
+    - performerId: "higuchi-asami"
+      role:
+        ja: "六条姉さん（六条御息所）役"
+        en: "Rokujō (Lady Rokujō)"
+    - performerId: "aono-saho"
+      role:
+        ja: "夕子（夕顔）役"
+        en: "Yūko (Yūgao)"
+    - performerId: "oto-kurisu"
+      role:
+        ja: "わか（紫上）役"
+        en: "Waka (Murasaki no Ue)"
+    - performerId: "umeda-ayaka"
+      role:
+        ja: "HANA（末摘花）役"
+        en: "HANA (Suetsumuhana)"
+    - performerId: "nanase-ririko"
+      role:
+        ja: "チル（花散里）役"
+        en: "Chiru (Hanachirusato)"
+    - performerId: "tsuzura-destiny-ai"
+      role:
+        ja: "おぼろん（朧月夜）役"
+        en: "Oboron (Oborozukiyo)"
+    - performerId: "isaka-akane"
+      role:
+        ja: "明石役"
+        en: "Akashi"
+    - performerId: "tomikawa-chika"
+      role:
+        ja: "三女（女三宮）役"
+        en: "Third Daughter (Third Princess)"
+    - performerId: "nagatsuka-nene"
+      role:
+        ja: "第2幕コンサート"
+        en: "Act II concert"
+    - performerId: "matsunaga-kazuya"
+      role:
+        ja: "おにいさん（頭中将）役"
+        en: "Oniisan (Tō no Chūjō)"
+    - performerId: "naito-taiki"
+      role:
+        ja: "男（光源氏）役"
+        en: "Man (Hikaru Genji)"
+
+- activityId: "2026-skip-and-loafer-musical"
+  coverage: "complete"
+  sourceUrl: "https://www.marv.jp/special/skip-and-loafer/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "shimizu-miisha"
+      role:
+        ja: "岩倉美津未役"
+        en: "Mitsumi Iwakura"
+    - performerId: "yoshitaka-shion"
+      role:
+        ja: "志摩聡介役"
+        en: "Sōsuke Shima"
+    - performerId: "hayashi-coco"
+      role:
+        ja: "江頭ミカ役"
+        en: "Mika Egashira"
+    - performerId: "tanaka-riko"
+      role:
+        ja: "村重結月役"
+        en: "Yuzuki Murashige"
+    - performerId: "ota-sakurako"
+      role:
+        ja: "久留米誠役"
+        en: "Makoto Kurume"
+    - performerId: "kaminaga-keisuke"
+      role:
+        ja: "迎井司役"
+        en: "Tsukasa Mukai"
+    - performerId: "imamaki-hikaru"
+      role:
+        ja: "山田健斗役"
+        en: "Kento Yamada"
+    - performerId: "abe-rin"
+      role:
+        ja: "遠山文乃役"
+        en: "Fumino Tōyama"
+    - performerId: "fukushima-kaita"
+      role:
+        ja: "福永玖里寿役"
+        en: "Chris Fukunaga"
+    - performerId: "hirai-momoka"
+      role:
+        ja: "西城梨々華役"
+        en: "Ririka Saijō"
+    - performerId: "harada-chihiro"
+      role:
+        ja: "高嶺十貴子役"
+        en: "Tokiko Takamine"
+    - performerId: "yokoyama-kazan"
+      role:
+        ja: "兼近鳴海役"
+        en: "Narumi Kanechika"
+    - performerId: "sasaki-takashi"
+      role:
+        ja: "ナオ（岩倉直樹）役"
+        en: "Nao (Naoki Iwakura)"
+    - performerId: "kunimatsu-saori"
+      role:
+        ja: "志摩由紀役・アンサンブル"
+        en: "Yuki Shima / ensemble"
+    - performerId: "nakamura-ken"
+      role:
+        ja: "アンサンブル"
+        en: "Ensemble"
+    - performerId: "shichiri-hinano"
+      role:
+        ja: "アンサンブル"
+        en: "Ensemble"
+    - performerId: "honda-taiga"
+      role:
+        ja: "アンサンブル"
+        en: "Ensemble"
+    - performerId: "omiya-yui"
+      role:
+        ja: "アンサンブル"
+        en: "Ensemble"
+    - performerId: "itto"
+      role:
+        ja: "アンサンブル"
+        en: "Ensemble"
+    - performerId: "shake-ayano"
+      role:
+        ja: "オンステージスウィング"
+        en: "Onstage swing"
+    - performerId: "sasaki-osuke"
+      role:
+        ja: "オンステージスウィング"
+        en: "Onstage swing"
+    - performerId: "ii-takumi"
+      performances:
+        - "2026-03-06T18:00"
+        - "2026-03-07T17:30"
+        - "2026-03-08T12:00"
+        - "2026-03-10T18:00"
+        - "2026-03-12T12:30"
+        - "2026-03-13T13:00"
+        - "2026-03-15T12:00"
+        - "2026-03-20T18:00"
+        - "2026-03-21T17:30"
+      role:
+        ja: "志摩慧理役"
+        en: "Keiri Shima"
+    - performerId: "naka-yuma"
+      performances:
+        - "2026-03-07T12:00"
+        - "2026-03-08T17:30"
+        - "2026-03-10T12:30"
+        - "2026-03-11T13:00"
+        - "2026-03-12T18:00"
+        - "2026-03-14T12:00"
+        - "2026-03-14T17:30"
+        - "2026-03-21T12:00"
+        - "2026-03-22T12:00"
+      role:
+        ja: "志摩慧理役"
+        en: "Keiri Shima"
+    - performerId: "tanaka-yukimi"
+      performances:
+        - "2026-03-06T18:00"
+        - "2026-03-07T12:00"
+        - "2026-03-07T17:30"
+        - "2026-03-08T12:00"
+        - "2026-03-08T17:30"
+        - "2026-03-10T12:30"
+        - "2026-03-10T18:00"
+        - "2026-03-11T13:00"
+        - "2026-03-12T12:30"
+        - "2026-03-12T18:00"
+        - "2026-03-13T13:00"
+        - "2026-03-14T12:00"
+        - "2026-03-14T17:30"
+        - "2026-03-15T12:00"
+      role:
+        ja: "キーボード（東京）"
+        en: "Keyboards (Tokyo)"
+    - performerId: "tanaka-aoi"
+      performances:
+        - "2026-03-20T18:00"
+        - "2026-03-21T12:00"
+        - "2026-03-21T17:30"
+        - "2026-03-22T12:00"
+      role:
+        ja: "キーボード（大阪）"
+        en: "Keyboards (Osaka)"

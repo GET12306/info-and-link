@@ -327,6 +327,10 @@
       date: "2026-11-13"
     - url: "https://x.com/cocohayashi515/status/2123761291340992689"
       date: "2026-11-20"
+    - url: "https://x.com/cocohayashi515/status/2128829372484440292"
+      date: "2026-12-04"
+    - url: "https://x.com/PodcastsMs_jp/status/2126285097225613565"
+      date: "2026-11-27"
 - activityId: "2026-liberte-first-act"
   kind: "photo"
   platform: "x"
@@ -615,6 +619,11 @@
       label:
         ja: "キャラクタービジュアル公開"
         en: "Character Art Revealed"
+    - url: "https://x.com/kotoravel2026/status/2127993615364632679"
+      date: "2026-12-02"
+      label:
+        ja: "顔合わせ"
+        en: "Meeting"
 - activityId: "2024-coco-ichiban-photobook-release-events-2"
   kind: "photo"
   platform: "x"
@@ -826,6 +835,8 @@
       date: "2026-11-21"
     - url: "https://x.com/bang_dream_mygo/status/2123954522158760416"
       date: "2026-11-21"
+    - url: "https://x.com/WONDERLIVET/status/2127664347317166384"
+      date: "2026-12-01"
 - activityId: "tricolor"
   kind: "post"
   platform: "x"
@@ -1504,6 +1515,11 @@
       label:
         ja: "コメント動画"
         en: "Comment Video"
+    - url: "https://x.com/anisama/status/2129848398538838209"
+      date: "2026-12-07"
+      label:
+        ja: "CM映像公開中"
+        en: "TV Commercial Now Airing"
 - activityId: "2026-piano-bar-claps-2"
   kind: "post"
   platform: "x"
@@ -1527,3 +1543,154 @@
       date: "2026-11-24"
     - url: "https://www.instagram.com/p/DgG7TLbTfg6/"
       date: "2026-11-24"
+
+- activityId: "2024-nijigasaki-7th-live"
+  kind: "video"
+  platform: "youtube"
+  title: { ja: "ライブ公式ダイジェスト", en: "Official concert highlights" }
+  links:
+    - url: "https://www.youtube.com/watch?v=1Unr9l4SNQA"
+      date: "2025-05-20"
+
+- activityId: "2024-nijigasaki-7th-live"
+  kind: "other"
+  platform: "web"
+  title: { ja: "Blu-ray Memorial BOX", en: "Blu-ray Memorial BOX" }
+  description: { ja: "両公演を収録。2025年6月18日発売。", en: "Includes both performances. Released June 18, 2025." }
+  links:
+    - url: "https://lantis.jp/topics/news/5256/"
+      date: "2025-03-27"
+
+- activityId: "2023-2024-nijigasaki-6th-live"
+  kind: "other"
+  platform: "web"
+  title: { ja: "Blu-ray Memorial BOX", en: "Blu-ray Memorial BOX" }
+  description: { ja: "愛知・神奈川公演の映像を収録。", en: "Includes footage from the Aichi and Kanagawa shows." }
+  links:
+    - url: "https://catalog.bandainamcomusiclive.co.jp/release/71884/"
+      date: "2024-07-31"
+- activityId: "2026-koto-aru-ravel"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "キャストポスト"
+    en: "Other Cast Members' Posts"
+  links:
+    - url: "https://x.com/ZuimaroAwashima/status/2127585577877000458"
+      date: "2026-12-01"
+      label:
+        ja: "粟島瑞丸"
+        en: "Zuimaro Awashima"
+    - url: "https://x.com/ZuimaroAwashima/status/2129418083102248975"
+      date: "2026-12-06"
+      label:
+        ja: "粟島瑞丸"
+        en: "Zuimaro Awashima"
+- activityId: "2027-01-reading-minamoto"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "公式ポスト"
+    en: "Official Posts"
+  links:
+    - url: "https://x.com/LOGproject_info/status/2128451398216065186"
+      date: "2026-12-03"
+      label:
+        ja: "キャラクタービジュアル公開"
+        en: "Character Art Revealed"
+- activityId: "2024-01-first-haohao-sports-day"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "公式ポスト"
+    en: "Official Posts"
+  links:
+    - url: "https://x.com/heihei_kikaku/status/1749038376593097015"
+      date: "2024-01-21"
+      label:
+        ja: "全公演終了"
+        en: "All Performances Have Ended"
+- activityId: "2024-01-first-haohao-sports-day"
+  kind: "video"
+  platform: "x"
+  title:
+    ja: "FCポスト"
+    en: "Fan Club Posts"
+  links:
+    - url: "https://x.com/hayashicoco1/status/1728730323654267257"
+      date: "2023-11-26"
+    - url: "https://x.com/hayashicoco1/status/1731999358898339919"
+      date: "2023-12-05"
+    - url: "https://x.com/hayashicoco1/status/1749032451161440622"
+      date: "2024-01-21"
+    - url: "https://x.com/hayashicoco1/status/1727673356495794512"
+      date: "2023-11-23"
+    - url: "https://x.com/hayashicoco1/status/1728269781332275493"
+      date: "2023-11-25"
+- activityId: "2024-01-first-haohao-sports-day"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "ココポスト"
+    en: "Coco's Posts"
+  links:
+    - url: "https://x.com/cocohayashi515/status/1749057806370795611"
+      date: "2024-01-21"
+    - url: "https://x.com/cocohayashi515/status/1748875370449764696"
+      date: "2024-01-21"
+      label:
+        ja: "本日です"
+        en: "It's today"
+    - url: "https://x.com/cocohayashi515/status/1724948369943175323"
+      date: "2023-11-16"
+      label:
+        ja: "チケット先行受付中"
+        en: "Advance Ticket Sales Now Open"
+    - url: "https://x.com/cocohayashi515/status/1748975997393989897"
+      date: "2024-01-21"
+      label:
+        ja: "昼の部終了"
+        en: "The Matinee Has Ended"
+    - url: "https://x.com/cocohayashi515/status/1727989313265426453"
+      date: "2023-11-24"
+      label:
+        ja: "グッズの事前通販がスタート"
+        en: "Pre-sale of Merchandise Begins"
+    - url: "https://x.com/cocohayashi515/status/1749054331121483943"
+      date: "2024-01-21"
+      label:
+        ja: "ありがとうございました"
+        en: "Thank you for coming"
+    - url: "https://x.com/cocohayashi515/status/1749054967846158519"
+      date: "2024-01-21"
+      label:
+        ja: "事後物販スタート"
+        en: "Post-Event Merchandise Sales Begin"
+    - url: "https://x.com/cocohayashi515/status/1728405834928214165"
+      date: "2023-11-25"
+    - url: "https://x.com/cocohayashi515/status/1749057922787860931"
+      date: "2024-11-21"
+- activityId: "2024-01-first-haohao-sports-day"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "キャストポスト"
+    en: "Other Cast Members' Posts"
+  links:
+    - url: "https://x.com/AmanoSatomiToro/status/1749380766109495468"
+      date: "2024-01-22"
+      label:
+        ja: "天野聡美"
+        en: "Satomi Amano"
+    - url: "https://x.com/s_schisa/status/1749059188591145239"
+      date: "2024-01-21"
+      label:
+        ja: "菅沼千紗"
+        en: "Chisa Suganuma"
+    - url: "https://x.com/ShibaNori914/status/1748989583273103468"
+      date: "2024-01-21"
+      label:
+        ja: "芝崎典子"
+        en: "Nori Shiba"
+    - url: "https://x.com/noriko_tama/status/1749035515821850697"
+      date: "2024-01-21"

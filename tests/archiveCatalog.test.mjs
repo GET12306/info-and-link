@@ -10,6 +10,23 @@ const { MemoryRouter } = await server.ssrLoadModule("react-router-dom")
 const { default: Entry } = await server.ssrLoadModule("/src/components/ArchivedActivityEntry.tsx")
 const base = { id: "test", title: {ja:"公演",en:"Show"}, category:"Live",scheduleLabel:"2025.01.01",link:"https://example.com/show" }
 const render = activity => renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Entry,{activity,lang:"en"})))
+test("cast disclosures appear in the museum archive only", async () => {
+  const { default: ActivityRow } = await server.ssrLoadModule("/src/components/ActivityRow.tsx")
+  const activity = {
+    ...base,
+    id: "2022-mygo-1st-live",
+    sources: [{ label: "Event record", url: "https://example.com/record" }],
+  }
+  const appearance = renderToStaticMarkup(createElement(MemoryRouter, null,
+    createElement(ActivityRow, { activity, lang: "en" })))
+  const archive = render(activity)
+
+  assert.doesNotMatch(appearance, /Cast \(\d+\)/)
+  assert.match(archive, /Cast \(6\)/)
+  assert.match(appearance, />Sources<\/summary>/)
+  assert.match(archive, />Sources<\/summary>/)
+})
+
 test("ticket records keep their total including undated entries and defer details until opened",()=>{
   const html=render({...base,ticketInfo:{link:"https://example.com/tickets",price:{ja:"共通料金",en:"Shared price"},entries:[{type:{ja:"抽選",en:"Lottery"},scheduleLabel:"2024.12",description:{ja:"記録",en:"Archived note"}},{type:{ja:"一般",en:"General"},scheduleLabel:"2024.12.20",price:{ja:"個別料金",en:"Specific price"},link:"https://example.com/general"}]}})
   assert.match(html,/Ticket records \(2\)/)

@@ -73,7 +73,8 @@ export default function VenueDetails({ lang }: { lang: Language }) {
   const venue = getVenue(venueId)
   const now = useJapanNow()
   const t = TRANSLATIONS[lang]
-  const fromDirectory = (useLocation().state as { fromVenueArchive?: boolean } | null)?.fromVenueArchive
+  const directory = useLocation().state as { fromVenueArchive?: boolean; directorySearch?: string } | null
+  const fromDirectory = directory?.fromVenueArchive
   const [copied, setCopied] = useState<"name" | "address" | null>(null)
   const records = useMemo(() => sortActivityRecords(ACTIVITIES_BY_VENUE.get(venueId) ?? [], activity => activity), [venueId])
 
@@ -103,7 +104,7 @@ export default function VenueDetails({ lang }: { lang: Language }) {
       <PageHeader
         title={getVenueName(venue, lang)}
         subtitle={venue.formalName ? localize(venue.formalName, lang) : undefined}
-        backLink={fromDirectory ? { to: "/museum/venues", label: t.venue_archive }
+        backLink={fromDirectory ? { to: `/museum/venues${directory.directorySearch ?? ""}`, label: t.venue_archive }
           : { to: "/activities", label: lang === "ja" ? "活動情報へ戻る" : "Back to events" }}
       >
         {venue.status && (

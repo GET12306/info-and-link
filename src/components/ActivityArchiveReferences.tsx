@@ -14,13 +14,17 @@ export function CastScheduleLabel({ count, lang }: { count: number; lang: Langua
   </span>
 }
 
-export default function ActivityArchiveReferences({ activity, lang }: { activity: Activity; lang: Language }) {
+export default function ActivityArchiveReferences({ activity, lang, showCast = false }: {
+  activity: Activity
+  lang: Language
+  showCast?: boolean
+}) {
   const t = TRANSLATIONS[lang]
-  const cast = ACTIVITY_CASTS_BY_ID.get(activity.id)
+  const cast = showCast ? ACTIVITY_CASTS_BY_ID.get(activity.id) : undefined
   const shared = cast ? getSharedCastPerformances(activity, cast) : undefined
   return <>
     {cast && <CatalogDisclosure deferMount label={t.cast_count.replace("{count}", String(cast.members.length))}>
-      <p className="mb-2 text-xs leading-5 text-coco-ink/55">{cast.coverage === "partial" ? t.cast_partial : t.cast_complete}</p>
+      {cast.coverage === "partial" && <p className="mb-2 text-xs leading-5 text-coco-ink/55">{t.cast_partial}</p>}
       <ul className="grid min-w-0 gap-x-4 gap-y-2 sm:grid-cols-2">
         {cast.members.map(member => {
           const performer = PERFORMERS_BY_ID.get(member.performerId)
@@ -38,7 +42,6 @@ export default function ActivityArchiveReferences({ activity, lang }: { activity
           </li>
         })}
       </ul>
-      <div className="mt-3"><CatalogTextLink href={cast.sourceUrl}>{t.cast_source}</CatalogTextLink></div>
     </CatalogDisclosure>}
     {!!activity.sources?.length && <CatalogDisclosure deferMount label={t.activity_sources}>
       <ul className="space-y-1">{activity.sources.map(source => <li key={source.url}>

@@ -30,7 +30,7 @@ export default function ArchivedActivityEntry({ activity, lang }: { activity: Ac
     {description && <p className="mt-2 break-words text-sm leading-6 text-coco-ink/60">{description}</p>}
     {hasEpisodeArchive(activity) ? <ProgramEpisodes activity={activity} lang={lang} compact showResources={false} /> : !activity.recurrence && <ActivityPerformanceDetails compact performances={activity.performances} durationMinutes={activity.durationMinutes} sourceZone={activity.timeZone} lang={lang} startLabel={activity.category === "Program" ? t.milestone_update : undefined} />}
     <ActivityResourcesDisclosure activityId={activity.id} lang={lang} />
-    <ActivityArchiveReferences activity={activity} lang={lang} />
+    <ActivityArchiveReferences activity={activity} lang={lang} showCast />
     {tickets.length > 0 && <CatalogDisclosure deferMount label={t.archived_ticket_records.replace("{count}", String(tickets.length))}>
       {() => <div className="divide-y divide-coco-ink/10">
         {tickets.map((entry, index) => <section key={index} className="space-y-2 py-3 first:pt-0">

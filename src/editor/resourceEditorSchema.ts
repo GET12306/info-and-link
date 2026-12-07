@@ -97,6 +97,7 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
     fields: [
       { key: "id", kind: "text", required: true },
       { key: "name", kind: "archiveText", required: true },
+      { key: "reading", kind: "text", placeholder: "よみがな" },
       { key: "aliases", kind: "array", item: { key: "alias", kind: "text", required: true } },
     ],
     create: () => ({ id: "", name: { ja: "", en: "" } }),

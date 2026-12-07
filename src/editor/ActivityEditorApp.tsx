@@ -311,6 +311,9 @@ export default function ActivityEditorApp({ active = true }: { active?: boolean 
                   <LocalizedEditor label="description" value={selectedActivity.description} multiline onChange={(value) => updateLocalized("description", value)} />
                   <FieldEditor key={selectedId} field={ACTIVITY_SOURCE_FIELD} path="" record={selectedActivity}
                     onChange={record => updateSelected(record as EditorActivity)} />
+                  <p>校对来源（仅编辑器可见）</p>
+                  <FieldEditor key={selectedId + "-editorSources"} field={{ ...ACTIVITY_SOURCE_FIELD, key: "editorSources" }} path="" record={selectedActivity}
+                    onChange={record => updateSelected(record as EditorActivity)} />
                 </section>
               ))}
 

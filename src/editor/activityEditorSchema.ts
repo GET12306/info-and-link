@@ -117,5 +117,6 @@ export const ACTIVITY_EDITOR_KNOWN_FIELDS = new Set([
   "description",
   "link",
   "sources",
+  "editorSources",
   "ticketInfo",
 ])

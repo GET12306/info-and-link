@@ -38,9 +38,19 @@ test("concurrent saves serialize revision checks and acknowledge the actual disk
   assert.equal(parse(disk)[0].title.en, successful.title)
   assert.equal(createHash("sha256").update(disk).digest("hex"), successful.body.revision)
 
-  const unregisteredVenue = await save("Unregistered venue", successful.body.revision, { venueIds: ["missing-venue"] })
+  const editorSources = [{ label: "For verification", url: "https://example.com/report" }]
+  const unregisteredVenue = await save("Unregistered venue", successful.body.revision, { venueIds: ["missing-venue"], editorSources })
   assert.equal(unregisteredVenue.status, 200)
-  assert.deepEqual(parse(await readFile(file, "utf8"))[0].venueIds, ["missing-venue"])
+  const savedActivity = parse(await readFile(file, "utf8"))[0]
+  assert.deepEqual(savedActivity.venueIds, ["missing-venue"])
+  assert.deepEqual(savedActivity.editorSources, editorSources)
+  const loaded = await new Promise((resolve, reject) => {
+    const request = Readable.from([])
+    Object.assign(request, { url: "/__activity-editor/activities", method: "GET", socket: { remoteAddress: "127.0.0.1" } })
+    const response = { statusCode: 200, setHeader() {}, end(body) { resolve(JSON.parse(body)) } }
+    Promise.resolve(handler(request, response, () => reject(new Error("API not handled")))).catch(reject)
+  })
+  assert.deepEqual(loaded.activities[0].editorSources, editorSources)
   assert.equal((await save("Next", unregisteredVenue.body.revision)).status, 200)
   assert.equal(parse(await readFile(file, "utf8"))[0].title.en, "Next")
   assert.deepEqual((await readdir(directory)).filter(name => name.endsWith(".tmp")), [])

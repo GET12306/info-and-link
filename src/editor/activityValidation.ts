@@ -513,6 +513,7 @@ export function validateActivities(value: unknown, venueIds?: ReadonlySet<string
       issues.push({ path: `${path}.link`, message: "活动链接必须是 HTTP(S) URL", severity: "error" })
     }
     issues.push(...validateActivitySources(activity.sources, `${path}.sources`).map(issue => ({ ...issue, severity: "error" as const })))
+    issues.push(...validateActivitySources(activity.editorSources, `${path}.editorSources`).map(issue => ({ ...issue, severity: "error" as const })))
     validateOptionalDate(activity.startDate, `${path}.startDate`, issues)
     validateOptionalDate(activity.endDate, `${path}.endDate`, issues)
     if (typeof activity.startDate === "string" && typeof activity.endDate === "string" && activity.endDate < activity.startDate) {

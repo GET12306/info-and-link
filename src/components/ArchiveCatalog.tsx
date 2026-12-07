@@ -28,11 +28,13 @@ export function CatalogFilterBar<T extends string>({
   options,
   value,
   onChange,
+  compact = false,
 }: {
   label: string
   options: ReadonlyArray<{ value: T; label: string }>
   value: T
   onChange: (value: T) => void
+  compact?: boolean
 }) {
   return <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
     {options.map(option => <button
@@ -40,7 +42,7 @@ export function CatalogFilterBar<T extends string>({
       type="button"
       aria-pressed={value === option.value}
       onClick={() => onChange(option.value)}
-      className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent ${value === option.value ? "border-coco-accent bg-coco-accent text-white" : "grid-line text-coco-ink/60 hover:border-coco-accent/50 hover:text-coco-accent"}`}
+      className={`rounded-full border text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent ${compact ? "min-h-9 min-w-9 px-2" : "px-4 py-2"} ${value === option.value ? "border-coco-accent bg-coco-accent text-white" : "grid-line text-coco-ink/60 hover:border-coco-accent/50 hover:text-coco-accent"}`}
     >
       {option.label}
     </button>)}

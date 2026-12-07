@@ -88,6 +88,7 @@ export interface ActivitySource {
 export interface Performer {
   id: string;
   name: ArchiveText;
+  reading?: string;
   aliases?: string[];
 }
 
@@ -142,6 +143,7 @@ export interface VenueTransport {
 export interface Venue {
   id: string;
   name: LocalizedText;
+  reading?: string;
   formalName?: LocalizedText;
   formerName?: LocalizedText;
   aliases?: Partial<Record<Language, string[]>>;

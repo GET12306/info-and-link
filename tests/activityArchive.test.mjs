@@ -46,6 +46,12 @@ test("the performer query uses show assignments for recurring casts, opening act
   assert.deepEqual(find("nakamachi-arale", concert).sharedPerformances, [])
   assert.equal(find("kohinata-mika", concert), undefined, "the organizer reported a withdrawal")
   assert.equal(find("kubota-miyu", "2025-animejapan-nijigasaki-news-stage").sharedPerformances[0].startAt, "2025-03-23T15:35")
+  const neoDoll = "2023-neo-doll-musical"
+  assert.equal(activities.find(activity => activity.id === neoDoll).performances.length, 7)
+  assert.equal(find("suzumura-seri", neoDoll).sharedPerformances.length, 7)
+  for (const performerId of ["ikuta-teru", "yajima-minon", "sato-yuria", "shimono-yuki"]) {
+    assert.deepEqual(find(performerId, neoDoll).sharedPerformances, [])
+  }
   const stage = "2025-assault-lily-shinsetsu-odaiba"
   assert.deepEqual(find("makihara-yui", stage).sharedPerformances.map(item => item.id), ["show-01", "show-02", "show-03", "show-04", "show-05"])
   assert.deepEqual(find("harusaki-non", stage).sharedPerformances.map(item => item.id), ["show-06", "show-07", "show-08", "show-09"])
@@ -81,11 +87,37 @@ test("renamed venues are searchable by old name and keep activities from both na
   assert.equal(indexActivitiesByVenue([{ id: "unlinked", venueNote: venue.formerName }]).size, 0)
 })
 
-function renderRoute(Component, entry, path, state) {
-  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [{ pathname: entry, state }] },
-    createElement(Routes, null, createElement(Route, { path, element: createElement(Component, { lang: "en" }) }))
+function renderRoute(Component, entry, path, state, lang = "en") {
+  const { pathname, search } = new URL(entry, "https://example.test")
+  return renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [{ pathname, search, state }] },
+    createElement(Routes, null, createElement(Route, { path, element: createElement(Component, { lang }) }))
   ))
 }
+
+test("the directories render only one page and apply locale initials, order and search before pagination", async () => {
+  const { default: PerformerArchive } = await server.ssrLoadModule("/src/pages/PerformerArchive.tsx")
+  const { default: VenueArchive } = await server.ssrLoadModule("/src/pages/VenueArchive.tsx")
+  const first = renderRoute(PerformerArchive, "/museum/performers", "/museum/performers")
+  const second = renderRoute(PerformerArchive, "/museum/performers?page=2", "/museum/performers")
+  const links = html => [...html.matchAll(/href="(\/museum\/performers\/[^"]+)"/g)].map(match => match[1])
+  assert.equal(links(first).length, 24)
+  assert.equal(links(second).length, 24)
+  assert.ok(links(second).every(link => !links(first).includes(link)))
+  assert.match(second, /25–48 of/)
+  const japanese = renderRoute(PerformerArchive, "/museum/performers?initial=%E3%81%8B&q=クボタ&page=99",
+    "/museum/performers", undefined, "ja")
+  assert.deepEqual(links(japanese), ["/museum/performers/kubota-miyu"])
+
+  const venuePage = renderRoute(VenueArchive, "/museum/venues?page=2", "/museum/venues")
+  assert.equal((venuePage.match(/href="\/venues\//g) ?? []).length, 24)
+  const venues = query => renderRoute(VenueArchive, `/museum/venues?${query}`, "/museum/venues", undefined, "ja")
+  const formerName = encodeURIComponent("武蔵野の森 総合スポーツプラザ")
+  assert.match(venues(`initial=%E3%81%8B&q=${formerName}`), /href="\/venues\/keio-arena-tokyo"/)
+  const ascending = venues("index=latin&initial=Z")
+  const descending = venues("index=latin&initial=Z&sort=desc")
+  assert.ok(ascending.indexOf("/venues/zepp-divercity-tokyo") < ascending.indexOf("/venues/zepp-sapporo"))
+  assert.ok(descending.indexOf("/venues/zepp-divercity-tokyo") > descending.indexOf("/venues/zepp-sapporo"))
+})
 
 test("the new Museum entries lead to directories and the indexes link directly to activity records", async () => {
   const { default: Museum } = await server.ssrLoadModule("/src/pages/Museum.tsx")
@@ -99,10 +131,16 @@ test("the new Museum entries lead to directories and the indexes link directly t
   assert.match(performer, /Shared performances: 1/)
   assert.match(performer, /datetime="2025-03-23T06:35:00.000Z"/i)
   assert.match(performer, /href="\/museum\/activities\?activity=2025-animejapan-nijigasaki-news-stage"/)
+  const fromPerformerPage = renderRoute(PerformerArchive, "/museum/performers/kubota-miyu", "/museum/performers/:performerId",
+    { directorySearch: "?initial=M&page=2" })
+  assert.match(fromPerformerPage, /href="\/museum\/performers\?initial=M&amp;page=2"/)
   const venue = renderRoute(VenueDetails, "/venues/keio-arena-tokyo", "/venues/:venueId", { fromVenueArchive: true })
   assert.match(venue, /href="\/museum\/venues"/)
   assert.match(venue, /href="\/museum\/activities\?activity=2024-mygo-6th-live"/)
   assert.match(venue, /href="\/museum\/activities\?activity=2025-mygo-8th-live"/)
+  const fromVenuePage = renderRoute(VenueDetails, "/venues/keio-arena-tokyo", "/venues/:venueId",
+    { fromVenueArchive: true, directorySearch: "?index=latin&initial=K" })
+  assert.match(fromVenuePage, /href="\/museum\/venues\?index=latin&amp;initial=K"/)
 })
 
 test("the migrated official title link keeps the former Eventernote reference", () => {

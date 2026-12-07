@@ -33,7 +33,7 @@ test("the current activity file has stable unique IDs and passes editor validati
   )
 })
 
-test("Skip and Loafer keeps the complete timed schedule and archived ticket details", () => {
+test("Skip and Loafer keeps the complete timed schedule and both first advance lotteries", () => {
   const activity = activities.find((item) => item.id === "2026-skip-and-loafer-musical")
   assert.equal(activity.performances.length, 18)
   assert.ok(activity.performances.every((performance) => performance.startAt))
@@ -41,7 +41,10 @@ test("Skip and Loafer keeps the complete timed schedule and archived ticket deta
   assert.equal(activity.performances.at(-1).startAt, "2026-03-22T12:00")
   assert.equal(activity.durationMinutes, 150)
   assert.deepEqual(activity.venueIds, ["theater-h", "umeda-theater-drama-city"])
-  assert.equal(activity.ticketInfo.entries.length, 10)
+  assert.deepEqual(activity.ticketInfo.entries.map(({ startAt, endAt }) => [startAt, endAt]), [
+    ["2025-10-24T12:00", "2025-11-17T23:59"],
+    ["2025-10-24T12:00", "2025-11-04T23:59"],
+  ])
 })
 
 test("the Hong Kong doors-open milestone survives schedule normalization", () => {

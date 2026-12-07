@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useLocation, useParams } from "react-router-dom"
 import { ArchiveCatalog, CatalogEntry, CatalogEntryTitle, CatalogFilterBar, CatalogGrid } from "../components/ArchiveCatalog"
+import ArchiveDirectory from "../components/ArchiveDirectory"
 import ActivityIndexEntry from "../components/ActivityIndexEntry"
 import { CastScheduleLabel } from "../components/ActivityArchiveReferences"
 import ACTIVITIES from "../data/activities"
@@ -10,7 +11,8 @@ import useJapanNow from "../hooks/useJapanNow"
 import { TRANSLATIONS } from "../i18n"
 import type { Language } from "../types"
 import { castPerformanceKey } from "../utils/activityCastSchedule"
-import { indexActivitiesByPerformer, matchesDirectoryQuery, sortActivityRecords } from "../utils/activityIndex"
+import { indexActivitiesByPerformer, sortActivityRecords } from "../utils/activityIndex"
+import { directoryReading, normalizeKana } from "../utils/directoryIndex"
 import { localizedText } from "../utils/localizedText"
 import { formatScheduleDateTime } from "../utils/scheduleDisplay"
 import { dateTimeForViewer } from "../utils/timeZone"
@@ -20,36 +22,34 @@ type CastFilter = "all" | "shared" | "no-shared"
 
 function PerformerDirectory({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
-  const [query, setQuery] = useState("")
-  const performers = PERFORMERS.filter(performer => performer.id !== COCO_PERFORMER_ID &&
-    matchesDirectoryQuery(query, [
-      performer.id, localizedText(performer.name, "ja"), localizedText(performer.name, "en"), ...(performer.aliases ?? []),
-    ])
-  ).map(performer => ({ ...performer, label: localizedText(performer.name, lang) }))
-    .sort((a, b) => a.label.localeCompare(b.label, lang))
+  const performers = useMemo(() => PERFORMERS.filter(performer => performer.id !== COCO_PERFORMER_ID)
+    .map(({ id, name, aliases, reading }) => {
+      const japanese = typeof name === "string" ? name : name.ja ?? ""
+      const english = typeof name === "string" ? (/^[\s\p{P}]*\p{Script=Latin}/u.test(name.normalize("NFKC")) ? name : "") : name.en ?? ""
+      const kanaAlias = /^\p{Script=Han}/u.test(japanese) ? aliases?.find(alias => /^[ぁ-ゖー\s]+$/.test(normalizeKana(alias))) : undefined
+      return {
+        id, label: localizedText(name, lang), latin: english || id,
+        reading: directoryReading(japanese, reading ?? kanaAlias, id),
+        searchNames: [id, japanese, english, ...(aliases ?? [])],
+      }
+    }), [lang])
 
   return <ArchiveCatalog title={t.performer_archive} backLabel={t.back_to_museum}>
-    <div className="catalog-toolbar">
-      <label>
-        <span className="mb-1.5 block text-xs text-coco-ink/60">{t.performer_search}</span>
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-      </label>
-    </div>
-    {performers.length > 0 ? <CatalogGrid>
-      {performers.map(performer => <CatalogEntry key={performer.id}>
+    <ArchiveDirectory entries={performers} lang={lang} searchLabel={t.performer_search}
+      renderEntry={(performer, directorySearch) => <CatalogEntry key={performer.id}>
         <CatalogEntryTitle>
-          <Link to={`/museum/performers/${performer.id}`} className="hover:text-coco-accent">{performer.label}</Link>
+          <Link to={`/museum/performers/${performer.id}`} state={{ directorySearch }} className="hover:text-coco-accent">{performer.label}</Link>
         </CatalogEntryTitle>
         <p className="mt-1 text-xs text-coco-ink/55">
           {t.activity_record_count.replace("{count}", String(byPerformer.get(performer.id)?.length ?? 0))}
         </p>
-      </CatalogEntry>)}
-    </CatalogGrid> : <p className="text-sm text-coco-ink/60">{t.museum_search_no_results}</p>}
+      </CatalogEntry>} />
   </ArchiveCatalog>
 }
 
 function PerformerDetails({ performerId, lang }: { performerId: string; lang: Language }) {
   const t = TRANSLATIONS[lang]
+  const directory = useLocation().state as { directorySearch?: string } | null
   const now = useJapanNow()
   const [filter, setFilter] = useState<CastFilter>("all")
   const performer = PERFORMERS_BY_ID.get(performerId)
@@ -59,7 +59,7 @@ function PerformerDetails({ performerId, lang }: { performerId: string; lang: La
 
   return <ArchiveCatalog
     title={performer ? localizedText(performer.name, lang) : t.performer_not_found}
-    backTo="/museum/performers" backLabel={t.performer_archive}
+    backTo={`/museum/performers${directory?.directorySearch ?? ""}`} backLabel={t.performer_archive}
   >
     {records.length > 0 && <>
       <p className="text-sm leading-6 text-coco-ink/60">{t.cast_filter_explanation}</p>

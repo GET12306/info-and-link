@@ -1,5 +1,5 @@
 # 共演者档案。每个人使用一个永久 ID，别名只用于搜索。
-# name 可填写 ja/en，或单一名称；aliases 可省略。
+# name 可填写 ja/en，或单一名称；reading（假名读音）与 aliases 可省略。
 
 - id: "hayashi-coco"
   name: { ja: "林 鼓子", en: "Coco Hayashi" }
@@ -72,6 +72,21 @@
 
 - id: "uchida-shu"
   name: { ja: "内田秀", en: "Shu Uchida" }
+
+- id: "sagara-mayu"
+  name: { ja: "相良茉優", en: "Mayu Sagara" }
+
+- id: "maeda-kaori"
+  name: { ja: "前田佳織里", en: "Kaori Maeda" }
+
+- id: "kito-akari"
+  name: { ja: "鬼頭明里", en: "Akari Kito" }
+
+- id: "sashide-maria"
+  name: { ja: "指出毬亜", en: "Maria Sashide" }
+
+- id: "homoto-akina"
+  name: { ja: "法元明菜", en: "Akina Homoto" }
 
 - id: "yokoyama-yui"
   name: { ja: "横山結衣", en: "Yui Yokoyama" }
@@ -180,3 +195,862 @@
 
 - id: "sena"
   name: { ja: "星波" }
+
+- id: "nitta-emi"
+  name: { ja: "新田恵海", en: "Emi Nitta" }
+
+- id: "uchida-aya"
+  name: { ja: "内田 彩", en: "Aya Uchida" }
+
+- id: "iida-riho"
+  name: { ja: "飯田里穂", en: "Riho Iida" }
+
+- id: "pile"
+  name: { ja: "Pile", en: "Pile" }
+
+- id: "inami-anju"
+  name: { ja: "伊波杏樹", en: "Anju Inami" }
+
+- id: "aida-rikako"
+  name: { ja: "逢田梨香子", en: "Rikako Aida" }
+
+- id: "saito-shuka"
+  name: { ja: "斉藤朱夏", en: "Shuka Saito" }
+
+- id: "kobayashi-aika"
+  name: { ja: "小林愛香", en: "Aika Kobayashi" }
+
+- id: "takatsuki-kanako"
+  name: { ja: "高槻かなこ", en: "Kanako Takatsuki" }
+
+- id: "date-sayuri"
+  name: { ja: "伊達さゆり", en: "Sayuri Date" }
+
+- id: "liyuu"
+  name: { ja: "Liyuu", en: "Liyuu" }
+
+- id: "misaki-nako"
+  name: { ja: "岬 なこ", en: "Nako Misaki" }
+
+- id: "payton-naomi"
+  name: { ja: "ペイトン尚未", en: "Naomi Payton" }
+
+- id: "aoyama-nagisa"
+  name: { ja: "青山なぎさ", en: "Nagisa Aoyama" }
+
+- id: "suzuhara-nozomi"
+  name: { ja: "鈴原希実", en: "Nozomi Suzuhara" }
+
+- id: "yabushima-akane"
+  name: { ja: "薮島朱音", en: "Akane Yabushima" }
+
+- id: "okuma-wakana"
+  name: { ja: "大熊和奏", en: "Wakana Okuma" }
+
+- id: "emori-aya"
+  name: { ja: "絵森 彩", en: "Aya Emori" }
+
+- id: "yuina"
+  name: { ja: "結那", en: "Yuina" }
+
+- id: "sakakura-sakura"
+  name: { ja: "坂倉 花", en: "Sakura Sakakura" }
+
+- id: "nirei-nozomi"
+  name: { ja: "楡井希実", en: "Nozomi Nirei" }
+
+- id: "nonaka-kokona"
+  name: { ja: "野中ここな", en: "Kokona Nonaka" }
+
+- id: "hanamiya-nina"
+  name: { ja: "花宮初奈", en: "Nina Hanamiya" }
+
+- id: "sasaki-kotoko"
+  name: { ja: "佐々木琴子", en: "Kotoko Sasaki" }
+
+- id: "kan-kanna"
+  name: { ja: "菅 叶和", en: "Kanna Kan" }
+
+- id: "tsukine-kona"
+  name: { ja: "月音こな", en: "Kona Tsukine" }
+
+- id: "sakurai-hina"
+  name: { ja: "櫻井陽菜", en: "Hina Sakurai" }
+
+- id: "hayama-fuka"
+  name: { ja: "葉山風花", en: "Fuka Hayama" }
+
+- id: "kurusu-rin"
+  name: { ja: "来栖りん", en: "Rin Kurusu" }
+
+- id: "miyake-miu"
+  name: { ja: "三宅美羽", en: "Miu Miyake" }
+
+- id: "shindo-amane"
+  name: { ja: "進藤あまね", en: "Amane Shindo" }
+
+- id: "hoshimiya-juria"
+  name: { ja: "星宮じゅりあ", en: "Juria Hoshimiya" }
+
+- id: "asahi-kana"
+  name: { ja: "朝陽花菜", en: "Kana Asahi" }
+
+- id: "yuasa-kanae"
+  name: { ja: "湯浅かなえ", en: "Kanae Yuasa" }
+
+- id: "ayasaki-honon"
+  name: { ja: "綾咲穂音", en: "Honon Ayasaki" }
+
+- id: "endo-rina"
+  name: { ja: "遠藤璃菜", en: "Rina Endo" }
+
+- id: "miyano-seri"
+  name: { ja: "宮野 芹", en: "Seri Miyano" }
+
+- id: "fujino-kokoro"
+  name: { ja: "藤野こころ", en: "Kokoro Fujino" }
+
+- id: "sakano-aiu"
+  name: { ja: "坂野愛羽", en: "Aiha Sakano" }
+
+- id: "seko-ria"
+  name: { ja: "瀬古梨愛", en: "Ria Seko" }
+
+- id: "okumura-yuki"
+  name: { ja: "奥村優季", en: "Yuki Okumura" }
+
+- id: "amasawa-akane"
+  name: { ja: "天沢朱音", en: "Akane Amasawa" }
+
+- id: "kotomori-honoka"
+  name: { ja: "小戸森穂花", en: "Honoka Kotomori" }
+
+- id: "suzunose-aone"
+  name: { ja: "涼ノ瀬葵音", en: "Aoi Suzunose" }
+
+- id: "horiuchi-marina"
+  name: { ja: "堀内まり菜", en: "Marina Horiuchi" }
+
+- id: "asai-nanami"
+  name: { ja: "浅井七海", en: "Nanami Asai" }
+
+- id: "yasumoto-ayaka"
+  name: { ja: "安本彩花", en: "Ayaka Yasumoto" }
+
+- id: "an-julia"
+  name: { ja: "杏 ジュリア", en: "Julia An" }
+
+- id: "nakamura-yuna"
+  name: { ja: "仲村悠菜", en: "Yuna Nakamura" }
+
+- id: "shimizu-riko"
+  name: { ja: "清水理子", en: "Riko Shimizu" }
+
+- id: "rina"
+  name: { ja: "里菜", en: "Rina" }
+
+- id: "yura-akari"
+  name: { ja: "由良朱合", en: "Akari Yura" }
+
+- id: "miyamoto-karin"
+  name: { ja: "宮本佳林", en: "Karin Miyamoto" }
+
+- id: "minamino-hana"
+  name: { ja: "南野巴那", en: "Hana Minamino" }
+
+- id: "oikawa-yui"
+  name: { ja: "及川結依", en: "Yui Oikawa" }
+
+- id: "inoue-neo"
+  name: { ja: "井上音生", en: "Neo Inoue" }
+
+- id: "murayama-yuka"
+  name: { ja: "村山結香", en: "Yuka Murayama" }
+
+- id: "furihata-ai"
+  name: { ja: "降幡 愛", en: "Ai Furihata" }
+
+- id: "tano-asami"
+  name: { ja: "田野アサミ", en: "Asami Tano" }
+
+- id: "sato-hinata"
+  name: { ja: "佐藤日向", en: "Hinata Sato" }
+
+- id: "yuuki-yuna"
+  name: { ja: "結木ゆな", en: "Yuna Yuuki" }
+
+- id: "yoshitake-chisato"
+  name: { ja: "吉武千颯", en: "Chisato Yoshitake" }
+
+- id: "komiya-arisa"
+  name: { ja: "小宮有紗", en: "Arisa Komiya" }
+
+- id: "ryu-ami"
+  name: { ja: "龍 杏美", en: "Ami Ryu" }
+  aliases: ["龍杏美"]
+
+- id: "aimi"
+  name:
+    ja: "愛美"
+    en: "Aimi"
+
+- id: "otsuka-sae"
+  name:
+    ja: "大塚紗英"
+    en: "Sae Otsuka"
+
+- id: "nishimoto-rimi"
+  name:
+    ja: "西本りみ"
+    en: "Rimi Nishimoto"
+
+- id: "ohashi-ayaka"
+  name:
+    ja: "大橋彩香"
+    en: "Ayaka Ohashi"
+
+- id: "ito-ayasa"
+  name:
+    ja: "伊藤彩沙"
+    en: "Ayasa Ito"
+
+- id: "sakura-ayane"
+  name:
+    ja: "佐倉綾音"
+    en: "Ayane Sakura"
+
+- id: "misawa-sachika"
+  name:
+    ja: "三澤紗千香"
+    en: "Sachika Misawa"
+
+- id: "kato-emiri"
+  name:
+    ja: "加藤英美里"
+    en: "Emiri Kato"
+
+- id: "hikasa-yoko"
+  name:
+    ja: "日笠陽子"
+    en: "Yoko Hikasa"
+
+- id: "kanemoto-hisako"
+  name:
+    ja: "金元寿子"
+    en: "Hisako Kanemoto"
+
+- id: "maeshima-ami"
+  name:
+    ja: "前島亜美"
+    en: "Ami Maeshima"
+
+- id: "ozawa-ari"
+  name:
+    ja: "小澤亜李"
+    en: "Ari Ozawa"
+
+- id: "uesaka-sumire"
+  name:
+    ja: "上坂すみれ"
+    en: "Sumire Uesaka"
+
+- id: "nakagami-ikumi"
+  name:
+    ja: "中上育実"
+    en: "Ikumi Nakagami"
+
+- id: "hata-sawako"
+  name:
+    ja: "秦佐和子"
+    en: "Sawako Hata"
+
+- id: "aiba-aina"
+  name:
+    ja: "相羽あいな"
+    en: "Aina Aiba"
+
+- id: "kudo-haruka"
+  name:
+    ja: "工藤晴香"
+    en: "Haruka Kudo"
+
+- id: "nakashima-yuki"
+  name:
+    ja: "中島由貴"
+    en: "Yuki Nakashima"
+
+- id: "sakuragawa-megu"
+  name:
+    ja: "櫻川めぐ"
+    en: "Megu Sakuragawa"
+
+- id: "shizaki-kanon"
+  name:
+    ja: "志崎樺音"
+    en: "Kanon Shizaki"
+
+- id: "ito-miku"
+  name:
+    ja: "伊藤美来"
+    en: "Miku Ito"
+
+- id: "tadokoro-azusa"
+  name:
+    ja: "田所あずさ"
+    en: "Azusa Tadokoro"
+
+- id: "yoshida-yuri"
+  name:
+    ja: "吉田有里"
+    en: "Yuri Yoshida"
+
+- id: "toyota-moe"
+  name:
+    ja: "豊田萌絵"
+    en: "Moe Toyota"
+
+- id: "kurosawa-tomoyo"
+  name:
+    ja: "黒沢ともよ"
+    en: "Tomoyo Kurosawa"
+
+- id: "suguta-hina"
+  name:
+    ja: "直田姫奈"
+    en: "Hina Suguta"
+
+- id: "nishio-yuka"
+  name:
+    ja: "西尾夕香"
+    en: "Yuka Nishio"
+
+- id: "morfonica-mika"
+  name:
+    ja: "mika"
+    en: "mika"
+
+- id: "ayasa"
+  name:
+    ja: "Ayasa"
+    en: "Ayasa"
+
+- id: "raychell"
+  name:
+    ja: "Raychell"
+    en: "Raychell"
+
+- id: "kohara-riko"
+  name:
+    ja: "小原莉子"
+    en: "Riko Kohara"
+
+- id: "natsume"
+  name:
+    ja: "夏芽"
+    en: "Natsume"
+
+- id: "kurachi-reo"
+  name:
+    ja: "倉知玲鳳"
+    en: "Reo Kurachi"
+
+- id: "tsumugi-risa"
+  name:
+    ja: "紡木吏佐"
+    en: "Risa Tsumugi"
+
+- id: "togetoge-rina"
+  reading: "りな"
+  name:
+    ja: "理名"
+    en: "Rina"
+
+- id: "togetoge-yuri"
+  reading: "ゆり"
+  name:
+    ja: "夕莉"
+    en: "Yuri"
+
+- id: "togetoge-shuri"
+  reading: "しゅり"
+  name:
+    ja: "朱李"
+    en: "Shuri"
+
+- id: "oishi-masayoshi"
+  name:
+    ja: "オーイシマサヨシ"
+    en: "Masayoshi Oishi"
+  aliases:
+    - "大石昌良"
+
+- id: "kawaguchi-rina"
+  name:
+    ja: "川口莉奈"
+    en: "Rina Kawaguchi"
+
+- id: "mikawa-hazuki"
+  name:
+    ja: "三川華月"
+    en: "Hazuki Mikawa"
+
+- id: "ozawa-reina"
+  name:
+    ja: "小澤麗那"
+    en: "Reina Ozawa"
+
+- id: "asakura-momo"
+  name:
+    ja: "麻倉もも"
+    en: "Momo Asakura"
+
+- id: "amamiya-sora"
+  name:
+    ja: "雨宮天"
+    en: "Sora Amamiya"
+
+- id: "natsukawa-shiina"
+  name:
+    ja: "夏川椎菜"
+    en: "Shiina Natsukawa"
+
+- id: "suzuki-aina"
+  name:
+    ja: "鈴木愛奈"
+    en: "Aina Suzuki"
+
+- id: "teddyloid"
+  name:
+    ja: "TeddyLoid"
+    en: "TeddyLoid"
+
+- id: "suzuki-konomi"
+  name:
+    ja: "鈴木このみ"
+    en: "Konomi Suzuki"
+
+- id: "chihara-minori"
+  name:
+    ja: "茅原実里"
+    en: "Minori Chihara"
+
+- id: "hikawa-kiyoshi"
+  name:
+    ja: "氷川きよし＋KIINA."
+    en: "Kiyoshi Hikawa + KIINA."
+  aliases:
+    - "氷川きよし"
+    - "KIINA."
+
+- id: "may-n"
+  name:
+    ja: "May'n"
+    en: "May'n"
+
+- id: "reona"
+  name:
+    ja: "ReoNa"
+    en: "ReoNa"
+
+- id: "yamakita-saki"
+  name: { ja: "山北早紀", en: "Saki Yamakita" }
+
+- id: "serizawa-yu"
+  name: { ja: "芹澤優", en: "Yu Serizawa" }
+
+- id: "akaneya-himika"
+  name: { ja: "茜屋日海夏", en: "Himika Akaneya" }
+
+- id: "wakai-yuki"
+  name: { ja: "若井友希", en: "Yuki Wakai" }
+
+- id: "kageyama-hironobu"
+  name: { ja: "影山ヒロノブ", en: "Hironobu Kageyama" }
+
+- id: "endo-masaaki"
+  name: { ja: "遠藤正明", en: "Masaaki Endoh" }
+
+- id: "kitadani-hiroshi"
+  name: { ja: "きただにひろし", en: "Hiroshi Kitadani" }
+
+- id: "okui-masami"
+  name: { ja: "奥井雅美", en: "Masami Okui" }
+
+- id: "fukuyama-yoshiki"
+  name: { ja: "福山芳樹", en: "Yoshiki Fukuyama" }
+
+- id: "koyama-takuya"
+  name: { ja: "こやまたくや", en: "Takuya Koyama" }
+
+- id: "aribobo"
+  name: { ja: "ありぼぼ", en: "Aribobo" }
+  aliases: ["しばたありぼぼ"]
+
+- id: "morimorimoto"
+  name: { ja: "もりもりもと", en: "Morimorimoto" }
+
+- id: "shimizu-yuto-carlos"
+  name: { ja: '清水"カルロス"宥人', en: 'Yuto "Carlos" Shimizu' }
+
+- id: "hanagata-maki"
+  name: { ja: "花形真喜", en: "Maki Hanagata" }
+
+- id: "meguro-ikuya"
+  name: { ja: "目黒郁也", en: "Ikuya Meguro" }
+
+- id: "inoue-kaoru"
+  name: { ja: "井上薫", en: "Kaoru Inoue" }
+
+- id: "yuki-reon"
+  name: { ja: "裕木レオン", en: "Leon Yuki" }
+
+- id: "atsugi-nanami"
+  name:
+    ja: "厚木那奈美"
+    en: "Nanami Atsugi"
+
+- id: "morishima-yuuka"
+  name:
+    ja: "森嶋優花"
+    en: "Yuuka Morishima"
+
+- id: "tokui-sora"
+  name:
+    ja: "徳井青空"
+    en: "Sora Tokui"
+
+- id: "saiga-mitsuki"
+  name:
+    ja: "斎賀みつき"
+    en: "Mitsuki Saiga"
+
+- id: "yamamura-hibiku"
+  name:
+    ja: "山村響"
+    en: "Hibiku Yamamura"
+
+- id: "watanabe-yui"
+  name:
+    ja: "渡部優衣"
+    en: "Yui Watanabe"
+
+- id: "sanada-asami"
+  name:
+    ja: "真田アサミ"
+    en: "Asami Sanada"
+
+- id: "akasaki-chinatsu"
+  name:
+    ja: "赤﨑千夏"
+    en: "Chinatsu Akasaki"
+
+- id: "sato-azusa"
+  name:
+    ja: "佐藤あずさ"
+    en: "Azusa Sato"
+
+- id: "ito-kanae"
+  name:
+    ja: "伊藤かな恵"
+    en: "Kanae Ito"
+
+- id: "taichi-you"
+  name:
+    ja: "大地葉"
+    en: "You Taichi"
+
+- id: "yamada-yuina"
+  name:
+    ja: "山田唯菜"
+    en: "Yuina Yamada"
+
+- id: "asahina-madoka"
+  name:
+    ja: "朝日奈丸佳"
+    en: "Madoka Asahina"
+
+- id: "yamashita-seiichiro"
+  name:
+    ja: "山下誠一郎"
+    en: "Seiichiro Yamashita"
+
+- id: "kobayashi-tatsuyuki"
+  name:
+    ja: "小林竜之"
+    en: "Tatsuyuki Kobayashi"
+
+- id: "tsuchida-reio"
+  name:
+    ja: "土田玲央"
+    en: "Reio Tsuchida"
+
+- id: "kawai-kentaro"
+  name:
+    ja: "河合健太郎"
+    en: "Kentaro Kawai"
+
+- id: "uzawa-shotaro"
+  name:
+    ja: "鵜澤正太郎"
+    en: "Shotaro Uzawa"
+
+- id: "tachibana-tatsumaru"
+  name:
+    ja: "橘龍丸"
+    en: "Tatsumaru Tachibana"
+
+- id: "hirose-chinatsu"
+  name:
+    ja: "廣瀬千夏"
+    en: "Chinatsu Hirose"
+
+- id: "suzuki-anna"
+  name:
+    ja: "鈴木杏奈"
+    en: "Anna Suzuki"
+
+- id: "shoji-umeka"
+  name:
+    ja: "庄司宇芽香"
+    en: "Umeka Shoji"
+
+- id: "fujidera-minori"
+  name:
+    ja: "藤寺美徳"
+    en: "Minori Fujidera"
+
+- id: "hirai-momoka"
+  name:
+    ja: "平井桃伽"
+    en: "Momoka Hirai"
+
+- id: "suzumura-seri"
+  name:
+    ja: "涼邑芹"
+    en: "Seri Suzumura"
+
+- id: "kawasaki-akari"
+  name:
+    ja: "川崎愛香里"
+    en: "Akari Kawasaki"
+
+- id: "kitahara-yuuna"
+  name:
+    ja: "北原侑奈"
+    en: "Yuuna Kitahara"
+
+- id: "denya-erika"
+  name:
+    ja: "傳谷英里香"
+    en: "Erika Denya"
+
+- id: "akane-aya"
+  name:
+    ja: "明音亜弥"
+    en: "Aya Akane"
+
+- id: "harune-aki"
+  name:
+    ja: "晴音アキ"
+    en: "Aki Harune"
+
+- id: "hiryu-tsukasa"
+  name:
+    ja: "飛龍つかさ"
+    en: "Tsukasa Hiryu"
+
+- id: "tenju-mitsuki"
+  name:
+    ja: "天寿光希"
+    en: "Mitsuki Tenju"
+
+- id: "aika-ayu"
+  name:
+    ja: "愛加あゆ"
+    en: "Ayu Aika"
+
+- id: "higuchi-asami"
+  name:
+    ja: "樋口麻美"
+    en: "Asami Higuchi"
+
+- id: "aono-saho"
+  name:
+    ja: "青野紗穂"
+    en: "Saho Aono"
+
+- id: "oto-kurisu"
+  name:
+    ja: "音くり寿"
+    en: "Kurisu Oto"
+
+- id: "umeda-ayaka"
+  name:
+    ja: "梅田彩佳"
+    en: "Ayaka Umeda"
+
+- id: "nanase-ririko"
+  name:
+    ja: "七瀬りりこ"
+    en: "Ririko Nanase"
+
+- id: "tsuzura-destiny-ai"
+  name:
+    ja: "廿楽デスティニー愛"
+    en: "Destiny Ai Tsuzura"
+
+- id: "isaka-akane"
+  name:
+    ja: "井坂茜"
+    en: "Akane Isaka"
+
+- id: "tomikawa-chika"
+  name:
+    ja: "冨川智加"
+    en: "Chika Tomikawa"
+
+- id: "nagatsuka-nene"
+  name:
+    ja: "永塚音々"
+    en: "Nene Nagatsuka"
+
+- id: "matsunaga-kazuya"
+  name:
+    ja: "松永一哉"
+    en: "Kazuya Matsunaga"
+
+- id: "naito-taiki"
+  name:
+    ja: "内藤大希"
+    en: "Taiki Naito"
+
+- id: "shimizu-miisha"
+  name:
+    ja: "清水美依紗"
+    en: "Miisha Shimizu"
+
+- id: "yoshitaka-shion"
+  name:
+    ja: "吉高志音"
+    en: "Shion Yoshitaka"
+
+- id: "tanaka-riko"
+  name:
+    ja: "田中梨瑚"
+    en: "Riko Tanaka"
+
+- id: "ota-sakurako"
+  name:
+    ja: "小多桜子"
+    en: "Sakurako Ota"
+
+- id: "kaminaga-keisuke"
+  name:
+    ja: "神永圭佑"
+    en: "Keisuke Kaminaga"
+
+- id: "imamaki-hikaru"
+  name:
+    ja: "今牧輝琉"
+    en: "Hikaru Imamaki"
+
+- id: "abe-rin"
+  name:
+    ja: "阿部凜"
+    en: "Rin Abe"
+
+- id: "fukushima-kaita"
+  name:
+    ja: "福島海太"
+    en: "Kaita Fukushima"
+
+- id: "harada-chihiro"
+  name:
+    ja: "原田千弘"
+    en: "Chihiro Harada"
+
+- id: "yokoyama-kazan"
+  name:
+    ja: "横山賀三"
+    en: "Kazan Yokoyama"
+
+- id: "sasaki-takashi"
+  name:
+    ja: "佐々木崇"
+    en: "Takashi Sasaki"
+
+- id: "kunimatsu-saori"
+  name:
+    ja: "國松沙織"
+    en: "Saori Kunimatsu"
+
+- id: "nakamura-ken"
+  name:
+    ja: "中村拳"
+    en: "Ken Nakamura"
+
+- id: "shichiri-hinano"
+  name:
+    ja: "七理ひなの"
+    en: "Hinano Shichiri"
+
+- id: "honda-taiga"
+  name:
+    ja: "本田大河"
+    en: "Taiga Honda"
+
+- id: "omiya-yui"
+  name:
+    ja: "大宮由依"
+    en: "Yui Omiya"
+
+- id: "itto"
+  name:
+    ja: "一斗"
+    en: "Itto"
+
+- id: "shake-ayano"
+  name:
+    ja: "社家あや乃"
+    en: "Ayano Shake"
+
+- id: "sasaki-osuke"
+  name:
+    ja: "佐々木逢介"
+    en: "Osuke Sasaki"
+
+- id: "ii-takumi"
+  name:
+    ja: "井伊巧"
+    en: "Takumi Ii"
+
+- id: "naka-yuma"
+  name:
+    ja: "中優真"
+    en: "Yuma Naka"
+
+- id: "tanaka-yukimi"
+  name:
+    ja: "田中幸美"
+    en: "Yukimi Tanaka"
+
+- id: "tanaka-aoi"
+  name:
+    ja: "田中葵"
+    en: "Aoi Tanaka"
+
+- id: "ikuta-teru"
+  name: { ja: "生田輝", en: "Teru Ikuta" }
+  reading: "いくたてる"
+
+- id: "yajima-minon"
+  name: { ja: "矢島美音", en: "Minon Yajima" }
+  reading: "やじまみのん"
+
+- id: "sato-yuria"
+  name: { ja: "佐當友莉亜", en: "Yuria Sato" }
+  reading: "さとうゆりあ"
+
+- id: "shimono-yuki"
+  name: { ja: "下野由貴", en: "Yuki Shimono" }
+  reading: "しものゆき"

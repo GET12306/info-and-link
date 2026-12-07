@@ -127,66 +127,283 @@
 #
 - id: "2026-skip-and-loafer-musical"
   category: "Musical"
-  scheduleLabel: "2026.03.06-22"
   performances:
     - startAt: "2026-03-06T18:00"
+      label:
+        ja: "東京公演（シアターH）"
+        en: "Tokyo (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-07T12:00"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "東京公演 昼公演（シアターH）"
+        en: "Tokyo Matinee (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-07T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "東京公演 夜公演（シアターH）"
+        en: "Tokyo Evening (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "16:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-08T12:00"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "東京公演 昼公演（シアターH）"
+        en: "Tokyo Matinee (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-08T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "東京公演 夜公演（シアターH）"
+        en: "Tokyo Evening (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "16:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-10T12:30"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "東京公演 昼公演（シアターH）"
+        en: "Tokyo Matinee (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-10T18:00"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "東京公演 夜公演（シアターH）"
+        en: "Tokyo Evening (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-11T13:00"
+      label:
+        ja: "東京公演（シアターH）"
+        en: "Tokyo (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "12:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "12:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-12T12:30"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "東京公演 昼公演（シアターH）"
+        en: "Tokyo Matinee (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-12T18:00"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "東京公演 夜公演（シアターH）"
+        en: "Tokyo Evening (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-13T13:00"
+      label:
+        ja: "東京公演（シアターH）"
+        en: "Tokyo (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "12:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "12:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-14T12:00"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "東京公演 昼公演（シアターH）"
+        en: "Tokyo Matinee (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-14T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "東京公演 夜公演（シアターH）"
+        en: "Tokyo Evening (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "16:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-15T12:00"
+      label:
+        ja: "東京公演（シアターH）"
+        en: "Tokyo (Theater H)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-20T18:00"
+      label:
+        ja: "大阪公演（シアター・ドラマシティ）"
+        en: "Osaka (Theater Drama City)"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-21T12:00"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "大阪公演 昼公演（シアター・ドラマシティ）"
+        en: "Osaka Matinee (Theater Drama City)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-21T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "大阪公演 夜公演（シアター・ドラマシティ）"
+        en: "Osaka Evening (Theater Drama City)"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "16:45"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2026-03-22T12:00"
+      label:
+        ja: "大阪公演（シアター・ドラマシティ）"
+        en: "Osaka (Theater Drama City)"
+      milestones:
+        - kind: "doors"
+          at: "11:00"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "11:15"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
   title:
     ja: "ミュージカル「スキップとローファー」"
     en: "Musical 'Skip and Loafer'"
-  venueIds: [ "theater-h", "umeda-theater-drama-city" ]
+  venueIds:
+    - "theater-h"
+    - "umeda-theater-drama-city"
   description:
     ja: "江頭ミカ役"
     en: "As Mika Egashira"
@@ -203,64 +420,17 @@
           en: "Afternoon Pre-sale (Lottery)"
         startAt: "2025-10-24T12:00"
         endAt: "2025-11-17T23:59"
-        scheduleLabel: "2025.10.24 12:00-11.17 23:59"
         description:
           ja: "つばめ会シート(8,800円・当日引換券)はこの先行のみで受付"
           en: "Tsubame-kai seats (¥8,800; same-day exchange) were available only in this pre-sale"
+        link: "https://www.marv.jp/special/skip-and-loafer/"
       - type:
           ja: "オフィシャル最速先行（抽選）"
           en: "First Official Pre-sale (Lottery)"
         startAt: "2025-10-24T12:00"
         endAt: "2025-11-04T23:59"
-        scheduleLabel: "2025.10.24 12:00-11.04 23:59"
-      - type:
-          ja: "オフィシャル二次先行（抽選）"
-          en: "Second Official Pre-sale (Lottery)"
-        startAt: "2025-11-18T12:00"
-        endAt: "2025-12-01T23:59"
-        scheduleLabel: "2025.11.18 12:00-12.01 23:59"
-      - type:
-          ja: "マーベラスメンバーズ先行(抽選)"
-          en: "Marvelous Members Pre-sale (Lottery)"
-        startAt: "2025-12-02T12:00"
-        endAt: "2025-12-08T23:59"
-        scheduleLabel: "2025.12.02 12:00-12.08 23:59"
-      - type:
-          ja: "TCエンタテインメント会員先行(抽選)"
-          en: "TC Entertainment Members Pre-sale (Lottery)"
-        startAt: "2025-12-09T12:00"
-        endAt: "2025-12-15T23:59"
-        scheduleLabel: "2025.12.09 12:00-12.15 23:59"
-      - type:
-          ja: "2.5フレンズ先行（抽選）"
-          en: "2.5 Friends Pre-sale (Lottery)"
-        startAt: "2025-12-16T12:00"
-        endAt: "2025-12-22T23:59"
-        scheduleLabel: "2025.12.16 12:00-12.22 23:59"
-      - type:
-          ja: "オフィシャル三次先行（抽選）"
-          en: "Third Official Pre-sale (Lottery)"
-        startAt: "2025-12-23T12:00"
-        endAt: "2026-01-05T23:59"
-        scheduleLabel: "2025.12.23 12:00-2026.01.05 23:59"
-      - type:
-          ja: "LEncore先行(抽選)"
-          en: "LEncore Pre-sale (Lottery)"
-        startAt: "2025-12-23T12:00"
-        endAt: "2025-12-29T23:59"
-        scheduleLabel: "2025.12.23 12:00-12.29 23:59"
-      - type:
-          ja: "プレリクエスト先行（抽選）"
-          en: "Pre-request Pre-sale (Lottery)"
-        startAt: "2026-01-06T12:00"
-        endAt: "2026-01-13T23:59"
-        scheduleLabel: "2026.01.06 12:00-01.13 23:59"
-      - type:
-          ja: "一般発売"
-          en: "General Sale"
-        startAt: "2026-01-24T12:00"
-        scheduleLabel: "2026.01.24 12:00-"
 # ------------------------------------------------------------------------------------------------------------
+
 - id: "2026-assault-lily-sturm-part-2"
   category: "Stage"
   scheduleLabel: "2026.04.18-26"
@@ -817,71 +987,167 @@
 
 - id: "2026-nijigasaki-8th-live"
   category: "Live"
-  scheduleLabel: |
-    2026.06.06-07, 06.13-14
   performances:
-    - occursOn: "2026-06-06"
-    - occursOn: "2026-06-07"
-    - occursOn: "2026-06-13"
-    - occursOn: "2026-06-14"
+    - startAt: "2026-06-06T17:00"
+      label:
+        ja: "大阪公演 Day.1（大阪城ホール）"
+        en: "Osaka Day 1 (Osaka-Jo Hall)"
+      milestones:
+        - kind: "doors"
+          at: "16:00"
+    - startAt: "2026-06-07T15:00"
+      label:
+        ja: "大阪公演 Day.2（大阪城ホール）"
+        en: "Osaka Day 2 (Osaka-Jo Hall)"
+      milestones:
+        - kind: "doors"
+          at: "14:00"
+    - startAt: "2026-06-13T17:00"
+      label:
+        ja: "東京公演 Day.1（京王アリーナ TOKYO）"
+        en: "Tokyo Day 1 (Keio Arena Tokyo)"
+      milestones:
+        - kind: "doors"
+          at: "16:00"
+    - startAt: "2026-06-14T15:00"
+      label:
+        ja: "東京公演 Day.2（京王アリーナ TOKYO）"
+        en: "Tokyo Day 2 (Keio Arena Tokyo)"
+      milestones:
+        - kind: "doors"
+          at: "14:00"
   title:
     ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 8th Live! TOKIMEKI Express"
     en: "Love Live! Nijigasaki High School Idol Club 8th Live! TOKIMEKI Express"
-  venueIds: [ "osaka-jo-hall", "keio-arena-tokyo" ]
+  venueIds:
+    - "osaka-jo-hall"
+    - "keio-arena-tokyo"
   description:
     ja: "優木せつ菜役"
     en: "As Setsuna Yuki"
   link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=8thlive"
+  ticketInfo:
+    price:
+      ja: "全席指定 13,500円／グッズ付き 17,000円（税込）"
+      en: "Reserved seating ¥13,500 / with merchandise ¥17,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選（大阪公演 Day.1・Day.2）"
+          en: "Earliest advance lottery (Osaka Days 1 and 2)"
+        startAt: "2026-02-04T12:00"
+        endAt: "2026-02-23T23:59"
+        description:
+          ja: "2026年2月4日発売の映画『完結編 第2章』サウンドトラック＆ボーカルコレクション『さざめきの街角』初回生産分に封入の申込券が必要。シリアル1つにつき大阪公演に4枚まで（両日申込可）。当落発表は2月28日13:00、入金期間は2月28日13:00〜3月3日21:00（日本時間）。"
+          en: "Required the application code included in the first pressing of the Final Chapter Part 2 soundtrack and vocal collection, Sazameki no Machikado, released February 4, 2026. Up to four Osaka tickets per code, with applications accepted for both days. Results from February 28 at 13:00. Payment from February 28 at 13:00 to March 3 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/detail.php?p=01_5600"
+      - type:
+          ja: "最速先行抽選（東京公演 Day.1・Day.2）"
+          en: "Earliest advance lottery (Tokyo Days 1 and 2)"
+        startAt: "2026-03-25T12:00"
+        endAt: "2026-04-19T23:59"
+        description:
+          ja: "2026年3月25日発売の映画『完結編 第2章』Blu-ray特装限定版に封入の申込券が必要。シリアル1つにつき東京公演に4枚まで（両日申込可）。当落発表は4月25日13:00、入金期間は4月25日13:00〜4月28日21:00（日本時間）。"
+          en: "Required the application code included in the Final Chapter Part 2 special limited-edition Blu-ray, released March 25, 2026. Up to four Tokyo tickets per code, with applications accepted for both days. Results from April 25 at 13:00. Payment from April 25 at 13:00 to April 28 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/bd/movie2/"
 
 - id: "2026-music-awards-japan-week"
   category: "Live"
-  scheduleLabel: |
-    2026.06.09
-  startDate: "2026-06-09"
+  performances:
+    - startAt: "2026-06-09T19:00"
+      milestones:
+        - kind: "doors"
+          at: "18:00"
+        - kind: "merch"
+          at: "15:00"
+          until: "19:00"
   title:
     ja: "MUSIC AWARDS JAPAN WEEK SPECIAL LIVE リスアニ! LIVE on TOKYO ANIME MUSIC HIGHLIGHTS"
     en: "MUSIC AWARDS JAPAN WEEK SPECIAL LIVE Risuani! LIVE on TOKYO ANIME MUSIC HIGHLIGHTS"
-  venueIds: [ "toyota-arena-tokyo" ]
+  venueIds:
+    - "toyota-arena-tokyo"
   description:
-    ja: "椎名立希役(MyGo!!!!!)"
-    en: "As Taki Shiina (MyGo!!!!!)"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://www.lisani.jp/live-tamh"
+  ticketInfo:
+    price:
+      ja: "全席指定 11,000円（税込）"
+      en: "Reserved seating ¥11,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2026-04-04T12:00"
+        endAt: "2026-04-19T23:59"
+        link: "https://eplus.jp/music-awards-japan-lisani/"
 
 - id: "2026-mygo-9th-live"
   category: "Live"
-  scheduleLabel: |
-    2026.07.18-19
   performances:
     - startAt: "2026-07-18T18:00"
-      label: { ja: "DAY1", en: "Day 1" }
+      label:
+        ja: "DAY1"
+        en: "Day 1"
       milestones:
-        - { kind: "doors", at: "16:30" }
+        - kind: "doors"
+          at: "16:30"
     - startAt: "2026-07-19T18:00"
-      label: { ja: "DAY2", en: "Day 2" }
+      label:
+        ja: "DAY2"
+        en: "Day 2"
       milestones:
-        - { kind: "doors", at: "16:30" }
+        - kind: "doors"
+          at: "16:30"
   title:
     ja: "MyGO!!!!! 9th LIVE「つなぎ目の向こうに」"
     en: "MyGO!!!!! 9th LIVE 「Beyond the Seam」"
-  venueIds: [ "pia-arena-mm" ]
+  venueIds:
+    - "pia-arena-mm"
   description:
     ja: "椎名立希役"
     en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_9th/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 8,800円／グッズ付き 13,200円／A席 16,500円／S席 24,200円（税込）"
+      en: "Reserved seating ¥8,800 / with merchandise ¥13,200 / A ¥16,500 / S ¥24,200 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2025-12-06T21:00"
+        endAt: "2026-02-02T23:59"
+        description:
+          ja: "MyGO!!!!! 8th Single「静降想」初回生産分の封入申込券が必要。シリアル1つにつきいずれか1日、4枚まで。"
+          en: "Required the application code from the first pressing of MyGO!!!!!’s eighth single, Shizufurisō. Each code covered either day, up to four tickets."
 
 - id: "2026-luckyfes"
   category: "Live"
-  scheduleLabel: |
-    2026.08.09
-  startDate: "2026-08-09"
+  performances:
+    - startAt: "2026-08-09T14:05"
+      label:
+        ja: "MyGO!!!!!（WING STAGE）"
+        en: "MyGO!!!!! (WING STAGE)"
   title:
     ja: "LuckyFes'26"
     en: "LuckyFes'26"
-  venueIds: [ "hitachi-seaside-park" ]
+  venueIds:
+    - "hitachi-seaside-park"
   description:
-    ja: "椎名立希役(MyGo!!!!!)"
-    en: "As Taki Shiina (MyGo!!!!!)"
-  link: "https://luckyfes.com"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
+  link: "https://luckyfes.com/lineup/8.9"
+  ticketInfo:
+    price:
+      ja: "大人1日券 14,000円（税込）"
+      en: "Adult one-day pass ¥14,000 (tax included)"
+    entries:
+      - type:
+          ja: "1日券 第一次先行抽選"
+          en: "First advance lottery (day passes)"
+        startAt: "2026-03-10T12:00"
+        endAt: "2026-03-31T23:59"
+        link: "https://l-tike.com/luckyfes/"
 
 - id: "2026-piano-bar-claps"
   category: "Live"
@@ -985,7 +1251,6 @@
 
 - id: "2026-lovelive-15th-festival-eve"
   category: "Live"
-  scheduleLabel: "2026.10.10"
   performances:
     - startAt: "2026-10-10T14:30"
       label:
@@ -1012,48 +1277,33 @@
   link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15thzenyasai"
   ticketInfo:
     price:
-      ja: "全席指定: 8,900円(税込) ※入場時別途ドリンク代600円必要"
-      en: "All reserved seating: 8,900 yen (tax included) *A separate 600-yen drink charge is required upon entry"
+      ja: "全席指定 8,900円（税込）。入場時に別途ドリンク代600円。"
+      en: "Reserved seating ¥8,900 (tax included), plus a ¥600 drink charge at entry."
     entries:
       - type:
           ja: "最速先行抽選"
-          en: "First-Come, First-Served Lottery"
+          en: "Earliest advance lottery"
         startAt: "2026-07-25T15:00"
-        endAt: "2026-08-16"
-        scheduleLabel: "2026.07.25 15:00 - 08.16"
-        link: "https://eplus.jp/ll15th-eve/"
-      - type:
-          ja: "一般発売（抽選）"
-          en: "General Sale (Lottery)"
-        startAt: "2026-08-22T12:00"
-        endAt: "2026-08-30"
-        scheduleLabel: "2026.08.22 12:00 - 08.30"
-        link: "https://eplus.jp/ll15th-eve/"
-      - type:
-          ja: "一般発売(2次抽選)"
-          en: "General Sale (Second Lottery)"
-        scheduleLabel: "2026.9.5 12:00-9.13"
-        startAt: "2026-09-05T12:00"
-        endAt: "2026-09-13"
-      - type:
-          ja: "一般発売（先着）"
-          en: "General Sale (First-Come, First-Served)"
-        scheduleLabel: "2026-09-21T12:00"
-        endAt: "2026-09-22"
+        endAt: "2026-08-16T23:59"
         description:
-          ja: "10月11日（日）公演のみ販売いたします。10月10日（土）公演の販売はございません。"
-          en: "Tickets are available only for the performance on Sunday, October 11. Tickets for the performance on Saturday, October 10, are not available."
-    link: "https://eplus.jp/ll15th-eve/"
+          ja: "各公演4枚まで（複数公演申込可）。当落発表は8月22日13:00、入金期間は8月22日13:00〜8月25日21:00（日本時間）。"
+          en: "Up to four tickets per performance per applicant, with applications accepted for multiple shows. Results from August 22 at 13:00. Payment from August 22 at 13:00 to August 25 at 21:00 (JST)."
+        link: "https://eplus.jp/ll15th-eve/"
 
 - id: "2026-mygo-9th-kobe-revival"
   category: "Live"
-  scheduleLabel: "2026.11.14-11.15\n"
   performances:
     - startAt: "2026-11-14T18:00"
+      label:
+        ja: "Day.1"
+        en: "Day 1"
       milestones:
         - kind: "doors"
           at: "16:30"
     - startAt: "2026-11-15T17:00"
+      label:
+        ja: "Day.2"
+        en: "Day 2"
       milestones:
         - kind: "doors"
           at: "15:30"
@@ -1064,72 +1314,55 @@
     - "world-memorial-hall"
   description:
     ja: "椎名立希役"
-    en: "As Setsuna Yuki"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_9th_hyogo/"
   ticketInfo:
-    link: "https://bang-dream.com/events/mygo_9th_hyogo/"
     price:
-      ja: "S席(特製グッズ付き): 25,300円(税込) A席(特製グッズ付き): 17,600円(税込) 一般指定席(特製グッズ付き): 13,200円(税込) 一般指定席: 8,800円(税込)"
-      en: "S Seats (includes special merchandise): 25,300 yen (tax included) A Seats (includes special merchandise): 17,600 yen (tax included) General Reserved Seats (includes special merchandise): 13,200 yen (tax included) General Reserved Seats: 8,800 yen (tax included)"
+      ja: "一般指定席 8,800円／グッズ付き 13,200円／A席 17,600円／S席 25,300円（税込）"
+      en: "Reserved seating ¥8,800 / with merchandise ¥13,200 / A ¥17,600 / S ¥25,300 (tax included)"
     entries:
       - type:
           ja: "最速先行抽選"
-          en: "First-Come, First-Served Lottery"
+          en: "Earliest advance lottery"
         startAt: "2026-07-19T21:00"
-        endAt: "2026-08-24"
-        scheduleLabel: "2026.07.19 21:00 - 08.24"
+        endAt: "2026-08-24T23:59"
         description:
-          ja: "MyGO!!!!! 3rd Album「致並跡」初回生産分に封入の申込券でご応募いただけます。"
-          en: "You can enter the giveaway using the entry coupon included in the first press run of MyGO!!!!!'s 3rd album, “Chinamiato.”"
-      - type:
-          ja: "プレイガイド先行"
-          en: "Ticket Agency Pre-sale"
-        scheduleLabel: "2026.09.13 12:00-2026.10.04"
-        description:
-          ja: "S席(特製グッズ付き)は、最速先行抽選の入金キャンセル分のみの受付となります。"
-          en: "S Seats (with special merchandise) are available only for tickets that were canceled after payment during the fastest-access advance lottery."
-        startAt: "2026-09-13T12:00"
-        endAt: "2026-10-04"
-      - type:
-          ja: "一般発売"
-          en: "General Sale"
-        scheduleLabel: "2026-10-17 12:00"
-        description:
-          ja: "S席(特製グッズ付き)は先行受付分にて上限数に達したため受付はございません。"
-          en: "Since the S seats (which come with special merchandise) have reached their maximum capacity during the advance registration period, we are no longer accepting applications."
-        startAt: "2026-10-17T12:00"
+          ja: "MyGO!!!!! 3rd Album「致並跡」初回生産分の封入申込券が必要。シリアル1つで両日申込可。1回4枚まで。"
+          en: "Required the application code from the first pressing of MyGO!!!!!’s third album, Chinamiato. Both days could be entered with one code, up to four tickets per application."
 
 - id: "2026-wonderlivet"
   category: "Live"
-  scheduleLabel: "2026.11.21\n"
-  title:
-    ja: "「WONDERLIVET 2026」"
-    en: "「WONDERLIVET 2026」"
+  timeZone: "Asia/Seoul"
   performances:
-    - startAt: "2026-11-21T12:00"
+    - startAt: "2026-11-21T13:35"
+      endAt: "2026-11-21T14:10"
+      label:
+        ja: "MyGO!!!!!（WONDER STAGE）"
+        en: "MyGO!!!!! (WONDER STAGE)"
       milestones:
         - kind: "doors"
           at: "11:00"
-  venueIds: [ "kintex-2-halls-7-10" ]
+  title:
+    ja: "「WONDERLIVET 2026」"
+    en: "「WONDERLIVET 2026」"
+  venueIds:
+    - "kintex-2-halls-7-10"
   description:
-    ja: "椎名立希役(MyGo!!!!!)"
-    en: "As Taki Shiina (MyGo!!!!!)"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://www.wonderli.vet/home"
   ticketInfo:
-    link: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=25918"
+    price:
+      ja: "ぴあ日本向け1日券 15,000円"
+      en: "Ticket Pia Japan one-day pass ¥15,000"
     entries:
       - type:
-          ja: "最速先行抽選"
-          en: "First-Come, First-Served Lottery"
+          ja: "ぴあ日本向け先行抽選"
+          en: "Ticket Pia Japan advance lottery"
         startAt: "2026-09-01T20:00"
         endAt: "2026-09-23"
-        scheduleLabel: "2026.09.01 20:00 - 09.23"
-        description:
-          ja: "他のチケット販売サイトもありますので、詳細はホームページとリンク先まで"
-          en: "There are other ticket sales sites as well, so please check website and the linked pages for details."
-    price:
-      ja: "１日券 15,000円"
-      en: "1-Day Pass: 15,000 yen"
+        link: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=25918"
+
 - id: "mygo-random-radio-lost-center"
   category: "Program"
   scheduleLabel: "Weekly"
@@ -1178,70 +1411,140 @@
 
 - id: "2023-neo-doll-musical"
   category: "Musical"
-  scheduleLabel: "2023.08.18-27"
   performances:
     - startAt: "2023-08-18T18:30"
+      label:
+        ja: "teamRibbon・A"
+        en: "teamRibbon / A"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "18:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-19T12:30"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "昼公演／teamRibbon・B"
+        en: "Matinee · teamRibbon / B"
+      milestones:
+        - kind: "doors"
+          at: "11:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "12:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-19T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "夜公演／teamRibbon・A"
+        en: "Evening · teamRibbon / A"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-21T13:30"
+      label:
+        ja: "teamRibbon・A／終演後お見送り"
+        en: "teamRibbon / A · Post-show send-off"
+      milestones:
+        - kind: "doors"
+          at: "12:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "13:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-24T13:30"
+      label:
+        ja: "teamRibbon・B"
+        en: "teamRibbon / B"
+      milestones:
+        - kind: "doors"
+          at: "12:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "13:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-26T12:30"
       label:
-        ja: "昼公演"
-        en: "Matinee"
+        ja: "昼公演／teamRibbon・B"
+        en: "Matinee · teamRibbon / B"
+      milestones:
+        - kind: "doors"
+          at: "11:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "12:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
     - startAt: "2023-08-26T17:30"
       label:
-        ja: "夜公演"
-        en: "Evening"
+        ja: "夜公演／teamRibbon・A"
+        en: "Evening · teamRibbon / A"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+          label:
+            ja: "ロビー開場"
+            en: "Lobby opens"
+        - kind: "doors"
+          at: "17:00"
+          label:
+            ja: "客席開場"
+            en: "Auditorium opens"
   title:
     ja: "ミュージカル「Neo Doll」"
     en: "Musical 'Neo Doll'"
-  venueIds: [ "theater-sunmall" ]
+  venueIds:
+    - "theater-sunmall"
   description:
-    ja: "スズラン役（Bouquet／teamRibbon）※林鼓子出演回のみ記載"
-    en: "As Suzuran (Bouquet / teamRibbon); only Coco Hayashi's performances are listed"
+    ja: "スズラン役（Bouquet／teamRibbon）"
+    en: "As Suzuran (Bouquet / teamRibbon)"
   link: "https://worldcode.co.jp/neodoll/"
   ticketInfo:
     link: "https://l-tike.com/neodoll/"
     price:
-      ja: "S席 11,000円 / A席 8,000円"
-      en: "S Seat: 11,000 yen / A Seat: 8,000 yen"
+      ja: "S席 11,000円／A席 8,000円（税込）"
+      en: "S ¥11,000 / A ¥8,000 (tax included)"
     entries:
       - type:
           ja: "キャスト先行（抽選）"
           en: "Cast Pre-sale (Lottery)"
         startAt: "2023-06-26T12:00"
         endAt: "2023-07-02T23:59"
-        scheduleLabel: "2023.06.26 12:00-07.02 23:59"
-      - type:
-          ja: "オフィシャル先行（抽選）"
-          en: "Official Pre-sale (Lottery)"
-        startAt: "2023-07-04T12:00"
-        endAt: "2023-07-10T23:59"
-        scheduleLabel: "2023.07.04 12:00-07.10 23:59"
-      - type:
-          ja: "プレリクエスト1次先行（抽選）"
-          en: "Pre-request First Pre-sale (Lottery)"
-        startAt: "2023-07-12T12:00"
-        endAt: "2023-07-17T23:59"
-        scheduleLabel: "2023.07.12 12:00-07.17 23:59"
-      - type:
-          ja: "プレリクエスト2次先行（先着）"
-          en: "Pre-request Second Pre-sale (First-Come, First-Served)"
-        startAt: "2023-07-21T12:00"
-        endAt: "2023-07-23T22:00"
-        scheduleLabel: "2023.07.21 12:00-07.23 22:00"
-      - type:
-          ja: "一般発売"
-          en: "General Sale"
-        startAt: "2023-07-29T10:00"
-        scheduleLabel: "2023.07.29 10:00-"
+        description:
+          ja: "申込先は各キャストのファンクラブ・SNSで案内。購入特典は非売品ソロブロマイド。"
+          en: "Application details were announced through each performer’s fan club or social media. Advance tickets included a solo photo print."
+  durationMinutes: 150
+  editorSources:
+    - label: "World Code 公演日程、teamRibbon 与 A/B 配役"
+      url: "https://prtimes.jp/main/html/rd/p/000000013.000049356.html"
+
 - id: "bang-dream-tv-live"
   category: "Program"
   scheduleLabel: "Weekly"
@@ -1268,29 +1571,63 @@
 # 事务所履历「舞台」补录。每条 link 同时作为该条目的来源页；已存在的同名活动不在此处重复。
 - id: "2025-hikarare-shi-onnadomo-happy-christmas"
   category: "Musical"
-  scheduleLabel: "2025.12.13-14"
   performances:
     - startAt: "2025-12-13T13:00"
       label:
         ja: "昼公演"
         en: "Matinee"
+      milestones:
+        - kind: "doors"
+          at: "12:30"
     - startAt: "2025-12-13T17:30"
       label:
         ja: "夜公演"
         en: "Evening"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
     - startAt: "2025-12-14T12:30"
       label:
         ja: "昼公演"
         en: "Matinee"
+      milestones:
+        - kind: "doors"
+          at: "12:00"
     - startAt: "2025-12-14T17:00"
       label:
         ja: "夜公演"
         en: "Evening"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
   title:
     ja: "「朗読ミュージカル 光られし女どもVol.3」／「Happyクリスマス☆ミュージカルコンサート2025」"
     en: "Reading Musical 'Illuminated Women Vol. 3' / Happy Christmas Musical Concert 2025"
-  venueIds: [ "toyosu-civic-center-hall" ]
-  link: "https://fan.pia.jp/cocohayashi/news/detail/18/"
+  venueIds:
+    - "toyosu-civic-center-hall"
+  link: "https://artistslinks.com/?p=1061"
+  description:
+    ja: "葵（葵上）役／クリスマスコンサート出演"
+    en: "As Aoi (Aoi no Ue) and in the Christmas concert"
+  durationMinutes: 165
+  ticketInfo:
+    price:
+      ja: "プレミア席 15,000円／S席 11,000円／A席 9,000円／ファミリー席 4,000円"
+      en: "Premium ¥15,000 / S ¥11,000 / A ¥9,000 / Family ¥4,000"
+    entries:
+      - type:
+          ja: "ファンクラブ・出演者先行予約"
+          en: "Fan club and cast advance reservation"
+        startAt: "2025-09-01"
+        endAt: "2025-09-14"
+        description:
+          ja: "出演者ごとに受付。プレミア席には終演後のお見送り付き。ファミリー席は18歳以下の子ども同伴者が対象。"
+          en: "Applications ran through individual performers. Premium seats included a post-show send-off. Family seats required accompanying a child aged 18 or under."
+  editorSources:
+    - label: "林鼓子官方俱乐部出演及先行预告"
+      url: "https://fan.pia.jp/cocohayashi/news/detail/18/"
+    - label: "出演者先行的公开受付日期（内藤大希官方俱乐部）"
+      url: "https://fc-sui.net/contents/973924?tag=all"
 
 - id: "2025-assault-lily-reading-red-blue"
   category: "Reading"
@@ -1840,17 +2177,37 @@
 
 - id: "2026-bang-dream-special-live-taipei"
   category: "Live"
-  scheduleLabel: "2026.04.11"
+  timeZone: "Asia/Taipei"
   performances:
-    - occursOn: "2026-04-11"
+    - startAt: "2026-04-11T18:30"
+      label:
+        ja: "Day.1"
+        en: "Day 1"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
   title:
     ja: "BanG Dream! Special LIVE in TAIPEI DAY1：MyGO!!!!!×Ave Mujica「\"moment / memory\"」"
     en: "BanG Dream! Special LIVE in TAIPEI Day 1: MyGO!!!!! × Ave Mujica 'moment / memory'"
-  venueIds: [ "dajia-riverside-park" ]
+  venueIds:
+    - "dajia-riverside-park"
   description:
-    ja: "DAY1にMyGO!!!!!として出演"
-    en: "Appeared on Day 1 as a member of MyGO!!!!!"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/bsl-taipei2026/"
+  ticketInfo:
+    price:
+      ja: "スタンディング NT$2,880／3,880／5,880"
+      en: "Standing NT$2,880 / 3,880 / 5,880"
+    entries:
+      - type:
+          ja: "先行抽選"
+          en: "Advance lottery"
+        startAt: "2026-02-10T18:00"
+        endAt: "2026-02-16T23:59"
+        description:
+          ja: "当落発表は2月17日12:00、入金期限は2月22日23:59（台湾時間）。"
+          en: "Results on February 17 at 12:00. Payment due February 22 at 23:59 (Taiwan time)."
 
 - id: "2026-animejapan-mygo-avemujica-talk"
   category: "Event"
@@ -1872,28 +2229,63 @@
 
 - id: "2026-mygo-avemujica-moment-memory"
   category: "Live"
-  scheduleLabel: "2026.03.01 17:00"
   performances:
     - startAt: "2026-03-01T17:00"
+      milestones:
+        - kind: "doors"
+          at: "15:30"
   title:
     ja: "MyGO!!!!!×Ave Mujica ツーマンライブ「\"moment / memory\"」"
     en: "MyGO!!!!! × Ave Mujica Two-Man Live 'moment / memory'"
-  venueIds: [ "k-arena-yokohama" ]
+  venueIds:
+    - "k-arena-yokohama"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/events/mygo-avemujica2026/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 9,900円／グッズ付き 14,300円／アリーナ席（グッズ付き）27,500円（税込）"
+      en: "Reserved seating ¥9,900 / with merchandise ¥14,300 / arena seats with merchandise ¥27,500 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2025-11-12T12:00"
+        endAt: "2025-12-08T23:59"
+        description:
+          ja: "合同ライブ「わかれ道の、その先へ」Blu-ray初回生産分の封入申込券が必要。1人4枚まで。"
+          en: "Required the application code from the first pressing of the Beyond the Crossroads concert Blu-ray. Up to four tickets per person."
 
 - id: "2026-bang-dream-10th-anniversary-live"
   category: "Live"
-  scheduleLabel: "2026.02.28 15:00"
   performances:
     - startAt: "2026-02-28T15:00"
+      milestones:
+        - kind: "doors"
+          at: "13:30"
   title:
     ja: "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」"
     en: "BanG Dream! 10th Anniversary LIVE: In the name of BanG Dream!"
-  venueIds: [ "k-arena-yokohama" ]
+  venueIds:
+    - "k-arena-yokohama"
   description:
-    ja: "MyGO!!!!!として出演"
-    en: "Appeared as a member of MyGO!!!!!"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/events/bangdream-10th-anniversary-live/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 10,000円／A席 25,000円／S席 35,000円（A・S席はグッズ付き）（税込）"
+      en: "Reserved seating ¥10,000 / A ¥25,000 / S ¥35,000 (A and S with merchandise) (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選（ゲーム内先行）"
+          en: "Earliest advance lottery (in-game)"
+        startAt: "2025-05-13T15:00"
+        endAt: "2025-05-20T23:59"
+        description:
+          ja: "「バンドリ！ ガールズバンドパーティ！」のGW記念対象パックのシリアルが必要。1人1回、2枚まで。"
+          en: "Required a code from the eligible Girls Band Party! Golden Week in-game pack. One application per person, up to two tickets."
 
 - id: "2026-aipri-prichan-pripri-live"
   category: "Live"
@@ -1918,12 +2310,17 @@
 
 - id: "2026-nijigasaki-flower-music-live"
   category: "Live"
-  scheduleLabel: "2026.01.18 16:00"
   performances:
+    - startAt: "2026-01-17T17:00"
+      label: { ja: "Day.1", en: "Day 1" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2026-01-18T16:00"
       label:
         ja: "DAY2"
         en: "Day 2"
+      milestones:
+        - { kind: "doors", at: "15:00" }
   title:
     ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 FLOWER MUSIC LIVE『Boooooom Boooooom Bee!!』"
     en: "Love Live! Nijigasaki High School Idol Club FLOWER MUSIC LIVE 'Boooooom Boooooom Bee!!'"
@@ -1932,38 +2329,87 @@
     ja: "DAY2に優木せつ菜役として出演"
     en: "Appeared on Day 2 as Setsuna Yuki"
   link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=flower_live"
+  ticketInfo:
+    price:
+      ja: "全席指定 12,000円／グッズ付き 16,000円（税込）"
+      en: "Reserved seating ¥12,000 / with merchandise ¥16,000 (tax included)"
+    entries:
+      - type: { ja: "最速先行抽選", en: "Earliest advance lottery" }
+        startAt: "2025-08-06T12:00"
+        endAt: "2025-09-07T23:59"
+        description:
+          ja: "NIJIGAKU Monthly Songs♪ 8月度シングル、天王寺璃奈「SUMMER WARNING」の初回生産分に封入の申込券が必要。シリアル1つにつき各公演4枚まで（両日申込可）。当落発表は9月13日13:00、入金期間は9月13日13:00〜9月16日21:00（日本時間）。"
+          en: "Required the application code from the first pressing of Rina Tennoji's August NIJIGAKU Monthly Songs single, SUMMER WARNING. Up to four tickets per show per code, with applications accepted for both days. Results from September 13 at 13:00. Payment from September 13 at 13:00 to September 16 at 21:00 (JST)."
 
 - id: "2025-mygo-8th-live"
   category: "Live"
-  scheduleLabel: "2025.12.06 18:00"
   performances:
     - startAt: "2025-12-06T18:00"
       milestones:
-        - { kind: "doors", at: "16:30" }
+        - kind: "doors"
+          at: "16:30"
   title:
     ja: "MyGO!!!!! 8th LIVE「想いのかたちが積もるとき」"
     en: "MyGO!!!!! 8th LIVE: When the Shapes of Our Feelings Accumulate"
-  venueIds: [ "keio-arena-tokyo" ]
+  venueIds:
+    - "keio-arena-tokyo"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_8th/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 8,800円／A席 16,500円／S席 24,200円（A・S席はグッズ付き、税込）"
+      en: "Reserved seating ¥8,800 / A ¥16,500 / S ¥24,200 (A and S with merchandise, tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2025-08-06T10:00"
+        endAt: "2025-09-01T23:59"
+        description:
+          ja: "MyGO!!!!! 7th Single「往欄印」初回生産分の封入申込券が必要。"
+          en: "Required the application code from the first pressing of MyGO!!!!!’s seventh single, 往欄印."
 
 - id: "2025-mygo-avemujica-shanghai-extra"
   category: "Live"
-  scheduleLabel: "2025.10.11-12"
   timeZone: "Asia/Shanghai"
   performances:
     - startAt: "2025-10-11T19:00"
       label:
-        ja: "DAY1"
+        ja: "Day.1"
         en: "Day 1"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
     - startAt: "2025-10-12T18:00"
       label:
-        ja: "DAY2"
+        ja: "Day.2"
         en: "Day 2"
+      milestones:
+        - kind: "doors"
+          at: "16:00"
   title:
     ja: "BanG Dream!上海公演2025 MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演"
     en: "BanG Dream! Shanghai 2025: MyGO!!!!! × Ave Mujica 'Beyond the Crossroads' Additional Shows"
-  venueIds: [ "mercedes-benz-arena-shanghai" ]
+  venueIds:
+    - "mercedes-benz-arena-shanghai"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/events/mygo-avemujica2025_shanghai/"
+  ticketInfo:
+    price:
+      ja: "指定席 480〜1,780元"
+      en: "Reserved seating CNY 480–1,780"
+    entries:
+      - type:
+          ja: "先行予約（先着）"
+          en: "Early booking (first come, first served)"
+        startAt: "2025-09-15T19:00"
+        description:
+          ja: "各公演1人2枚まで。"
+          en: "Up to two tickets per person per show."
 
 - id: "2025-tricolor-premier-evenement"
   category: "Event"
@@ -1983,20 +2429,31 @@
 
 - id: "2025-aiscream-topping-live"
   category: "Live"
-  scheduleLabel: "2025.09.06 17:00"
   performances:
     - startAt: "2025-09-06T17:00"
-      label:
-        ja: "DAY1"
-        en: "Day 1"
+      label: { ja: "Day.1", en: "Day 1" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
   title:
     ja: "AiScReam presents TOPPING LIVE とけちゃう前に会いに来て♡♡♡"
     en: "AiScReam presents TOPPING LIVE: Come See Me Before I Melt♡♡♡"
   venueIds: [ "pacifico-yokohama" ]
+  venueNote: { ja: "国立大ホール", en: "National Convention Hall" }
   description:
-    ja: "DAY1にトッピングメンバーとして出演"
-    en: "Appeared on Day 1 as a Topping Member"
-  link: "https://ib.eplus.jp/aiscream_tl_ol?sl=tw"
+    ja: "A・ZU・NAのトッピングメンバーとして優木せつ菜役で出演"
+    en: "Appeared as Setsuna Yuki with A・ZU・NA, one of the Topping acts"
+  link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=aiscream"
+  ticketInfo:
+    price:
+      ja: "全席指定 12,000円（税込）"
+      en: "Reserved seating ¥12,000 (tax included)"
+    entries:
+      - type: { ja: "最速先行抽選", en: "Earliest advance lottery" }
+        startAt: "2025-01-22T12:00"
+        endAt: "2025-04-06T23:59"
+        description:
+          ja: "AiScReamのデビューシングル「愛♡スクリ～ム！」の封入申込券が必要。シリアル1つにつき各公演4枚まで。当落発表は4月12日13:00、入金期間は4月12日13:00〜4月15日21:00（日本時間）。"
+          en: "Required the application code included with AiScReam’s debut single, Ai♡Scream! Each code allowed up to four tickets per show. Results from April 12 at 13:00. Payment from April 12 at 13:00 to April 15 at 21:00 (JST)."
 
 - id: "2025-maigo-center-vol-2"
   category: "Event"
@@ -2008,6 +2465,32 @@
     en: "MyGO!!!!! Lost Girls Gathering on Tour Vol. 2: Fragments of Everyday Life"
   venueIds: [ "hikosen-theater" ]
   link: "https://bushiroad.com/press-releases/2025/7735"
+
+- id: "2025-lovelive-expo-stage"
+  category: "Live"
+  performances:
+    - startAt: "2025-08-14T17:00"
+      milestones:
+        - { kind: "doors", at: "16:00" }
+  title:
+    ja: "U-NEXT MUSIC FES LoveLive! Series EXPO 2025 STAGE ～Right now!～"
+    en: "U-NEXT MUSIC FES LoveLive! Series EXPO 2025 STAGE ~Right now!~"
+  venueIds: [ "expo-arena-matsuri" ]
+  description:
+    ja: "大阪・関西万博のU-NEXT MUSIC FES DAY3に、虹ヶ咲学園スクールアイドル同好会の優木せつ菜役として出演"
+    en: "Appeared as Setsuna Yuki with the Nijigasaki High School Idol Club on Day 3 of U-NEXT MUSIC FES at Expo 2025 Osaka, Kansai"
+  link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=lovelive-expo2025"
+  ticketInfo:
+    price:
+      ja: "観覧入場券は無料。別途、万博入場券と発券システム手数料が必要。"
+      en: "Event admission was free with an Expo admission ticket and a separate ticket issuance fee."
+    entries:
+      - type: { ja: "1次抽選（2か月前抽選）", en: "First lottery (two months in advance)" }
+        startAt: "2025-05-14"
+        endAt: "2025-06-13"
+        description:
+          ja: "指定席のみ。万博IDに紐づけた8月14日の万博入場券と、12:00以前のゲート予約が必要。当選者には6月14日から順次通知。"
+          en: "Reserved seating. Applicants needed an Expo ID linked to an August 14 Expo ticket and a gate reservation for noon or earlier. Winners were notified starting June 14."
 
 - id: "2025-nijigasaki-summer-festival-kanda"
   category: "Live"
@@ -2038,56 +2521,161 @@
   venueIds: [ "im-a-show" ]
   link: "https://www.zan-live.com/zh-TW/live/detail/10601"
 
+- id: "2025-mygo-zepp-tour"
+  category: "Live"
+  performances:
+    - startAt: "2025-07-01T18:30"
+      link: "https://bang-dream.com/mygo_tour2025_tokyo/"
+      label:
+        ja: "東京公演（Zepp DiverCity (TOKYO)）"
+        en: "Tokyo (Zepp DiverCity (TOKYO))"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+    - startAt: "2025-07-12T18:00"
+      link: "https://bang-dream.com/mygo_tour2025_osaka/"
+      label:
+        ja: "大阪公演（Zepp Osaka Bayside）"
+        en: "Osaka (Zepp Osaka Bayside)"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+    - startAt: "2025-07-30T18:30"
+      link: "https://bang-dream.com/mygo_tour2025_nagoya/"
+      label:
+        ja: "愛知公演（Zepp Nagoya）"
+        en: "Aichi (Zepp Nagoya)"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+    - startAt: "2025-08-07T18:30"
+      link: "https://bang-dream.com/mygo_tour2025_sapporo/"
+      label:
+        ja: "北海道公演（Zepp Sapporo）"
+        en: "Hokkaido (Zepp Sapporo)"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+  title:
+    ja: "MyGO!!!!! ZEPP TOUR 2025「心のはしを辿って」"
+    en: "MyGO!!!!! ZEPP TOUR 2025: Kokoro no Hashi o Tadotte"
+  venueIds:
+    - "zepp-divercity-tokyo"
+    - "zepp-osaka-bayside"
+    - "zepp-nagoya"
+    - "zepp-sapporo"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
+  link: "https://bang-dream.com/mygo_tour2025_tokyo/"
+  ticketInfo:
+    price:
+      ja: "1Fスタンディング 9,900円／グッズ付き 14,300円／2F指定席（グッズ付き）15,400円（税込・ドリンク代別）"
+      en: "1F standing ¥9,900 / with merchandise ¥14,300 / 2F reserved with merchandise ¥15,400 (tax included, drink charge extra)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2025-04-27T20:00"
+        endAt: "2025-05-12T23:59"
+        description:
+          ja: "MyGO!!!!! 6th Single「聿日箋秋」の封入申込券が必要。シリアル1つにつき1公演、1人2枚まで。"
+          en: "Required the application code from MyGO!!!!!’s sixth single, Itsunohi Senshū. Each code covered one show, up to two tickets."
+
 - id: "2025-mygo-avemujica-wakaremichi"
   category: "Live"
-  scheduleLabel: "2025.04.26-27"
   performances:
     - startAt: "2025-04-26T18:00"
       milestones:
-        - { kind: "doors", at: "16:30" }
+        - kind: "doors"
+          at: "16:30"
       label:
         ja: "DAY1"
         en: "Day 1"
     - startAt: "2025-04-27T16:30"
       milestones:
-        - { kind: "doors", at: "15:00" }
+        - kind: "doors"
+          at: "15:00"
       label:
         ja: "DAY2"
         en: "Day 2"
   title:
     ja: "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」"
     en: "MyGO!!!!! × Ave Mujica Joint Live: Beyond the Crossroads"
-  venueIds: [ "k-arena-yokohama" ]
+  venueIds:
+    - "k-arena-yokohama"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/events/mygo-avemujica2025/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 9,900円／グッズ付き 14,300円（税込）"
+      en: "Reserved seating ¥9,900 / with merchandise ¥14,300 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2024-12-18T10:00"
+        endAt: "2025-01-27T23:59"
+        description:
+          ja: "Ave Mujica「ELEMENTS」またはMyGO!!!!!「跡暖空」の初回生産分の封入申込券が必要。シリアル1つで両日申込可。1回4枚まで。"
+          en: "Required the application code from the first pressing of either Ave Mujica’s ELEMENTS or MyGO!!!!!’s Atatakaku. Both days could be entered with one code, up to four tickets per application."
 
 - id: "2025-nijigaku-kogai-gakushu-osaka-miyagi"
   category: "Live"
-  scheduleLabel: "2025.04.05-06・05.17-18"
   performances:
-    - occursOn: "2025-04-05"
-      label:
-        ja: "大阪 DAY1"
-        en: "Osaka Day 1"
-    - occursOn: "2025-04-06"
-      label:
-        ja: "大阪 DAY2"
-        en: "Osaka Day 2"
-    - occursOn: "2025-05-17"
-      label:
-        ja: "宮城 DAY1"
-        en: "Miyagi Day 1"
-    - occursOn: "2025-05-18"
-      label:
-        ja: "宮城 DAY2"
-        en: "Miyagi Day 2"
+    - startAt: "2025-04-05T18:00"
+      label: { ja: "大阪公演 Day.1（オリックス劇場）", en: "Osaka Day 1 (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
+    - startAt: "2025-04-06T13:00"
+      label: { ja: "大阪公演 Day.2 昼公演（オリックス劇場）", en: "Osaka Day 2 Matinee (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
+    - startAt: "2025-04-06T17:00"
+      label: { ja: "大阪公演 Day.2 夜公演（オリックス劇場）", en: "Osaka Day 2 Evening (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
+    - startAt: "2025-05-17T18:00"
+      label: { ja: "宮城公演 Day.1（仙台サンプラザホール）", en: "Miyagi Day 1 (Sendai Sunplaza Hall)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
+    - startAt: "2025-05-18T13:00"
+      label: { ja: "宮城公演 Day.2 昼公演（仙台サンプラザホール）", en: "Miyagi Day 2 Matinee (Sendai Sunplaza Hall)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
+    - startAt: "2025-05-18T17:00"
+      label: { ja: "宮城公演 Day.2 夜公演（仙台サンプラザホール）", en: "Miyagi Day 2 Evening (Sendai Sunplaza Hall)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
   title:
     ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 LIVE＆FAN MEETING TOUR ニジガク校外学習～歌おう♪踊ろう♪語ろう♪～"
     en: "Love Live! Nijigasaki High School Idol Club LIVE & FAN MEETING TOUR: Nijigaku Field Trip"
   venueIds: [ "orix-theater", "sendai-sunplaza-hall" ]
   description:
-    ja: "林鼓子の出演日程のみ収録"
-    en: "Only the dates on which Coco Hayashi appeared are included"
-  link: "https://lovelive-anime.jp/nijigasaki/live/live_detail.php?p=fanmeeting2025"
+    ja: "大阪・宮城公演に虹ヶ咲学園スクールアイドル同好会の優木せつ菜役として出演"
+    en: "Appeared as Setsuna Yuki with the Nijigasaki High School Idol Club at the Osaka and Miyagi shows"
+  link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=fanmeeting2025"
+  ticketInfo:
+    price:
+      ja: "全席指定 8,200円（税込）"
+      en: "Reserved seating ¥8,200 (tax included)"
+    entries:
+      - type: { ja: "最速先行抽選（大阪公演）", en: "Earliest advance lottery (Osaka)" }
+        startAt: "2024-12-04T12:00"
+        endAt: "2025-02-02T23:59"
+        description:
+          ja: "映画『完結編 第1章』オリジナルサウンドトラック＆ボーカルコレクションの初回生産分に封入の申込券が必要。シリアル1つにつき大阪公演に4枚まで（複数公演申込可）。当落発表は2月8日13:00、入金期間は2月8日13:00〜2月11日21:00（日本時間）。"
+          en: "Required the application code from the first pressing of the Final Chapter Part 1 soundtrack and vocal collection. Each code allowed up to four Osaka tickets, with applications accepted for multiple performances. Results from February 8 at 13:00. Payment from February 8 at 13:00 to February 11 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/cd.php#cd68"
+      - type: { ja: "最速先行抽選（宮城公演）", en: "Earliest advance lottery (Miyagi)" }
+        startAt: "2025-01-29T12:00"
+        endAt: "2025-03-23T23:59"
+        description:
+          ja: "映画『完結編 第1章』Blu-rayに封入の申込券が必要。シリアル1つにつき宮城公演に4枚まで（複数公演申込可）。当落発表は3月29日13:00、入金期間は3月29日13:00〜4月1日21:00（日本時間）。"
+          en: "Required the application code included with the Final Chapter Part 1 Blu-ray. Each code allowed up to four Miyagi tickets, with applications accepted for multiple performances. Results from March 29 at 13:00. Payment from March 29 at 13:00 to April 1 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/bd_movie.php"
 
 - id: "2025-lisani-live"
   category: "Live"
@@ -2105,17 +2693,37 @@
 
 - id: "2025-mygo-togenashi-avoid-note"
   category: "Live"
-  scheduleLabel: "2025.01.12 18:00"
   performances:
     - startAt: "2025-01-12T18:00"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+        - kind: "merch"
+          at: "12:30"
+          until: "16:15"
   title:
     ja: "MyGO!!!!!×トゲナシトゲアリ「Avoid Note」"
     en: "MyGO!!!!! × Togenashi Togeari: Avoid Note"
-  venueIds: [ "kanadevia-hall" ]
+  venueIds:
+    - "kanadevia-hall"
   description:
-    ja: "LIBERTE履歴では2024年欄に掲載されているが、実際の開催日に合わせて2025年として収録"
-    en: "Listed under 2024 by LIBERTE; filed under 2025 here to match the actual event date"
-  link: "https://www.universal-music.co.jp/togenashitogeari/news/2024-09-25/"
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
+  link: "https://bang-dream.com/events/mygo-togetoge/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 9,900円／グッズ付き 13,200円／アリーナ立見（グッズ付き）16,500円（税込・ドリンク代別）"
+      en: "Reserved seating ¥9,900 / with merchandise ¥13,200 / arena standing with merchandise ¥16,500 (tax included, drink charge extra)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2024-09-25T10:00"
+        endAt: "2024-11-10T23:59"
+        description:
+          ja: "「Divide/Unite」Blu-rayまたは『ガールズバンドクライ』Vol.4豪華限定版の封入申込券が必要。1回2枚まで。当落発表は11月15日18:00、入金期間は11月15日18:00〜11月24日21:00。"
+          en: "Required the application code from either the Divide/Unite Blu-ray or the deluxe edition of Girls Band Cry Vol. 4. Up to two tickets per application. Results from November 15 at 18:00. Payment through November 24 at 21:00 (JST)."
+        link: "https://eplus.jp/2025serial/mygo-togetoge/"
 
 - id: "2024-kyoto-university-talk-show"
   category: "Event"
@@ -2130,14 +2738,33 @@
 
 - id: "2024-mygo-6th-shanghai-extra"
   category: "Live"
-  scheduleLabel: "2024.09.21"
+  timeZone: "Asia/Shanghai"
   performances:
-    - occursOn: "2024-09-21"
+    - startAt: "2024-09-21T19:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
   title:
     ja: "MyGO!!!!! 6th LIVE「見つけた景色、たずさえて」上海追加公演"
     en: "MyGO!!!!! 6th LIVE: Carrying the Scenery We Found — Shanghai Additional Show"
-  venueIds: [ "necc-shanghai-rainbow-hall" ]
+  venueIds:
+    - "necc-shanghai-rainbow-hall"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_6th_shanghai/"
+  ticketInfo:
+    price:
+      ja: "指定席 498〜1,398元"
+      en: "Reserved seating CNY 498–1,398"
+    entries:
+      - type:
+          ja: "先行予約（先着）"
+          en: "Early booking (first come, first served)"
+        startAt: "2024-09-10T18:00"
+        description:
+          ja: "1人2枚まで。"
+          en: "Up to two tickets per person."
 
 - id: "2024-pretty-series-crossing-live"
   category: "Live"
@@ -2157,45 +2784,130 @@
   venueIds: [ "pacifico-yokohama" ]
   link: "https://avex.jp/prichan/live/detail.php?id=1000627"
 
+- id: "2024-nijigasaki-7th-live"
+  category: "Live"
+  performances:
+    - startAt: "2024-10-19T18:00"
+      label:
+        ja: "Day.1"
+        en: "Day 1"
+      milestones:
+        - kind: "merch"
+          at: "10:00"
+        - kind: "doors"
+          at: "16:30"
+    - startAt: "2024-10-20T17:00"
+      label:
+        ja: "Day.2"
+        en: "Day 2"
+      milestones:
+        - kind: "merch"
+          at: "10:00"
+        - kind: "doors"
+          at: "15:30"
+  title:
+    ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 7th Live! NEW TOKIMEKI LAND"
+    en: "Love Live! Nijigasaki High School Idol Club 7th Live! NEW TOKIMEKI LAND"
+  venueIds:
+    - "k-arena-yokohama"
+  description:
+    ja: "優木せつ菜役"
+    en: "As Setsuna Yuki"
+  link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=sp_7thlive"
+  ticketInfo:
+    price:
+      ja: "全席指定 11,000円／グッズ付き 15,000円（税込）"
+      en: "Reserved seating ¥11,000 / with merchandise ¥15,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選（Day.1）"
+          en: "Earliest advance lottery (Day 1)"
+        startAt: "2024-04-26T12:00"
+        endAt: "2024-06-02T23:59"
+        description:
+          ja: "TVアニメ「にじよん あにめーしょん2」主題歌シングル「虹ヶ咲学園校歌」の初回生産分に封入の申込券が必要。シリアル1つにつきDay.1公演に4枚まで。当落発表は6月8日13:00、入金期間は6月8日13:00〜6月11日21:00。"
+          en: "Required the application code from the first pressing of Nijigasaki High School Anthem, the theme song single for Nijiyon Animation 2. Each code allowed up to four Day 1 tickets. Results from June 8 at 13:00. Payment from June 8 at 13:00 to June 11 at 21:00 (JST)."
+      - type:
+          ja: "最速先行抽選（Day.2）"
+          en: "Earliest advance lottery (Day 2)"
+        startAt: "2024-06-26T12:00"
+        endAt: "2024-07-28T23:59"
+        description:
+          ja: "TVアニメ「にじよん あにめーしょん2」Blu-ray BOXに封入の申込券が必要。シリアル1つにつきDay.2公演に4枚まで。当落発表は8月3日13:00、入金期間は8月3日13:00〜8月6日21:00（日本時間）。"
+          en: "Required the application code included with the Nijiyon Animation 2 Blu-ray BOX. Each code allowed up to four Day 2 tickets. Results from August 3 at 13:00. Payment from August 3 at 13:00 to August 6 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/bd/niji4anime2/"
+
 - id: "2024-mygo-7th-live"
   category: "Live"
-  scheduleLabel: "2024.12.22 18:00"
   performances:
     - startAt: "2024-12-22T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
   title:
     ja: "MyGO!!!!! 7th LIVE「こたえなんてなくても」"
     en: "MyGO!!!!! 7th LIVE: Even Without an Answer"
-  venueIds: [ "hibiya-open-air-concert-hall" ]
+  venueIds:
+    - "hibiya-open-air-concert-hall"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_7th/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 8,250円／グッズ付き 12,650円／A席 15,400円／S席 33,000円（税込）"
+      en: "Reserved seating ¥8,250 / with merchandise ¥12,650 / A ¥15,400 / S ¥33,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2024-07-27T21:00"
+        endAt: "2024-09-09T23:59"
+        description:
+          ja: "MyGO!!!!! 5th Single「端程山」初回生産分の封入申込券が必要。"
+          en: "Required the application code from the first pressing of MyGO!!!!!’s fifth single, Hateteyama."
 
 - id: "2024-2025-lovelive-asia-tour"
   category: "Live"
-  scheduleLabel: "2024.12.14-15・2025.02.01-02"
   performances:
-    - occursOn: "2024-12-14"
-      label:
-        ja: "ソウル DAY1"
-        en: "Seoul Day 1"
-    - occursOn: "2024-12-15"
-      label:
-        ja: "ソウル DAY2"
-        en: "Seoul Day 2"
-    - occursOn: "2025-02-01"
-      label:
-        ja: "横浜 DAY1"
-        en: "Yokohama Day 1"
-    - occursOn: "2025-02-02"
-      label:
-        ja: "横浜 DAY2"
-        en: "Yokohama Day 2"
+    # ソウル公演の時刻は韓国公式プレイガイドの告知で確認。https://www.ticketlink.co.kr/help/notice/60020
+    - startAt: "2024-12-14T19:00"
+      label: { ja: "ソウル公演 Day.1（高麗大学ファジョン体育館）", en: "Seoul Day 1 (Korea University Hwajeong Gymnasium)" }
+      milestones:
+        - { kind: "doors", at: "18:00" }
+    - startAt: "2024-12-15T18:00"
+      label: { ja: "ソウル公演 Day.2（高麗大学ファジョン体育館）", en: "Seoul Day 2 (Korea University Hwajeong Gymnasium)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
+    - startAt: "2025-02-01T17:00"
+      label: { ja: "横浜公演 Day.1（Ｋアリーナ横浜）", en: "Yokohama Day 1 (K-Arena Yokohama)" }
+      milestones:
+        - { kind: "merch", at: "10:30" }
+        - { kind: "doors", at: "15:30" }
+    - startAt: "2025-02-02T16:30"
+      label: { ja: "横浜公演 Day.2（Ｋアリーナ横浜）", en: "Yokohama Day 2 (K-Arena Yokohama)" }
+      milestones:
+        - { kind: "merch", at: "10:30" }
+        - { kind: "doors", at: "15:00" }
   title:
     ja: "LoveLive! Series Presents Asia Tour 2024 ～みんなで叶える物語～"
     en: "LoveLive! Series Presents Asia Tour 2024: A Story We Make Come True Together"
   venueIds: [ "korea-university-hwajeong-gymnasium", "k-arena-yokohama" ]
   description:
-    ja: "林鼓子の出演公演のみ収録"
-    en: "Only the shows on which Coco Hayashi appeared are included"
-  link: "https://mittma.com/news/%E3%80%8Elovelive-series-presents-asia-tour-2024-%EF%BD%9E-%E3%81%BF%E3%82%93%E3%81%AA%E3%81%A7%E5%8F%B6%E3%81%88%E3%82%8B%E7%89%A9%E8%AA%9E-%EF%BD%9E%E3%80%8F%E5%87%BA%E6%BC%94/"
+    ja: "ソウル・横浜公演に虹ヶ咲学園スクールアイドル同好会の優木せつ菜役として出演"
+    en: "Appeared as Setsuna Yuki with the Nijigasaki High School Idol Club in Seoul and Yokohama"
+  link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=asiatour_2024"
+  ticketInfo:
+    entries:
+      - type: { ja: "最速先行抽選（横浜公演 Day.1・Day.2）", en: "Earliest advance lottery (Yokohama Days 1 and 2)" }
+        startAt: "2024-09-20T12:00"
+        endAt: "2024-10-27T23:59"
+        price:
+          ja: "全席指定 13,000円／グッズ付き 15,000円（税込）"
+          en: "Reserved seating ¥13,000 / with merchandise ¥15,000 (tax included)"
+        description:
+          ja: "ツアーテーマソングCD「Bring the LOVE！」の初回生産分に封入の申込券が必要。シリアル1つにつき各公演2枚まで（両日申込可）。当落発表は11月2日13:00、入金期間は11月2日13:00〜11月5日21:00（日本時間）。"
+          en: "Required the application code from the first pressing of the tour theme single Bring the LOVE! Each code allowed up to two tickets per show, with applications accepted for both days. Results from November 2 at 13:00. Payment from November 2 at 13:00 to November 5 at 21:00 (JST)."
 
 - id: "2024-animelo-summer-live"
   category: "Live"
@@ -2227,25 +2939,43 @@
 
 - id: "2024-mygo-6th-live"
   category: "Live"
-  scheduleLabel: "2024.07.27-28"
   performances:
     - startAt: "2024-07-27T18:00"
       milestones:
-        - { kind: "doors", at: "17:00" }
+        - kind: "doors"
+          at: "17:00"
       label:
         ja: "DAY1"
         en: "Day 1"
     - startAt: "2024-07-28T17:00"
       milestones:
-        - { kind: "doors", at: "16:00" }
+        - kind: "doors"
+          at: "16:00"
       label:
         ja: "DAY2"
         en: "Day 2"
   title:
     ja: "MyGO!!!!! 6th LIVE「見つけた景色、たずさえて」"
     en: "MyGO!!!!! 6th LIVE: Carrying the Scenery We Found"
-  venueIds: [ "keio-arena-tokyo" ]
+  venueIds:
+    - "keio-arena-tokyo"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_6th/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 8,250円／A席 15,400円／S席 19,800円（税込）"
+      en: "Reserved seating ¥8,250 / A ¥15,400 / S ¥19,800 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2024-04-17T10:00"
+        endAt: "2024-05-06T23:59"
+        description:
+          ja: "TVアニメ「BanG Dream! It’s MyGO!!!!!」Blu-ray上巻・下巻いずれかの初回生産分の封入申込券が必要。シリアル1つで両日申込可。"
+          en: "Required the application code from the first pressing of either anime Blu-ray volume of BanG Dream! It’s MyGO!!!!!. Both days could be entered with one code."
 
 - id: "2024-voice-stories-6"
   category: "Reading"
@@ -2257,31 +2987,103 @@
     en: "Voice Stories 6: Peek a Boo First Voice — To the Top with Voice and Fists"
   link: "https://voice-stories.com/liveevent/20240218/"
 
+- id: "2024-poppinparty-mygo-divide-unite"
+  category: "Live"
+  performances:
+    - startAt: "2024-04-29T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+  title:
+    ja: "Poppin'Party×MyGO!!!!! 合同ライブ「Divide/Unite」"
+    en: "Poppin’Party × MyGO!!!!! Joint Live: Divide/Unite"
+  venueIds:
+    - "yokohama-arena"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
+  link: "https://bang-dream.com/events/pp_mygo/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 9,900円／グッズ付き 14,300円／プレミアム 25,300円（税込）"
+      en: "Reserved seating ¥9,900 / with merchandise ¥14,300 / premium ¥25,300 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選（MyGO!!!!!）"
+          en: "Earliest advance lottery (MyGO!!!!!)"
+        startAt: "2023-11-04T10:00"
+        endAt: "2024-02-19T23:59"
+        description:
+          ja: "MyGO!!!!! 1st Album「迷跡波」初回生産分の封入申込券が必要。"
+          en: "Required the application code from the first pressing of MyGO!!!!!’s first album, Meisekiha."
+        link: "https://eplus.jp/pp_mygo/serial/"
+      - type:
+          ja: "最速先行抽選（Poppin'Party）"
+          en: "Earliest advance lottery (Poppin’Party)"
+        startAt: "2024-01-24T10:00"
+        endAt: "2024-02-19T23:59"
+        description:
+          ja: "Poppin'Party 19th Single「新しい季節に」初回生産分の封入申込券が必要。"
+          en: "Required the application code from the first pressing of Poppin’Party’s nineteenth single, Atarashii Kisetsu ni."
+        link: "https://eplus.jp/pp_mygo/serial/"
+
 - id: "2024-mygo-zepp-tour"
   category: "Live"
-  scheduleLabel: "2024.02.12-04.11"
   performances:
-    - occursOn: "2024-02-12"
+    - startAt: "2024-02-12T18:00"
       label:
-        ja: "東京"
-        en: "Tokyo"
-    - occursOn: "2024-03-19"
+        ja: "東京公演（Zepp Haneda (TOKYO)）"
+        en: "Tokyo (Zepp Haneda (TOKYO))"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+    - startAt: "2024-03-19T18:30"
       label:
-        ja: "福岡"
-        en: "Fukuoka"
-    - occursOn: "2024-03-22"
+        ja: "福岡公演（Zepp Fukuoka）"
+        en: "Fukuoka (Zepp Fukuoka)"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+    - startAt: "2024-03-22T18:30"
       label:
-        ja: "大阪"
-        en: "Osaka"
-    - occursOn: "2024-04-11"
+        ja: "大阪公演（Zepp Osaka Bayside）"
+        en: "Osaka (Zepp Osaka Bayside)"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
+    - startAt: "2024-04-11T18:30"
       label:
-        ja: "愛知"
-        en: "Aichi"
+        ja: "愛知公演（Zepp Nagoya）"
+        en: "Aichi (Zepp Nagoya)"
+      milestones:
+        - kind: "doors"
+          at: "17:30"
   title:
     ja: "MyGO!!!!! ZEPP TOUR 2024「彷徨する渇望」"
     en: "MyGO!!!!! ZEPP TOUR 2024: Wandering Thirst"
-  venueIds: [ "zepp-haneda", "zepp-fukuoka", "zepp-osaka-bayside", "zepp-nagoya" ]
+  venueIds:
+    - "zepp-haneda"
+    - "zepp-fukuoka"
+    - "zepp-osaka-bayside"
+    - "zepp-nagoya"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_tour2024/"
+  ticketInfo:
+    price:
+      ja: "スタンディング・指定席 9,900円／グッズ付き 14,300円（税込・ドリンク代別）"
+      en: "Standing or reserved ¥9,900 / with merchandise ¥14,300 (tax included, drink charge extra)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2023-11-05T10:00"
+        endAt: "2023-12-04T23:59"
+        description:
+          ja: "MyGO!!!!! 1st Album「迷跡波」の封入申込券が必要。シリアル1つで異なる2公演に申込可。"
+          en: "Required the application code from MyGO!!!!!’s first album, Meisekiha. Each code covered two different shows."
+        link: "https://eplus.jp/mygo_zepp/serial/"
 
 - id: "2024-lisani-live"
   category: "Live"
@@ -2326,6 +3128,80 @@
   venueIds: [ "tokyo-culture-culture" ]
   link: "https://tokyocultureculture.com/event_tag/%E6%98%AD%E5%92%8C"
 
+- id: "2023-2024-nijigasaki-6th-live"
+  category: "Live"
+  performances:
+    - startAt: "2023-12-23T18:00"
+      label:
+        ja: "愛知公演 Day.1（Aichi Sky Expo ホールA）"
+        en: "Aichi Day 1 (Aichi Sky Expo Hall A)"
+      milestones:
+        - kind: "doors"
+          at: "16:30"
+    - startAt: "2023-12-24T16:30"
+      label:
+        ja: "愛知公演 Day.2（Aichi Sky Expo ホールA）"
+        en: "Aichi Day 2 (Aichi Sky Expo Hall A)"
+      milestones:
+        - kind: "doors"
+          at: "15:00"
+    - startAt: "2024-01-13T18:00"
+      label:
+        ja: "神奈川公演 Day.1（Ｋアリーナ横浜）"
+        en: "Kanagawa Day 1 (K-Arena Yokohama)"
+      milestones:
+        - kind: "doors"
+          at: "16:00"
+    - startAt: "2024-01-14T17:00"
+      label:
+        ja: "神奈川公演 Day.2（Ｋアリーナ横浜）"
+        en: "Kanagawa Day 2 (K-Arena Yokohama)"
+      milestones:
+        - kind: "doors"
+          at: "15:00"
+  title:
+    ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 6th Live! I love You ⇆ You love Me"
+    en: "Love Live! Nijigasaki High School Idol Club 6th Live! I love You ⇆ You love Me"
+  venueIds:
+    - "aichi-sky-expo-hall-a"
+    - "k-arena-yokohama"
+  description:
+    ja: "優木せつ菜役"
+    en: "As Setsuna Yuki"
+  link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=sp_6thlive"
+  ticketInfo:
+    price:
+      ja: "全席指定 11,000円／グッズ付き 15,000円（税込）"
+      en: "Reserved seating ¥11,000 / with merchandise ¥15,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選（愛知公演 Day.1）"
+          en: "Earliest advance lottery (Aichi Day 1)"
+        startAt: "2023-06-28T12:00"
+        endAt: "2023-08-27T23:59"
+        description:
+          ja: "OVA「NEXT SKY」ニューシングル①（Type-A・Type-B）の封入申込券が必要。シリアル1つにつき愛知Day.1に2枚まで。当落発表は9月2日13:00、入金期間は9月2日13:00〜9月5日21:00（日本時間）。"
+          en: "Required the application code from NEXT SKY OVA single 1 (Type A or B). Each code allowed up to two tickets for Aichi Day 1. Results from September 2 at 13:00. Payment from September 2 at 13:00 to September 5 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/nextsky/cd.php#ova01"
+      - type:
+          ja: "最速先行抽選（愛知公演 Day.2）"
+          en: "Earliest advance lottery (Aichi Day 2)"
+        startAt: "2023-07-05T12:00"
+        endAt: "2023-09-03T23:59"
+        description:
+          ja: "OVA「NEXT SKY」ニューシングル②の封入申込券が必要。シリアル1つにつき愛知Day.2に2枚まで。当落発表は9月9日13:00、入金期間は9月9日13:00〜9月12日21:00（日本時間）。"
+          en: "Required the application code from NEXT SKY OVA single 2. Each code allowed up to two tickets for Aichi Day 2. Results from September 9 at 13:00. Payment from September 9 at 13:00 to September 12 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/nextsky/cd.php#ova03"
+      - type:
+          ja: "最速先行抽選（神奈川公演 Day.1・Day.2）"
+          en: "Earliest advance lottery (Kanagawa Days 1 and 2)"
+        startAt: "2023-08-30T12:00"
+        endAt: "2023-10-09T23:59"
+        description:
+          ja: "「NEXT SKY」Blu-rayの封入申込券が必要。シリアル1つにつき各公演2枚まで（両日申込可）。当落発表は10月14日13:00、入金期間は10月14日13:00〜10月17日21:00（日本時間）。"
+          en: "Required the application code from the NEXT SKY Blu-ray. Each code allowed up to two tickets per show, with applications accepted for both days. Results from October 14 at 13:00. Payment from October 14 at 13:00 to October 17 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/nextsky/bd.php#bd01"
+
 - id: "2023-pretty-series-winter-live"
   category: "Live"
   scheduleLabel: "2023.12.03"
@@ -2363,14 +3239,36 @@
 
 - id: "2023-bang-dream-12th-live-mygo"
   category: "Live"
-  scheduleLabel: "2023.11.04 18:00"
   performances:
     - startAt: "2023-11-04T18:00"
+      label:
+        ja: "Day.2"
+        en: "Day 2"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
   title:
     ja: "BanG Dream! 12th☆LIVE DAY2：MyGO!!!!!「ちいさな一瞬」"
     en: "BanG Dream! 12th☆LIVE Day 2: MyGO!!!!! 'A Small Moment'"
-  venueIds: [ "tokyo-garden-theater" ]
+  venueIds:
+    - "tokyo-garden-theater"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演"
+    en: "Appeared with MyGO!!!!! as Taki Shiina (drums)"
   link: "https://bang-dream.com/12th-live/"
+  ticketInfo:
+    price:
+      ja: "一般指定席 9,900円／プレミアム（グッズ付き）22,000円（税込）"
+      en: "Reserved seating ¥9,900 / premium with merchandise ¥22,000 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2023-08-09T10:00"
+        endAt: "2023-09-18T23:59"
+        description:
+          ja: "MyGO!!!!! 3rd Single「壱雫空」の封入申込券が必要。"
+          en: "Required the application code from MyGO!!!!!’s third single, Hitoshizuku."
 
 - id: "2023-roselia-farbe-opening-act"
   category: "Live"
@@ -2483,74 +3381,238 @@
 
 - id: "2023-mygo-5th-live"
   category: "Live"
-  scheduleLabel: "2023.08.12 18:00"
   performances:
     - startAt: "2023-08-12T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+        - kind: "merch"
+          at: "13:00"
   title:
     ja: "MyGO!!!!! 5th LIVE「迷うことに迷わない」"
     en: "MyGO!!!!! 5th LIVE: Don't Hesitate to Lose Your Way"
-  venueIds: [ "kt-zepp-yokohama" ]
+  venueIds:
+    - "kt-zepp-yokohama"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_5th/"
+  ticketInfo:
+    price:
+      ja: "一般・女性限定 8,250円／VIP 16,500円（税込・ドリンク代別）"
+      en: "General or women-only area ¥8,250 / VIP ¥16,500 (tax included, drink charge extra)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2023-04-12T10:00"
+        endAt: "2023-05-14T23:59"
+        description:
+          ja: "MyGO!!!!! 2nd Single「音一会」の封入申込券が必要。"
+          en: "Required the application code from MyGO!!!!!’s second single, Otoichie."
 
 - id: "2023-nijitabi-fan-meeting-tour"
   category: "Live"
-  scheduleLabel: "2023.04.22-07.17"
   performances:
     - startAt: "2023-04-22T18:00"
-      label: { ja: "広島 DAY1", en: "Hiroshima Day 1" }
+      label: { ja: "広島公演 Day.1（広島文化学園HBGホール）", en: "Hiroshima Day 1 (Hiroshima Bunka Gakuen HBG Hall)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-04-23T13:00"
-      label: { ja: "広島 DAY2 昼", en: "Hiroshima Day 2 Matinee" }
+      label: { ja: "広島公演 Day.2 昼公演（広島文化学園HBGホール）", en: "Hiroshima Day 2 Matinee (Hiroshima Bunka Gakuen HBG Hall)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-04-23T17:00"
-      label: { ja: "広島 DAY2 夜", en: "Hiroshima Day 2 Evening" }
+      label: { ja: "広島公演 Day.2 夜公演（広島文化学園HBGホール）", en: "Hiroshima Day 2 Evening (Hiroshima Bunka Gakuen HBG Hall)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2023-05-06T18:00"
-      label: { ja: "東京 DAY1", en: "Tokyo Day 1" }
+      label: { ja: "東京公演 Day.1（LINE CUBE SHIBUYA）", en: "Tokyo Day 1 (LINE CUBE SHIBUYA)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-05-07T13:00"
-      label: { ja: "東京 DAY2 昼", en: "Tokyo Day 2 Matinee" }
+      label: { ja: "東京公演 Day.2 昼公演（LINE CUBE SHIBUYA）", en: "Tokyo Day 2 Matinee (LINE CUBE SHIBUYA)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-05-07T17:00"
-      label: { ja: "東京 DAY2 夜", en: "Tokyo Day 2 Evening" }
+      label: { ja: "東京公演 Day.2 夜公演（LINE CUBE SHIBUYA）", en: "Tokyo Day 2 Evening (LINE CUBE SHIBUYA)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2023-05-13T18:00"
-      label: { ja: "愛知 DAY1", en: "Aichi Day 1" }
+      label: { ja: "愛知公演 Day.1（愛知県芸術劇場 大ホール）", en: "Aichi Day 1 (Aichi Prefectural Art Theater Main Hall)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-05-14T13:00"
-      label: { ja: "愛知 DAY2 昼", en: "Aichi Day 2 Matinee" }
+      label: { ja: "愛知公演 Day.2 昼公演（愛知県芸術劇場 大ホール）", en: "Aichi Day 2 Matinee (Aichi Prefectural Art Theater Main Hall)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-05-14T17:00"
-      label: { ja: "愛知 DAY2 夜", en: "Aichi Day 2 Evening" }
+      label: { ja: "愛知公演 Day.2 夜公演（愛知県芸術劇場 大ホール）", en: "Aichi Day 2 Evening (Aichi Prefectural Art Theater Main Hall)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2023-06-17T18:00"
-      label: { ja: "福岡 DAY1", en: "Fukuoka Day 1" }
+      label: { ja: "福岡公演 Day.1（北九州ソレイユホール）", en: "Fukuoka Day 1 (Kitakyushu Soleil Hall)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-06-18T13:00"
-      label: { ja: "福岡 DAY2 昼", en: "Fukuoka Day 2 Matinee" }
+      label: { ja: "福岡公演 Day.2 昼公演（北九州ソレイユホール）", en: "Fukuoka Day 2 Matinee (Kitakyushu Soleil Hall)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-06-18T17:00"
-      label: { ja: "福岡 DAY2 夜", en: "Fukuoka Day 2 Evening" }
+      label: { ja: "福岡公演 Day.2 夜公演（北九州ソレイユホール）", en: "Fukuoka Day 2 Evening (Kitakyushu Soleil Hall)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2023-07-01T18:00"
-      label: { ja: "大阪 DAY1", en: "Osaka Day 1" }
+      label: { ja: "大阪公演 Day.1（オリックス劇場）", en: "Osaka Day 1 (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-07-02T13:00"
-      label: { ja: "大阪 DAY2 昼", en: "Osaka Day 2 Matinee" }
+      label: { ja: "大阪公演 Day.2 昼公演（オリックス劇場）", en: "Osaka Day 2 Matinee (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-07-02T17:00"
-      label: { ja: "大阪 DAY2 夜", en: "Osaka Day 2 Evening" }
+      label: { ja: "大阪公演 Day.2 夜公演（オリックス劇場）", en: "Osaka Day 2 Evening (Orix Theater)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
     - startAt: "2023-07-16T18:00"
-      label: { ja: "北海道 DAY1", en: "Hokkaido Day 1" }
+      label: { ja: "北海道公演 Day.1（札幌文化芸術劇場 hitaru）", en: "Hokkaido Day 1 (Sapporo Cultural Arts Theater hitaru)" }
+      milestones:
+        - { kind: "doors", at: "17:00" }
     - startAt: "2023-07-17T13:00"
-      label: { ja: "北海道 DAY2 昼", en: "Hokkaido Day 2 Matinee" }
+      label: { ja: "北海道公演 Day.2 昼公演（札幌文化芸術劇場 hitaru）", en: "Hokkaido Day 2 Matinee (Sapporo Cultural Arts Theater hitaru)" }
+      milestones:
+        - { kind: "doors", at: "12:00" }
     - startAt: "2023-07-17T17:00"
-      label: { ja: "北海道 DAY2 夜", en: "Hokkaido Day 2 Evening" }
+      label: { ja: "北海道公演 Day.2 夜公演（札幌文化芸術劇場 hitaru）", en: "Hokkaido Day 2 Evening (Sapporo Cultural Arts Theater hitaru)" }
+      milestones:
+        - { kind: "doors", at: "16:00" }
   title:
     ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会「にじたび！TOKIMEKI FAN MEETING TOUR」"
     en: "Love Live! Nijigasaki High School Idol Club: Nijitabi! TOKIMEKI FAN MEETING TOUR"
-  venueNote: { ja: "広島／東京／愛知／福岡／大阪／北海道", en: "Hiroshima / Tokyo / Aichi / Fukuoka / Osaka / Hokkaido" }
+  venueIds: [ "hiroshima-hbg-hall", "line-cube-shibuya", "aichi-prefectural-art-theater-main-hall", "kitakyushu-soleil-hall", "orix-theater", "sapporo-cultural-arts-theater-hitaru" ]
   description:
-    ja: "林鼓子は全公演に出演"
-    en: "Coco Hayashi appeared in every performance"
-  link: "https://lovelive-anime.jp/nijigasaki/live/live_detail.php?p=nijitabi"
+    ja: "優木せつ菜役として全6会場・18公演に出演"
+    en: "Appeared as Setsuna Yuki in all 18 performances across six venues"
+  link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=fanmeeting2023"
+  ticketInfo:
+    price:
+      ja: "全席指定 7,800円（税込）"
+      en: "Reserved seating ¥7,800 (tax included)"
+    entries:
+      - type: { ja: "最速先行抽選（広島・東京・愛知公演）", en: "Earliest advance lottery (Hiroshima, Tokyo and Aichi)" }
+        startAt: "2023-02-01T12:00"
+        endAt: "2023-03-05T23:59"
+        description:
+          ja: "「にじよん あにめーしょん」主題歌シングル「わちゅごなどぅー」の封入申込券が必要。シリアル1つにつき各公演2枚まで。当落発表は3月11日13:00、入金期間は3月11日13:00〜3月14日21:00（日本時間）。"
+          en: "Required the application code from the Nijiyon Animation theme single “What You Gonna Do?” Each code allowed up to two tickets per show. Results from March 11 at 13:00. Payment from March 11 at 13:00 to March 14 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/cd.php"
+      - type: { ja: "最速先行抽選（福岡・大阪・北海道公演）", en: "Earliest advance lottery (Fukuoka, Osaka and Hokkaido)" }
+        startAt: "2023-03-29T12:00"
+        endAt: "2023-05-14T23:59"
+        description:
+          ja: "「にじよん あにめーしょん」Blu-ray BOXの封入申込券が必要。シリアル1つにつき各公演2枚まで。当落発表は5月20日13:00、入金期間は5月20日13:00〜5月23日21:00（日本時間）。"
+          en: "Required the application code from the Nijiyon Animation Blu-ray BOX. Each code allowed up to two tickets per show. Results from May 20 at 13:00. Payment from May 20 at 13:00 to May 23 at 21:00 (JST)."
+        link: "https://www.lovelive-anime.jp/nijigasaki/bd_n4.php"
+
+- id: "2022-mygo-3rd-live"
+  category: "Live"
+  performances:
+    - startAt: "2022-11-26T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+        - kind: "merch"
+          at: "14:00"
+          until: "16:30"
+  title:
+    ja: "MyGO!!!!! 3rd LIVE「声を抱えて生きる」"
+    en: "MyGO!!!!! 3rd LIVE: Koe o Kakaete Ikiru"
+  venueIds:
+    - "cool-japan-park-osaka-ww-hall"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
+  link: "https://bang-dream.com/events/mygo_3rd/"
+  ticketInfo:
+    price:
+      ja: "一般指定席・女性限定シート 各6,600円（税込）"
+      en: "General and women-only reserved seating ¥6,600 each (tax included)"
+    entries:
+      - type:
+          ja: "バンドリ！公式ホームページ先行"
+          en: "BanG Dream! official website presale"
+        startAt: "2022-09-11T10:00"
+        endAt: "2022-10-02T23:59"
+        description:
+          ja: "1アカウントにつき1回、いずれか1券種を2枚まで。"
+          en: "One application per account for up to two tickets in one category."
+
+- id: "2022-mygo-2nd-live"
+  category: "Live"
+  performances:
+    - startAt: "2022-09-10T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+        - kind: "merch"
+          at: "14:30"
+          until: "16:30"
+  title:
+    ja: "MyGO!!!!! 2nd LIVE「そのままを抱きしめて」"
+    en: "MyGO!!!!! 2nd LIVE: Sono Mama o Dakishimete"
+  venueIds:
+    - "hikosen-theater"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
+  link: "https://bang-dream.com/events/mygo_2nd/"
+  ticketInfo:
+    price:
+      ja: "一般指定席・女性限定シート 各5,500円（税込）"
+      en: "General and women-only reserved seating ¥5,500 each (tax included)"
+    entries:
+      - type:
+          ja: "バンドリ！公式ホームページ先行"
+          en: "BanG Dream! official website presale"
+        startAt: "2022-07-04T12:00"
+        endAt: "2022-08-01T23:59"
+        description:
+          ja: "1アカウントにつき1回、いずれか1券種を2枚まで。"
+          en: "One application per account for up to two tickets in one category."
+        link: "https://r-t.jp/mygo2ndhp"
 
 - id: "2023-mygo-4th-live"
   category: "Live"
-  scheduleLabel: "2023.04.09 18:00"
   performances:
     - startAt: "2023-04-09T18:00"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
+        - kind: "merch"
+          at: "14:00"
+          until: "16:45"
   title:
     ja: "MyGO!!!!! 4th LIVE「前へ進む音の中で」"
     en: "MyGO!!!!! 4th LIVE: In the Sound Moving Forward"
-  venueIds: [ "tachikawa-stage-garden" ]
+  venueIds:
+    - "tachikawa-stage-garden"
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_4th/"
+  ticketInfo:
+    price:
+      ja: "全席指定 6,600円（税込）"
+      en: "Reserved seating ¥6,600 (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2022-11-27T10:00"
+        endAt: "2022-12-28T23:59"
+        description:
+          ja: "MyGO!!!!! 1st Single「迷星叫」の封入申込券が必要。"
+          en: "Required the application code from MyGO!!!!!’s first single, Mayoiuta."
 
 - id: "2023-run-girls-run-final-live"
   category: "Live"
@@ -2658,19 +3720,98 @@
 
 - id: "2022-pretty-live-one-for-all"
   category: "Live"
-  scheduleLabel: "2022.07.03"
   performances:
     - startAt: "2022-07-03T14:00"
       endAt: "2022-07-03T16:00"
-      label: { ja: "昼の部", en: "Matinee" }
+      label:
+        ja: "昼の部"
+        en: "Matinee"
+      milestones:
+        - kind: "doors"
+          at: "13:00"
+        - kind: "merch"
+          at: "10:00"
+          label:
+            ja: "会場CD・Blu-ray・DVD販売（夜の部終演後まで）"
+            en: "On-site CD, Blu-ray and DVD sales (through the evening show)"
     - startAt: "2022-07-03T18:00"
       endAt: "2022-07-03T20:00"
-      label: { ja: "夜の部", en: "Evening" }
+      label:
+        ja: "夜の部"
+        en: "Evening"
+      milestones:
+        - kind: "doors"
+          at: "17:00"
   title:
     ja: "プリティーシリーズスペシャルライブ「Pretty Live！～One for All !!!～」"
     en: "Pretty Series Special Live: Pretty Live! One for All!!!"
-  venueIds: [ "nakano-sunplaza" ]
-  link: "https://avex.jp/prichan/live/"
+  venueIds:
+    - "nakano-sunplaza"
+  description:
+    ja: "昼・夜公演に桃山みらい役で出演。"
+    en: "Appeared as Mirai Momoyama in both the matinee and evening performances."
+  link: "https://avex.jp/prichan/live/detail.php?id=1000529"
+  editorSources:
+    - label: "Avex 首次公告、昼夜场时间和首轮抽选"
+      url: "https://avexnet.jp/contents/KIRAP-XXXX-XXXX/news/1099815"
+    - label: "Pretty Live! 官方昼场报告，确认林鼓子登台"
+      url: "https://www.edgeline-tokyo.com/entertainment/93250"
+    - label: "Avex 当日缺席公告，青野紗穂未出演"
+      url: "https://avex.jp/primagi/news/detail.php?id=1100927"
+    - label: "中野昼夜场现场记录，含两场曲目及桃山みらい夜场演出"
+      url: "https://kajirail.blog.fc2.com/blog-entry-1654.html"
+    - label: "MyGO!!!!! 演后通稿，确认椎名立希于本篇末尾合流"
+      url: "https://prtimes.jp/main/html/rd/p/000005772.000014827.html"
+  ticketInfo:
+    price:
+      ja: "全席指定 8,600円（税込）"
+      en: "Reserved seating ¥8,600 (tax included)"
+    entries:
+      - type:
+          ja: "公式ホームページ1次先行抽選"
+          en: "First official website advance lottery"
+        startAt: "2022-05-13T18:00"
+        endAt: "2022-05-22T23:59"
+        description:
+          ja: "各公演につき1人1回、2枚まで。チケットぴあの会員登録が必要。"
+          en: "One application per person for each show, up to two tickets. Ticket Pia membership was required."
+        link: "https://w.pia.jp/t/prettylive/"
+
+- id: "2022-mygo-1st-live"
+  category: "Live"
+  performances:
+    # The revised announcement and the on-site report use 16:30. The organizer's post-show release lists 17:00.
+    - startAt: "2022-07-03T16:30"
+      milestones:
+        - { kind: "doors", at: "15:30" }
+  title:
+    ja: "MyGO!!!!! 1st LIVE「僕たちはここで叫ぶ」"
+    en: "MyGO!!!!! 1st LIVE: We Scream Here"
+  venueIds: [ "shibuya-duo-music-exchange" ]
+  description:
+    ja: "椎名立希役"
+    en: "As Taki Shiina"
+  link: "https://bang-dream.com/events/mygo_1st/"
+  editorSources:
+    - { label: "MyGO!!!!! 事前改期与出演取消公告", url: "https://x.com/bang_dream_mygo/status/1529296197105631233" }
+    - { label: "Bushiroad 演后通稿，确认合流并记载 17:00 开演", url: "https://prtimes.jp/main/html/rd/p/000005772.000014827.html" }
+    - { label: "リスアニ！现场报道，记载 16:30 及安可演奏", url: "https://www.lisani.jp/0000205955/2/" }
+    - { label: "MyGO!!!!! 当天 17:20 临时直播帖子存档", url: "https://twfan.net/user/1512315733899837440/old/2" }
+    - { label: "Pretty Live! 昼场官方报告", url: "https://www.edgeline-tokyo.com/entertainment/93250" }
+    - { label: "Pretty Live! 中野昼夜场现场记录", url: "https://kajirail.blog.fc2.com/blog-entry-1654.html" }
+  ticketInfo:
+    price:
+      ja: "オールスタンディング・女性限定エリア 各5,500円（税込）"
+      en: "General standing and women-only area ¥5,500 each (tax included)"
+    entries:
+      - type: { ja: "バンドリ！公式ホームページ先行抽選", en: "BanG Dream! official website advance lottery" }
+        # The original release and the band's same-day announcement give noon. The event page lists 10:00.
+        startAt: "2022-04-29T12:00"
+        endAt: "2022-05-30T23:59"
+        description:
+          ja: "1アカウントにつき1回、いずれか1券種を2枚まで。"
+          en: "One application per account for up to two tickets in one category."
+        link: "https://r-t.jp/mygo"
 
 - id: "2022-tif-asia-tour-harevutai"
   category: "Live"
@@ -3501,20 +4642,25 @@
   venueNote: { ja: "東京都内某所", en: "Tokyo venue" }
   link: "https://www.eventernote.com/events/365105"
 
-- id: "2024-first-haohun-sports-day"
+- id: "2024-01-first-haohao-sports-day"
   category: "Event"
   scheduleLabel: "2024.01.21"
   performances:
     - startAt: "2024-01-21T14:15"
       endAt: "2024-01-21T15:45"
-      label: { ja: "昼公演", en: "Matinee" }
+      label:
+        ja: "昼公演"
+        en: "Matinee"
     - startAt: "2024-01-21T18:00"
       endAt: "2024-01-21T19:30"
-      label: { ja: "夜公演", en: "Evening" }
+      label:
+        ja: "夜公演"
+        en: "Evening"
   title:
     ja: "第一回 好好運動会"
     en: "1st Haohao Sports Day"
-  venueIds: [ "sumida-futsal-arena" ]
+  venueIds:
+    - "sumida-futsal-arena"
   link: "https://www.eventernote.com/events/357885"
 
 - id: "2023-chikanaso-after-school-talk-8"
@@ -4017,32 +5163,40 @@
   link: "https://www.eventernote.com/events/120687"
 - id: "2027-mygo-9th-live-hong-kong"
   category: "Live"
-  scheduleLabel: "2027.01.03"
-  title:
-    ja: "MyGO!!!!! 9th LIVE「つなぎ目の向こうに」 - 香港還想編 -"
-    en: "MyGO!!!!! 9th LIVE “Beyond the Seam” - in Hong Kong -"
-  link: "https://bang-dream.com/events/mygo_9th_hongkong/"
+  timeZone: "Asia/Hong_Kong"
   performances:
     - startAt: "2027-01-03T19:00"
       id: "show-01"
-  timeZone: "Asia/Hong_Kong"
+  title:
+    ja: "MyGO!!!!! 9th LIVE「つなぎ目の向こうに」 - 香港還想編 -"
+    en: "MyGO!!!!! 9th LIVE “Beyond the Seam” - in Hong Kong -"
   venueIds:
     - "asiaworld-expo-hall-5"
-  ticketInfo:
-    entries:
-      - type:
-          ja: "抽選"
-          en: "Lottery"
-        scheduleLabel: "2026.11.04 12:00 - 11.08"
-        startAt: "2026-11-04T12:00"
-        endAt: "2026-11-08T23:59"
-        link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
-    price:
-      ja: "HK$1788 / HK$1488 / HK$988 / HK$788"
-      en: "HK$1788 / HK$1488 / HK$988 / HK$788"
   description:
     ja: "椎名立希役"
     en: "As Taki Shiina"
+  link: "https://bang-dream.com/events/mygo_9th_hongkong/"
+  ticketInfo:
+    price:
+      ja: "スタンディング A HK$1,788／B HK$1,488／C HK$988／D HK$788"
+      en: "Standing: A HK$1,788 / B HK$1,488 / C HK$988 / D HK$788"
+    entries:
+      - type:
+          ja: "先行抽選"
+          en: "Advance lottery"
+        startAt: "2026-11-04T12:00"
+        endAt: "2026-11-08T23:59"
+        description:
+          ja: "実名制。1人1回、最大2枚。"
+          en: "Name-verified lottery, one application per person, up to two tickets."
+        link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
+      - type:
+          ja: "一般発売（先着）"
+          en: "General sale (first come, first served)"
+        startAt: "2026-11-25T12:00"
+        endAt: "2027-01-03T19:00"
+        link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
+
 - id: "2026-10-bang-dream-our-notes-daran-tv-1"
   category: "Program"
   scheduleLabel: "2026.10.26 20:00"
@@ -4116,13 +5270,6 @@
     - "roppongi-claps"
 - id: "2027-anisama-fukuoka-day1"
   category: "Live"
-  scheduleLabel: "2027.03.13"
-  title:
-    ja: "ANISAMA FUKUOKA 2027 DAY1"
-    en: "ANISAMA FUKUOKA 2027 DAY1"
-  link: "https://anisama.tv/2027/fukuoka/"
-  venueIds:
-    - "mizuho-paypay-dome-fukuoka"
   performances:
     - startAt: "2027-03-13T15:00"
       id: "show-01"
@@ -4130,21 +5277,51 @@
       milestones:
         - kind: "doors"
           at: "13:30"
+  title:
+    ja: "ANISAMA FUKUOKA 2027 DAY1"
+    en: "ANISAMA FUKUOKA 2027 DAY1"
+  venueIds:
+    - "mizuho-paypay-dome-fukuoka"
+  description:
+    ja: "MyGO!!!!!の椎名立希役（ドラム）として出演予定"
+    en: "Scheduled to appear with MyGO!!!!! as Taki Shiina (drums)"
+  link: "https://anisama.tv/2027/fukuoka/"
   ticketInfo:
+    price:
+      ja: "一般席 10,800〜24,500円／中学生 1,500円／高校生 3,000円／ユニバーサルエリア 12,800円／5人用ボックス 70,000円（税込・各日）"
+      en: "Regular seats ¥10,800–24,500 / junior high ¥1,500 / high school ¥3,000 / accessible ¥12,800 / five-person box ¥70,000 (per day, tax included)"
     entries:
       - type:
-          ja: "抽選"
-          en: "Lottery"
-        scheduleLabel: "2026-11-04 19:30-"
+          ja: "dアニメストア会員限定最速先行抽選"
+          en: "Earliest lottery (d Anime Store members)"
         startAt: "2026-11-04T19:30"
-        endAt: "2026-11-29"
-    link: "https://anisama.tv/2027/fukuoka/tickets/"
-    price:
-      ja: "詳細はホームページまで"
-      en: "For more details, please visit the website."
-  description:
-    ja: "椎名立希役（MyGO!!!!!）"
-    en: "As Taki  Shiina (MyGO!!!!!)"
+        endAt: "2026-11-29T23:59"
+        link: "https://anisama.tv/2027/fukuoka/tickets/ticktsarticle26110401.html"
+      - type:
+          ja: "animelo mix会員限定先行"
+          en: "Advance lottery (animelo mix members)"
+        startAt: "2026-12-04T12:00"
+        endAt: "2026-12-13T23:59"
+        link: "https://anisama.tv/2027/fukuoka/tickets/ticktsarticle26113002.html"
+      - type:
+          ja: "animelo＋会員限定先行"
+          en: "Advance lottery (animelo+ members)"
+        startAt: "2026-12-04T12:00"
+        endAt: "2026-12-13T23:59"
+        link: "https://anisama.tv/2027/fukuoka/tickets/ticktsarticle26113001.html"
+      - type:
+          ja: "タカチケット先行"
+          en: "Advance lottery (Taka Ticket)"
+        startAt: "2026-12-04T12:00"
+        endAt: "2026-12-13T23:59"
+        link: "https://anisama.tv/2027/fukuoka/tickets/ticktsarticle26113003.html"
+      - type:
+          ja: "ユニバーサルエリア席先行"
+          en: "Advance lottery (accessible seating)"
+        startAt: "2026-12-04T12:00"
+        endAt: "2026-12-13T23:59"
+        link: "https://anisama.tv/2027/fukuoka/tickets/ticktsarticle26113004.html"
+
 - id: "2026-anisama-fukuoka-announcement"
   category: "Program"
   scheduleLabel: "2026.11.04"
@@ -4233,19 +5410,20 @@
       en: "SS Seats: 15,000 yen (includes special goods) S Seats: 11,500 yen A Seats: 10,500 yen"
 - id: "2027-02-lovelive-15th-encore-tokyo"
   category: "Live"
-  scheduleLabel: "2027.02.13-02.14"
   title:
-    ja: "LoveLive! Series 15th Annivesary ラブライブ！フェス Encore in TOKYO DOME"
-    en: "LoveLive! Series 15th Annivesary Love Live! Festival Encore in TOKYO DOME"
+    ja: "LoveLive! Series 15th Anniversary ラブライブ！フェス Encore in TOKYO DOME"
+    en: "LoveLive! Series 15th Anniversary Love Live! Festival Encore in TOKYO DOME"
   link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
   performances:
     - startAt: "2027-02-13T17:00"
       id: "show-01"
+      label: { ja: "Day.1", en: "Day 1" }
       milestones:
         - kind: "doors"
           at: "15:00"
     - startAt: "2027-02-14T17:00"
       id: "show-02"
+      label: { ja: "Day.2", en: "Day 2" }
       milestones:
         - kind: "doors"
           at: "15:00"
@@ -4253,16 +5431,28 @@
     - "tokyo-dome"
   ticketInfo:
     entries:
-      - type:
-          ja: "最速先行抽選"
-          en: "First Lottery"
-        scheduleLabel: "2026年11月16日 12:00～11月29日 23:59 "
+      - type: { ja: "最速先行抽選（シリーズ購買部）", en: "Earliest advance lottery (Series School Store)" }
         startAt: "2026-11-16T12:00"
         endAt: "2026-11-29T23:59"
-        link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
         description:
-          ja: "二つの抽選があります。詳細はHPまで。"
-          en: "There are two entries. Please visit HP for details."
+          ja: "対象の15周年記念グッズ1点につきシリアル1つ。各公演4枚まで（両日申込可）。当落発表は12月5日13:00予定、入金期間は12月5日13:00〜12月8日21:00（日本時間）。"
+          en: "One code per eligible 15th anniversary merchandise item, valid for up to four tickets per show. Results are scheduled for December 5 at 13:00. Payment runs from December 5 at 13:00 to December 8 at 21:00 (JST)."
+        link: "https://eplus.jp/ll15th-schoolstore/"
+      - type: { ja: "最速先行抽選（虹ヶ咲ムビチケ）", en: "Earliest advance lottery (Nijigasaki MoviTicket)" }
+        startAt: "2026-11-16T12:00"
+        endAt: "2026-11-29T23:59"
+        description:
+          ja: "映画『完結編 最終章』のムビチケ前売券（オンライン・カード第1弾・第2弾）が対象。1枚につき各公演4枚まで（両日申込可）。当落発表は12月5日13:00予定、入金期間は12月5日13:00〜12月8日21:00（日本時間）。"
+          en: "Eligible tickets were online MoviTickets and first- or second-wave MoviTicket cards for the Final Chapter finale. Each MoviTicket allowed up to four tickets per show. Results are scheduled for December 5 at 13:00. Payment runs from December 5 at 13:00 to December 8 at 21:00 (JST)."
+        link: "https://eplus.jp/ll15th-nijigasaki/"
+      - type: { ja: "アップグレードチケット抽選", en: "Seat upgrade lottery" }
+        scheduleLabel: "TBA"
+        price:
+          ja: "アリーナS席 ＋15,000円／アリーナA席 ＋10,000円（いずれもグッズ付き）"
+          en: "Arena S +¥15,000 / Arena A +¥10,000 (both include merchandise)"
+        description:
+          ja: "最速先行抽選で当選し、全席指定チケットを購入した方が対象。受付日程は後日発表。"
+          en: "For applicants who won and purchased reserved seats in the earliest advance lottery. Application dates are to be announced."
     link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
     price:
       ja: "全席指定：15,000円（税込） U-20割引チケット：7,500円（税込） アリーナS席アップグレードチケット（グッズ付き）：＋15,000円 アリーナA席アップグレードチケット（グッズ付き）：＋10,000円"
@@ -4296,42 +5486,47 @@
   endDate: "2027-06-13"
 - id: "2027-04-mygo-10th-live"
   category: "Live"
-  scheduleLabel: "2027.04.29-04.30"
-  title:
-    ja: "MyGO!!!!! 10th LIVE「僕たちのいまを越えて」"
-    en: "MyGO!!!!! 10th LIVE “Beyond Our Present”"
-  link: "https://bang-dream.com/events/mygo_10th/"
   performances:
     - startAt: "2027-04-29T18:00"
       id: "show-01"
+      label:
+        ja: "Day.1"
+        en: "Day 1"
       milestones:
         - kind: "doors"
           at: "16:30"
     - startAt: "2027-04-30T18:30"
       id: "show-02"
+      label:
+        ja: "Day.2"
+        en: "Day 2"
       milestones:
         - kind: "doors"
           at: "17:00"
+  title:
+    ja: "MyGO!!!!! 10th LIVE「僕たちのいまを越えて」"
+    en: "MyGO!!!!! 10th LIVE “Beyond Our Present”"
   venueIds:
     - "k-arena-yokohama"
   description:
     ja: "椎名立希役"
-    en: "As Taki  Shiina"
+    en: "As Taki Shiina"
+  link: "https://bang-dream.com/events/mygo_10th/"
   ticketInfo:
+    price:
+      ja: "S席 27,500円／A席 16,500円（いずれもグッズ付き）／一般指定席 9,900円／2日通し（一般指定席）12,100円（税込）"
+      en: "S ¥27,500 / A ¥16,500 (both with merchandise) / reserved ¥9,900 / two-day reserved pass ¥12,100 (tax included)"
     entries:
       - type:
           ja: "最速先行抽選"
-          en: "First Lottery"
-        scheduleLabel: "2026.11.15 20:00 - 12.20"
+          en: "Earliest advance lottery"
         startAt: "2026-11-15T20:00"
+        endAt: "2026-12-20T23:59"
         description:
-          ja: "MyGO!!!!! 9th Single「世点彩」初回生産分に封入の申込券でご応募いただけます。"
-          en: "You can enter the lottery using the entry coupon included in the first press run of MyGO!!!!!'s 9th single, “Sepia”"
-        endAt: "2026-12-20"
-    link: "https://bang-dream.com/events/mygo_10th/"
-    price:
-      ja: "S席(特製グッズ付き)：27,500円(税込) A席(特製グッズ付き)：16,500円(税込) 一般指定席：9,900円(税込) 2DAYS通しチケット：12,100円(税込) ※座席は一般指定席となります。"
-      en: "S Seats (includes exclusive merchandise): 27,500 yen (tax included) A Seats (includes exclusive merchandise): 16,500 yen (tax included) General Reserved Seats: 9,900 yen (tax included) 2-Day Pass: 12,100 yen (tax included) *Seats are general reserved seats."
+          ja: "MyGO!!!!! 9th Single「世点彩」初回生産分の封入申込券が必要。単日券と2日通し券に申込可。"
+          en: "An application code from the first pressing of MyGO!!!!!’s ninth single, 世点彩, is required. Single-day and two-day tickets are available."
+        link: "https://eplus.jp/serial/mygo_9thsg/"
+
 - id: "2026-12-maison-de-coco-1st-anniversary-event"
   category: "Event"
   scheduleLabel: "2026.12.26"

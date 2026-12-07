@@ -44,12 +44,12 @@
     en: "Interview"
   pages: "68-75"
   isbn: "9784047376212"
-  notes: 
+  notes:
     ja: "頑張った自分への最高級のご褒美"
     en: "The ultimate reward for all my hard work"
   links:
     - url: https://www.kadokawa.co.jp/product/322305000770/
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
 
@@ -65,7 +65,7 @@
   isbn: "9784047378223"
   links:
     - url: https://www.kadokawa.co.jp/product/322310001067/
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
 
@@ -79,12 +79,12 @@
     ja: "表紙・34ページ特集"
     en: "Cover · 34-Page Feature"
   isbn: "9784047378940"
-  notes: 
+  notes:
     ja: "LoveLive! Series Presents ユニット甲子園 2024 逢田梨香子 x 林鼓子 x 青山なぎさ x 野中ここな"
     en: "LoveLive! Series Presents Unit Koshien 2024: Rikako Aida x Coco Hayashi x Nagisa Aoyama x Kokona Nonaka"
   links:
     - url: https://www.kadokawa.co.jp/product/322312000833/
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
 
@@ -100,16 +100,16 @@
     ja: "裏表紙・巻末特集"
     en: "Back Cover and Special Feature at the End of the Book"
   isbn: "9784047378940"
-  notes: 
+  notes:
     ja: "TVアニメ『BanG Dream! It's MyGO!!!!!』椎名立希役など数多くの作品に出演し注目を集めている彼女がソロでは本誌初登場で初裏表紙! 人気コーナーの100の質問でパーソナルを徹底解剖!"
     en: "She has garnered attention for her roles in numerous works, including as Riki Shiina in the TV anime BanG Dream! It's MyGO!!!!!, and this marks her first solo appearance in this magazine—and her first time on the back cover! We take an in-depth look at her personal life in our popular “100 Questions” feature!"
   links:
     - url: https://x.com/VOICEChannel4/status/1828275287689437299
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
 
-- title: 
+- title:
     ja: "声優グランプリ 2026年5月号"
     en: "Voice Actor Grand Prix, May 2026 Issue"
   id: "sei-g-2026-05"
@@ -119,16 +119,16 @@
     en: "Shufu no Tomo"
   feature:
     en: "Pickup"
-  notes: 
+  notes:
     ja: "写真集の情報と綴じ込み付録 林鼓子 ポスター"
     en: "Informarion about the Photobook and Enclosed Supplement: Coco Hayashi Poster"
   links:
     - url: https://seigura.com/magazine_books/167248/
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
 
-- title: 
+- title:
     ja: "声優グランプリ 2026年6月号"
     en: "Voice Actor Grand Prix, June 2026 Issue"
   id: "sei-g-2026-06"
@@ -138,11 +138,26 @@
     en: "Shufu no Tomo"
   feature:
     en: "Pickup"
-  notes: 
+  notes:
     ja: "写真集の情報"
     en: "Informarion about the Photobook"
   links:
     - url: https://seigura.com/magazine_books/167930/
-      label: 
+      label:
         ja: "リンク"
         en: "Link"
+- title:
+    ja: "月刊ドラゴンエイジ 2025年 02 月号"
+    en: "Dragon Age Monthly, February 2025 Issue"
+  publicationDate: "2025-01-09"
+  links:
+    - url: "https://www.amazon.co.jp/dp/B0083J0DHA?ref=cm_sw_r_ffobk_cp_ud_dp_QJJJ65YY6MNYY5758MD3&ref_=cm_sw_r_ffobk_cp_ud_dp_QJJJ65YY6MNYY5758MD3&social_share=cm_sw_r_ffobk_cp_ud_dp_QJJJ65YY6MNYY5758MD3&bestFormat=true"
+      label: "Amazon"
+  publisher: "KADOKAWA"
+  relatedResources:
+    - kind: "photo"
+      platform: "x"
+      title:
+        ja: "オフショットその③"
+        en: "Behind-the-Scenes Shot #3"
+      url: "https://x.com/fj_dragonage/status/1879832215485345945"

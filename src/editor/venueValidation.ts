@@ -50,6 +50,9 @@ export function validateVenues(value: unknown): VenueValidationIssue[] {
     }
 
     validateLocalized(venue.name, `${path}.name`, issues, true)
+    if (venue.reading !== undefined && (typeof venue.reading !== "string" || !venue.reading.trim())) {
+      issues.push({ path: `${path}.reading`, message: "读音必须是非空文本", severity: "error" })
+    }
     validateLocalized(venue.formalName, `${path}.formalName`, issues)
     validateLocalized(venue.formerName, `${path}.formerName`, issues)
 
