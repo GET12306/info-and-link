@@ -1150,6 +1150,11 @@
       label:
         ja: "出演のお知らせ"
         en: "Announcement"
+    - url: "https://x.com/cocohayashi515/status/2130578052874911812"
+      date: "2026-12-09"
+      label:
+        ja: "撮影しました"
+        en: "I took some photos."
 - activityId: "bang-dream-tv-live"
   performance: "2026-11-19T22:00"
   kind: "post"
@@ -1300,6 +1305,11 @@
       label:
         ja: "ゲスト解禁"
         en: "Announcement"
+    - url: "https://x.com/aoi_score2027/status/2129878590607053305"
+      date: "2026-12-07"
+      label:
+        ja: "コメント到着"
+        en: "Comment from Coco"
 - activityId: "2027-01-score-musical-friends"
   kind: "post"
   platform: "x"

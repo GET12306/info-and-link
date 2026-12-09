@@ -15,8 +15,9 @@ import ExternalAnchor from "../components/ExternalAnchor"
 import { localizedText } from "../utils/localizedText"
 import { dateTimeForViewer, instantFromSourceKey, sourceTimeZone } from "../utils/timeZone"
 import { findNextActivity } from "../utils/nextActivity"
+import { findActivityAnniversaries } from "../utils/activityAnniversaries"
 import { useAttendance } from "../hooks/useAttendance"
-import NextActivity from "../components/NextActivity"
+import HomeActivitySummaries from "../components/HomeActivitySummaries"
 
 const LINK_ICONS = { SiX, SiInstagram, House, Star, Hotel, ExternalLink: ExternalLinkIcon }
 
@@ -34,6 +35,7 @@ export default function Home({ lang }: { lang: Language }) {
   const calendarActivities = useMemo(() => getCalendarActivities(allActivities, now), [allActivities, now])
   const months = useMemo(() => buildCalendarData(calendarActivities, today, undefined, nowInstant), [calendarActivities, today, nowInstant])
   const next = useMemo(() => findNextActivity(allActivities, nowInstant), [allActivities, nowInstant])
+  const anniversaries = useMemo(() => findActivityAnniversaries(allActivities, today), [allActivities, today])
   const [monthKey, setMonthKey] = useState(() => today.substring(0, 7))
   const monthIndex = Math.max(0, months.findIndex(month => month.key === monthKey))
 
@@ -57,7 +59,7 @@ export default function Home({ lang }: { lang: Language }) {
             </Link>
           </div>
         </header>
-        <NextActivity next={next} lang={lang} />
+        <HomeActivitySummaries next={next} anniversaries={anniversaries} now={now} lang={lang} />
 
         {months[monthIndex] && (
           <section className="home-section">
