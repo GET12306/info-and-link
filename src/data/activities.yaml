@@ -446,90 +446,162 @@
 
 - id: "2026-koto-aru-ravel"
   category: "Stage"
-  scheduleLabel: "2026.12.16-20"
   performances:
     - startAt: "2026-12-16T19:00"
       id: "show-01"
+      description:
+        ja: "ゲストトーク：松島庄汰・京典和玖"
+        en: "Guest talk with Shota Matsushima and Waku Kyoten"
+      milestones:
+        - kind: "other"
+          at: "18:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "18:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-17T14:00"
       id: "show-02"
       label:
         ja: "昼公演"
         en: "Matinee"
+      description:
+        ja: "終演後トーク：紡木吏佐・小山百代・林鼓子"
+        en: "Post-show talk with Risa Tsumugi, Momoyo Koyama, and Coco Hayashi"
       milestones:
         - kind: "other"
-          at: "16:00"
-          label:
-            ja: "アフタートーク"
-            en: "After talk"
+          at: "13:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "13:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-17T19:00"
       id: "show-03"
       label:
         ja: "夜公演"
         en: "Evening"
+      description:
+        ja: "終演後トーク：松井健太・塚本凌生・木村優良"
+        en: "Post-show talk with Kenta Matsui, Ryo Tsukamoto, and Masataka Kimura"
+      milestones:
+        - kind: "other"
+          at: "18:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "18:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-18T19:00"
       id: "show-04"
+      description:
+        ja: "終演後トーク：松井健太・木村優良・永山たかし・皆口裕子"
+        en: "Post-show talk with Kenta Matsui, Masataka Kimura, Takashi Nagayama, and Yuko Minaguchi"
+      milestones:
+        - kind: "other"
+          at: "18:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "18:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-19T13:00"
       id: "show-05"
       label:
         ja: "昼公演"
         en: "Matinee"
+      milestones:
+        - kind: "other"
+          at: "12:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "12:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-19T17:00"
       id: "show-06"
       label:
         ja: "夜公演"
         en: "Evening"
+      description:
+        ja: "終演後トーク：紡木吏佐・小山百代・林鼓子・塚本凌生"
+        en: "Post-show talk with Risa Tsumugi, Momoyo Koyama, Coco Hayashi, and Ryo Tsukamoto"
       milestones:
         - kind: "other"
-          at: "19:00"
-          label:
-            ja: "アフタートーク"
-            en: "After talk"
+          at: "16:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "16:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-20T12:00"
       id: "show-07"
       label:
         ja: "昼公演"
         en: "Matinee"
+      milestones:
+        - kind: "other"
+          at: "11:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "11:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
     - startAt: "2026-12-20T16:00"
       id: "show-08"
       label:
         ja: "夜公演"
         en: "Evening"
+      milestones:
+        - kind: "other"
+          at: "15:15"
+          label: { ja: "受付開始・ロビー開場", en: "Check-in and lobby open" }
+        - kind: "doors"
+          at: "15:30"
+          label: { ja: "客席開場", en: "Auditorium doors open" }
   title:
     ja: "きっといいKotoあるravel"
     en: "I'm sure something good will happen, ravel"
   venueIds:
     - "theater-sunmall"
   description:
-    ja: "谷口友理奈 役。演劇集団Z-Lion『きっといいKotoあるravel』再演決定! 笑って泣ける、9年ぶりの再演。"
-    en: "As Yurina Taniguchi. Theater Group Z-Lion's “Something Good Will Happen, I'm Sure” to Be Revived! A revival after nine years that will make you laugh and cry."
-  link: "https://kotoravel.com"
+    ja: "谷口友理奈役"
+    en: "As Yurina Taniguchi"
+  link: "https://kotoravel.com/"
+  editorSources:
+    - label: "演出日程、演后谈名单和票务"
+      url: "https://kotoravel.com/"
+    - label: "制作方公布的演员与角色"
+      url: "https://prtimes.jp/main/html/rd/p/000000270.000021465.html"
+    - label: "TKTS Japan 公演页面，核对报到、大厅及观众席开放时间"
+      url: "https://tkts.tokyo/details/18763"
+    - label: "林鼓子官方粉丝俱乐部先行公告"
+      url: "https://fan.pia.jp/cocohayashi/ticket/detail/9/"
   ticketInfo:
+    link: "https://confetti-web.com/@/ravel_2026"
+    price:
+      ja: "前売・当日ともに8,500円（全席指定・税込）"
+      en: "¥8,500 in advance or on the day (reserved seating, tax included)"
     entries:
       - type:
-          ja: "林鼓子ファンクラブ チケット先行販売"
-          en: "Coco Hayashi Fan Club: Advance Ticket Sales"
-        scheduleLabel: "2026.09.12 10:00-09.21"
-        link: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=34576"
+          ja: "林鼓子ファンクラブ先行抽選"
+          en: "Coco Hayashi fan club advance lottery"
         startAt: "2026-09-12T10:00"
         endAt: "2026-09-21T23:59"
         description:
-          ja: "FC先行特典：キャスト回替わりブロマイド付き"
-          en: "FC Pre-sale Bonus: Includes a rotating cast of bromides"
+          ja: "公演回ごとに絵柄が異なるキャストブロマイド付き。"
+          en: "Includes a cast photo print with a design that varies by performance."
+        link: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=34576"
       - type:
-          ja: "オフィシャル先行(抽選)"
-          en: "Official Pre-sale (Lottery)"
-        scheduleLabel: "2026.09.12 10:00-9.21"
+          ja: "オフィシャル先行抽選"
+          en: "Official advance lottery"
         startAt: "2026-09-12T10:00"
         endAt: "2026-09-21"
+        description:
+          ja: "当落発表は9月28日。特典は公演回替わりのキャストブロマイドまたはキービジュアルのポストカード。"
+          en: "Results on September 28. The bonus is either a cast photo print with a design that varies by performance or a key visual postcard."
       - type:
-          ja: "一般販売(先着)"
-          en: "General Sale (First-Come, First-Served)"
-        scheduleLabel: "2026.10.03 10:00"
+          ja: "一般販売（先着）"
+          en: "General sale (first come, first served)"
         startAt: "2026-10-03T10:00"
-    link: "https://confetti-web.com/@/ravel_2026"
-    price:
-      ja: "8,500円"
-      en: "8,500 Yen"
+      - type:
+          ja: "こりっち予約（当日精算）"
+          en: "CoRich reservation (pay at the theater)"
+        startAt: "2026-12-02"
+        link: "https://z-lion.corich.co/kotoravel/ticket"
 # ------------------------------------------------------------------------------------------------------------
 - id: "2026-unsent-folder"
   category: "Reading"
@@ -3300,21 +3372,80 @@
 
 - id: "2023-ijigen-fes-idolmaster-lovelive"
   category: "Live"
-  scheduleLabel: "2023.12.09-10"
   performances:
-    - occursOn: "2023-12-09"
+    - id: "show-01"
+      startAt: "2023-12-09T17:00"
       label:
-        ja: "DAY1"
+        ja: "Day.1"
         en: "Day 1"
-    - occursOn: "2023-12-10"
+      milestones:
+        - kind: "doors"
+          at: "15:00"
+        - kind: "merch"
+          at: "11:00"
+          label:
+            ja: "東京ドーム場外物販"
+            en: "Merchandise sales outside Tokyo Dome"
+        - kind: "merch"
+          at: "11:00"
+          until: "17:00"
+          label:
+            ja: "科学技術館物販"
+            en: "Merchandise sales at the Science Museum"
+    - id: "show-02"
+      startAt: "2023-12-10T17:00"
       label:
-        ja: "DAY2"
+        ja: "Day.2"
         en: "Day 2"
+      milestones:
+        - kind: "doors"
+          at: "15:00"
+        - kind: "merch"
+          at: "11:00"
+          label:
+            ja: "東京ドーム場外物販"
+            en: "Merchandise sales outside Tokyo Dome"
+        - kind: "merch"
+          at: "11:00"
+          until: "17:00"
+          label:
+            ja: "科学技術館物販"
+            en: "Merchandise sales at the Science Museum"
   title:
     ja: "異次元フェス アイドルマスター★♥ラブライブ！歌合戦"
-    en: "Ijigen Fes: The Idolmaster ★ Love Live! Song Battle"
+    en: "Ijigen Fes THE IDOLM@STER★♥LoveLive! Utagassen"
   venueIds: [ "tokyo-dome" ]
-  link: "https://www.bandainamcomusiclive.co.jp/info/pdf.php?id=19"
+  description:
+    ja: "優木せつ菜役"
+    en: "As Setsuna Yuki"
+  link: "https://www.ijigen-fes.jp/utagassen/"
+  editorSources:
+    - label: "主办方首次公告"
+      url: "https://www.bandainamcomusiclive.co.jp/info/pdf.php?id=19"
+    - label: "官方场次、最终出演阵容与出演取消公告"
+      url: "https://www.ijigen-fes.jp/utagassen/"
+    - label: "官方现场物贩时间"
+      url: "https://www.ijigen-fes.jp/utagassen/goods.php"
+    - label: "最速先行原始申请入口（受付已结束）"
+      url: "https://eplus.jp/idolmaster-lovelive/"
+    - label: "官方演后报告"
+      url: "https://www.animatetimes.com/news/details.php?id=1702347990"
+    - label: "万代南梦宫官方活动档案，核对两天合计出演人数"
+      url: "https://www.bandainamcoent.co.jp/corporate/history/"
+  ticketInfo:
+    price:
+      ja: "2日間通し券 26,000円／全席指定・着席指定席 各13,000円（税込）"
+      en: "Two-day pass ¥26,000 / single-day reserved or seated-only reserved ticket ¥13,000 each (tax included)"
+    entries:
+      - type:
+          ja: "最速先行抽選"
+          en: "Earliest advance lottery"
+        startAt: "2023-07-22T12:00"
+        endAt: "2023-08-14T23:59"
+        description:
+          ja: "2日間通し券はこの受付限定。当落発表は8月19日13:00、入金期間は8月19日13:00〜8月23日21:00。"
+          en: "The two-day pass was available exclusively in this round. Results from August 19 at 13:00, with payment open from then until August 23 at 21:00 (JST)."
+        link: "https://www.ijigen-fes.jp/utagassen/ticket.php"
 
 - id: "2023-nagano-aniera-festa"
   category: "Live"
@@ -5194,7 +5325,7 @@
           ja: "一般発売（先着）"
           en: "General sale (first come, first served)"
         startAt: "2026-11-25T12:00"
-        endAt: "2027-01-03T19:00"
+        endAt: "2026-12-01"
         link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
 
 - id: "2026-10-bang-dream-our-notes-daran-tv-1"
@@ -5417,13 +5548,17 @@
   performances:
     - startAt: "2027-02-13T17:00"
       id: "show-01"
-      label: { ja: "Day.1", en: "Day 1" }
+      label:
+        ja: "Day.1"
+        en: "Day 1"
       milestones:
         - kind: "doors"
           at: "15:00"
     - startAt: "2027-02-14T17:00"
       id: "show-02"
-      label: { ja: "Day.2", en: "Day 2" }
+      label:
+        ja: "Day.2"
+        en: "Day 2"
       milestones:
         - kind: "doors"
           at: "15:00"
@@ -5431,28 +5566,41 @@
     - "tokyo-dome"
   ticketInfo:
     entries:
-      - type: { ja: "最速先行抽選（シリーズ購買部）", en: "Earliest advance lottery (Series School Store)" }
+      - type:
+          ja: "最速先行抽選（シリーズ購買部）"
+          en: "Earliest advance lottery (Series School Store)"
         startAt: "2026-11-16T12:00"
         endAt: "2026-11-29T23:59"
         description:
           ja: "対象の15周年記念グッズ1点につきシリアル1つ。各公演4枚まで（両日申込可）。当落発表は12月5日13:00予定、入金期間は12月5日13:00〜12月8日21:00（日本時間）。"
           en: "One code per eligible 15th anniversary merchandise item, valid for up to four tickets per show. Results are scheduled for December 5 at 13:00. Payment runs from December 5 at 13:00 to December 8 at 21:00 (JST)."
         link: "https://eplus.jp/ll15th-schoolstore/"
-      - type: { ja: "最速先行抽選（虹ヶ咲ムビチケ）", en: "Earliest advance lottery (Nijigasaki MoviTicket)" }
+      - type:
+          ja: "最速先行抽選（虹ヶ咲ムビチケ）"
+          en: "Earliest advance lottery (Nijigasaki MoviTicket)"
         startAt: "2026-11-16T12:00"
         endAt: "2026-11-29T23:59"
         description:
           ja: "映画『完結編 最終章』のムビチケ前売券（オンライン・カード第1弾・第2弾）が対象。1枚につき各公演4枚まで（両日申込可）。当落発表は12月5日13:00予定、入金期間は12月5日13:00〜12月8日21:00（日本時間）。"
           en: "Eligible tickets were online MoviTickets and first- or second-wave MoviTicket cards for the Final Chapter finale. Each MoviTicket allowed up to four tickets per show. Results are scheduled for December 5 at 13:00. Payment runs from December 5 at 13:00 to December 8 at 21:00 (JST)."
         link: "https://eplus.jp/ll15th-nijigasaki/"
-      - type: { ja: "アップグレードチケット抽選", en: "Seat upgrade lottery" }
-        scheduleLabel: "TBA"
+      - type:
+          ja: "三井ショッピングパークチケット先行抽選"
+          en: "Mitsui Shopping Park Ticket Pre-sale Lottery"
+        startAt: "2026-12-05T12:00"
+        endAt: "2026-12-20"
+        link: "https://ticket.mitsui-shopping-park.com/events/lovelivefest"
+      - type:
+          ja: "アップグレードチケット抽選"
+          en: "Seat upgrade lottery"
         price:
           ja: "アリーナS席 ＋15,000円／アリーナA席 ＋10,000円（いずれもグッズ付き）"
           en: "Arena S +¥15,000 / Arena A +¥10,000 (both include merchandise)"
         description:
-          ja: "最速先行抽選で当選し、全席指定チケットを購入した方が対象。受付日程は後日発表。"
-          en: "For applicants who won and purchased reserved seats in the earliest advance lottery. Application dates are to be announced."
+          ja: "最速先行抽選で当選し、全席指定チケットを購入した方が対象。"
+          en: "For applicants who won and purchased reserved seats in the earliest advance lottery. "
+        startAt: "2026-12-12T12:00"
+        endAt: "2026-12-20"
     link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
     price:
       ja: "全席指定：15,000円（税込） U-20割引チケット：7,500円（税込） アリーナS席アップグレードチケット（グッズ付き）：＋15,000円 アリーナA席アップグレードチケット（グッズ付き）：＋10,000円"
@@ -5560,13 +5708,13 @@
           en: "General Sales"
         scheduleLabel: "2026.12.04 22:00-"
         startAt: "2026-12-04T22:00"
+        link: "https://audee-membership.jp/coco-hayashi/articles/news/arUossh6Kwyx7uYzfAqiwfYo"
     link: "https://audee-membership.jp/coco-hayashi/articles/news/ardj5LzUSTqLXuiVtHs89tve"
     price:
       ja: "・スペシャル特典付き会員：7700円（税込）・会員一般：5500円（税込）・一般：6600円（税込）"
       en: "・Membership with Special Goods: 7,700 yen (tax included) ・General Membership: 5,500 yen (tax included) ・General Admission: 6,600 yen (tax included)"
 - id: "2027-01-score-musical-friends"
-  category: "Musical"
-  scheduleLabel: "2027.01.09-01.15"
+  category: "Live"
   title:
     ja: "SCORE!! 〜Musical friends〜 2027"
     en: "SCORE!! 〜Musical friends〜 2027"
@@ -5574,29 +5722,44 @@
   venueIds:
     - "nippon-seinenkan-hall"
   description:
-    ja: "全公演に出演"
-    en: "Appears in all 10 performances"
+    ja: "ミュージカルコンサートの全10公演に出演。"
+    en: "Appears in all ten performances of the musical theater concert."
+  editorSources:
+    - label: "主办方最新日程、轮换嘉宾与票务"
+      url: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/"
+    - label: "粉丝俱乐部先行抽选与公布时间"
+      url: "https://fan.pia.jp/cocohayashi/ticket/detail/11/"
+    - label: "Ticket Pia 先行抽选与结果时间"
+      url: "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672465"
   performances:
     - startAt: "2027-01-09T18:00"
       id: "show-01"
     - startAt: "2027-01-10T13:00"
       id: "show-02"
+      label: { ja: "昼公演", en: "Matinee" }
     - startAt: "2027-01-10T18:00"
       id: "show-03"
+      label: { ja: "夜公演", en: "Evening" }
     - startAt: "2027-01-11T13:00"
       id: "show-04"
+      label: { ja: "昼公演", en: "Matinee" }
     - startAt: "2027-01-11T18:00"
       id: "show-05"
+      label: { ja: "夜公演", en: "Evening" }
     - startAt: "2027-01-13T13:00"
       id: "show-06"
+      label: { ja: "昼公演", en: "Matinee" }
     - startAt: "2027-01-13T18:00"
       id: "show-07"
+      label: { ja: "夜公演", en: "Evening" }
     - startAt: "2027-01-14T13:00"
       id: "show-08"
     - startAt: "2027-01-15T13:00"
       id: "show-09"
+      label: { ja: "昼公演", en: "Matinee" }
     - startAt: "2027-01-15T18:00"
       id: "show-10"
+      label: { ja: "夜公演", en: "Evening" }
   ticketInfo:
     link: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/#ticket"
     price:
@@ -5604,40 +5767,41 @@
       en: "S seats: ¥12,500 / A seats: ¥9,500 (reserved seating, tax included)"
     entries:
       - type:
-          ja: "FC先行受付"
-          en: "FC Early Registration"
-        scheduleLabel: "2026年11月16日 19:00～11月23日"
+          ja: "林鼓子ファンクラブ先行抽選"
+          en: "Coco Hayashi fan club advance lottery"
         startAt: "2026-11-16T19:00"
-        endAt: "2026-11-23"
-        link: "https://fan.pia.jp/cocohayashi/ticket/detail/11/?page=1&ptag="
+        endAt: "2026-11-23T23:59"
+        description:
+          ja: "当落発表は11月28日18:00。"
+          en: "Results on November 28 at 18:00 JST."
+        link: "https://fan.pia.jp/cocohayashi/ticket/detail/11/"
       - type:
-          ja: "公式サイト先行"
-          en: "Official Website Presale"
+          ja: "公式サイト先行抽選"
+          en: "Official website advance lottery"
         startAt: "2026-11-25T12:00"
         endAt: "2026-12-04T23:59"
-        scheduleLabel: "2026.11.25 12:00–12.04 23:59"
         link: "https://w.pia.jp/t/score/"
       - type:
-          ja: "プレイガイド最速先行"
-          en: "First Ticket Agency Presale"
+          ja: "プレイガイド最速先行抽選"
+          en: "Earliest ticket agency lottery"
         startAt: "2026-12-05T12:00"
         endAt: "2026-12-09T23:59"
-        scheduleLabel: "2026.12.05 12:00–12.09 23:59"
+        description:
+          ja: "チケットぴあ。抽選結果は12月12日18:00発表。"
+          en: "Ticket Pia. Results on December 12 at 18:00 JST."
         link: "https://w.pia.jp/t/score/"
       - type:
-          ja: "プレイガイド先行"
-          en: "Ticket Agency Presale"
+          ja: "プレイガイド先行抽選"
+          en: "Ticket agency advance lottery"
         startAt: "2026-12-11T12:00"
         endAt: "2026-12-15T23:59"
-        scheduleLabel: "2026.12.11 12:00–12.15 23:59"
         description:
-          ja: "チケットぴあ／ローソンチケット／イープラス"
-          en: "Ticket Pia / Lawson Ticket / eplus"
+          ja: "チケットぴあ、ローソンチケット、イープラスで受付。"
+          en: "Apply through Ticket Pia, Lawson Ticket, or eplus."
       - type:
-          ja: "一般発売"
-          en: "General Sale"
+          ja: "一般発売（先着）"
+          en: "General sale (first come, first served)"
         startAt: "2026-12-19T10:00"
-        scheduleLabel: "2026.12.19 10:00"
         description:
           ja: "チケットぴあ（Pコード：546-564）／ローソンチケット（Lコード：33046）／イープラス。未就学児入場不可。"
           en: "Ticket Pia (P code 546-564) / Lawson Ticket (L code 33046) / eplus. Preschool children are not admitted."

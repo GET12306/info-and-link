@@ -148,9 +148,9 @@ function PerformanceSchedulePanel({ displayPerformances, lang, startLabel, rende
             return (
               <li
                 key={`${performance.startAt ?? performance.date}-${performance.label ?? ""}`}
-                className="flex flex-wrap items-start justify-between gap-2 border-b grid-line py-2 first:pt-0 last:border-b-0 last:pb-0"
+                className="flex flex-wrap items-center gap-x-3 gap-y-0.5 border-b grid-line py-2 first:pt-0 last:border-b-0 last:pb-0"
               >
-                <div className="min-w-0 flex-1 space-y-1">
+                <div className="min-w-0 flex-[1_1_9rem] space-y-1">
                   {link && status !== "expired" && isHttpUrl(link) ? (
                     <ExternalAnchor href={link} className="block text-xs font-medium text-coco-ink/65 transition-colors hover:text-coco-accent">
                       {performance.label ?? TRANSLATIONS[lang].performance_schedule}

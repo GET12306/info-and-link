@@ -14,7 +14,7 @@ export default function Programs({ lang }: { lang: Language }) {
   const programs = PROGRAMS as ProgramArchiveEntry[]
   const episodePrograms = ACTIVITIES.filter(hasEpisodeArchive)
 
-  return <ArchiveCatalog title={t.programs} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.programs} lang={lang}>
     {programs.length || episodePrograms.length ? <CatalogGrid>
       {episodePrograms.map(activity => {
         const description = activity.description?.[lang]

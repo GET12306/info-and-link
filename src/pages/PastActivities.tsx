@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo } from "react"
 import { useLocation, useSearchParams } from "react-router-dom"
 import { TRANSLATIONS } from "../i18n"
 import ACTIVITIES from "../data/activities"
@@ -17,11 +17,10 @@ const HistoricalActivityCalendar = lazy(() => import("../components/HistoricalAc
 export default function PastActivities({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
   const now = useJapanNow()
-  const [filter, setFilter] = useState<ActivityFilter>("all")
-  const [focusedActivityId, setFocusedActivityId] = useState<string | null>(null)
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const requestedActivityId = params.get("activity")
   const locationKey = useLocation().key
+  const filter = requestedActivityId ? "all" : ACTIVITY_CATEGORY_ORDER.find(category => category === params.get("category")) ?? "all"
   const activities = useMemo(() => getPastActivities(ACTIVITIES as Activity[], now), [now])
   const visible = filter === "all" ? activities : activities.filter(activity => activity.category === filter)
   const filters: { value: ActivityFilter; label: string }[] = [
@@ -32,25 +31,26 @@ export default function PastActivities({ lang }: { lang: Language }) {
   ]
 
   useEffect(() => {
-    if (requestedActivityId) {
-      setFilter("all")
-      setFocusedActivityId(requestedActivityId)
-    }
+    if (!requestedActivityId) return
+    document.getElementById(`archive-activity-${requestedActivityId}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [requestedActivityId, locationKey])
 
-  useEffect(() => {
-    if (!focusedActivityId) return
-    const element = document.getElementById(`archive-activity-${focusedActivityId}`)
-    element?.scrollIntoView({ behavior: "smooth", block: "start" })
-    setFocusedActivityId(null)
-  }, [filter, focusedActivityId])
-
-  const selectFromCalendar = (activityId: string) => {
-    setFilter("all")
-    setFocusedActivityId(activityId)
+  const setFilter = (category: ActivityFilter) => {
+    const next = new URLSearchParams(params)
+    next.delete("activity")
+    if (category === "all") next.delete("category")
+    else next.set("category", category)
+    setParams(next, { replace: true })
   }
 
-  return <ArchiveCatalog title={t.past_activities} backLabel={t.back_to_museum}>
+  const selectFromCalendar = (activityId: string) => {
+    const next = new URLSearchParams(params)
+    next.delete("category")
+    next.set("activity", activityId)
+    setParams(next, { replace: true })
+  }
+
+  return <ArchiveCatalog title={t.past_activities} lang={lang}>
     {activities.length ? <>
       <CatalogFilterBar<ActivityFilter> label={t.past_activities_filter_label} options={filters} value={filter} onChange={setFilter} />
       <CatalogDisclosure deferMount label={t.past_activities_calendar}>

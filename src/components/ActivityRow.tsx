@@ -6,7 +6,7 @@ import { TRANSLATIONS } from "../i18n"
 import ActivityPerformanceDetails from "./ActivityPerformanceDetails"
 import ExternalAnchor from "./ExternalAnchor"
 import VenueLabel from "./VenueLabel"
-import ActivityResourcesDisclosure from "./ActivityResourcesDisclosure"
+import ActivityReferenceActions from "./ActivityReferenceActions"
 import ActivityArchiveReferences from "./ActivityArchiveReferences"
 import { getActivityDisplaySchedule } from "../utils/activityDisplaySchedule"
 import { hasEpisodeArchive } from "../utils/programEpisodes"
@@ -87,7 +87,7 @@ export default function ActivityRow({
               lang={lang}
               startLabel={activity.category === "Program" ? t.milestone_update : undefined}
             />)}
-          <ActivityResourcesDisclosure activityId={activity.id} lang={lang} variant="activity" />
+          <ActivityReferenceActions activity={activity} lang={lang} />
           <ActivityArchiveReferences activity={activity} lang={lang} />
         </div>
 

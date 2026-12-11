@@ -19,7 +19,7 @@ export default function TicketInfo({ lang }: { lang: Language }) {
 
   return (
     <PageLayout>
-      <PageHeader title={t.ticket_info} subtitle="Ticket Schedule & Prices" />
+      <PageHeader title={t.ticket_info} subtitle="Ticket Schedule & Prices" back={{ lang }} />
 
       <div className="space-y-12">
         {ticketGroups.map((group) => (

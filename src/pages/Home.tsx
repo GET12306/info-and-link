@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useMemo } from "react"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { ExternalLink as ExternalLinkIcon, ArrowRight, Star, House, Hotel, UserRound } from "lucide-react"
 import { SiX, SiInstagram } from "react-icons/si"
 import { TRANSLATIONS } from "../i18n"
@@ -24,6 +24,7 @@ const LINK_ICONS = { SiX, SiInstagram, House, Star, Hotel, ExternalLink: Externa
 export default function Home({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
   const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
 
   const allActivities = ACTIVITIES as Activity[]
   const links = LINKS as LinkItem[]
@@ -36,8 +37,17 @@ export default function Home({ lang }: { lang: Language }) {
   const months = useMemo(() => buildCalendarData(calendarActivities, today, undefined, nowInstant), [calendarActivities, today, nowInstant])
   const next = useMemo(() => findNextActivity(allActivities, nowInstant), [allActivities, nowInstant])
   const anniversaries = useMemo(() => findActivityAnniversaries(allActivities, today), [allActivities, today])
-  const [monthKey, setMonthKey] = useState(() => today.substring(0, 7))
-  const monthIndex = Math.max(0, months.findIndex(month => month.key === monthKey))
+  const currentMonth = today.substring(0, 7)
+  const monthKey = params.get("month")
+  const selectedMonth = months.findIndex(month => month.key === monthKey)
+  const monthIndex = selectedMonth >= 0 ? selectedMonth : Math.max(0, months.findIndex(month => month.key === currentMonth))
+
+  const selectMonth = (key: string) => {
+    const next = new URLSearchParams(params)
+    if (key === currentMonth) next.delete("month")
+    else next.set("month", key)
+    setParams(next, { replace: true })
+  }
 
   const scrollToEvent = (activityId: string, archivePath?: string) => {
     if (archivePath) navigate(archivePath)
@@ -77,10 +87,10 @@ export default function Home({ lang }: { lang: Language }) {
               className="w-full"
               hasPrev={monthIndex > 0}
               hasNext={monthIndex < months.length - 1}
-              onPrev={() => setMonthKey(months[monthIndex - 1].key)}
-              onNext={() => setMonthKey(months[monthIndex + 1].key)}
+              onPrev={() => selectMonth(months[monthIndex - 1].key)}
+              onNext={() => selectMonth(months[monthIndex + 1].key)}
               months={months}
-              onSelectMonth={setMonthKey}
+              onSelectMonth={selectMonth}
             />
           </section>
         )}

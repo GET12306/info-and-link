@@ -1,6 +1,6 @@
-import { ArrowLeft } from "lucide-react"
-import { Link } from "react-router-dom"
 import type { ReactNode } from "react"
+import type { Language } from "../types"
+import { SiteBackLink, type BackDestination } from "./SiteNavigation"
 
 export function PageLayout({
   children,
@@ -19,25 +19,18 @@ export function PageLayout({
 export function PageHeader({
   title,
   subtitle,
-  backLink,
+  back,
   children,
 }: {
   title: string
   subtitle?: string
-  backLink?: { to: string; label: string }
+  back?: { lang: Language; fallback?: BackDestination }
   children?: ReactNode
 }) {
   return (
-    <header className={`border-b grid-line pb-12 ${backLink ? "space-y-6" : ""}`}>
-      {backLink && (
-        <Link
-          to={backLink.to}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-coco-ink/50 transition-colors hover:text-coco-accent"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          {backLink.label}
-        </Link>
-      )}
+    <header className="border-b grid-line pb-12">
+      {back && <SiteBackLink lang={back.lang} fallback={back.fallback}
+        className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-coco-ink/50 transition-colors hover:text-coco-accent" />}
 
       <div>
         <h1 className={`${subtitle || children ? "mb-4 " : ""}text-5xl font-serif md:text-7xl`}>{title}</h1>

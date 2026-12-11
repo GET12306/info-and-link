@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react"
-import { Link, useLocation, useParams } from "react-router-dom"
+import { useMemo } from "react"
+import { Link, useParams, useSearchParams } from "react-router-dom"
 import { ArchiveCatalog, CatalogEntry, CatalogEntryTitle, CatalogFilterBar, CatalogGrid } from "../components/ArchiveCatalog"
 import ArchiveDirectory from "../components/ArchiveDirectory"
 import ActivityIndexEntry from "../components/ActivityIndexEntry"
@@ -34,11 +34,11 @@ function PerformerDirectory({ lang }: { lang: Language }) {
       }
     }), [lang])
 
-  return <ArchiveCatalog title={t.performer_archive} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.performer_archive} lang={lang}>
     <ArchiveDirectory entries={performers} lang={lang} searchLabel={t.performer_search}
-      renderEntry={(performer, directorySearch) => <CatalogEntry key={performer.id}>
+      renderEntry={performer => <CatalogEntry key={performer.id}>
         <CatalogEntryTitle>
-          <Link to={`/museum/performers/${performer.id}`} state={{ directorySearch }} className="hover:text-coco-accent">{performer.label}</Link>
+          <Link to={`/museum/performers/${performer.id}`} className="hover:text-coco-accent">{performer.label}</Link>
         </CatalogEntryTitle>
         <p className="mt-1 text-xs text-coco-ink/55">
           {t.activity_record_count.replace("{count}", String(byPerformer.get(performer.id)?.length ?? 0))}
@@ -49,9 +49,10 @@ function PerformerDirectory({ lang }: { lang: Language }) {
 
 function PerformerDetails({ performerId, lang }: { performerId: string; lang: Language }) {
   const t = TRANSLATIONS[lang]
-  const directory = useLocation().state as { directorySearch?: string } | null
   const now = useJapanNow()
-  const [filter, setFilter] = useState<CastFilter>("all")
+  const [params, setParams] = useSearchParams()
+  const selection = params.get("filter")
+  const filter = selection === "shared" || selection === "no-shared" ? selection : "all"
   const performer = PERFORMERS_BY_ID.get(performerId)
   const records = useMemo(() => sortActivityRecords(byPerformer.get(performerId) ?? [], record => record.activity), [performerId])
   const visible = records.filter(({ sharedPerformances }) =>
@@ -59,11 +60,16 @@ function PerformerDetails({ performerId, lang }: { performerId: string; lang: La
 
   return <ArchiveCatalog
     title={performer ? localizedText(performer.name, lang) : t.performer_not_found}
-    backTo={`/museum/performers${directory?.directorySearch ?? ""}`} backLabel={t.performer_archive}
+    lang={lang} backTo="/museum/performers" backLabel={t.performer_archive}
   >
     {records.length > 0 && <>
       <p className="text-sm leading-6 text-coco-ink/60">{t.cast_filter_explanation}</p>
-      <CatalogFilterBar<CastFilter> label={t.cast_filter_label} value={filter} onChange={setFilter} options={[
+      <CatalogFilterBar<CastFilter> label={t.cast_filter_label} value={filter} onChange={value => {
+        const next = new URLSearchParams(params)
+        if (value === "all") next.delete("filter")
+        else next.set("filter", value)
+        setParams(next, { replace: true })
+      }} options={[
         { value: "all", label: t.museum_search_all },
         { value: "shared", label: t.cast_shared },
         { value: "no-shared", label: t.cast_no_shared },

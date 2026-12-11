@@ -7,7 +7,7 @@ import ArchivedAccountEntry from "../components/ArchivedAccountEntry"
 export default function ArchivedAccounts({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang]
   const accounts = DATA as ArchivedAccount[]
-  return <ArchiveCatalog title={t.archived_accounts} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.archived_accounts} lang={lang}>
     <p role="status" className="text-xs text-coco-ink/50">{t.archived_accounts_count.replace("{count}", String(accounts.length))}</p>
     {accounts.length > 0 ? <CatalogGrid>{accounts.map((account, index) =>
       <ArchivedAccountEntry key={account.id ?? `${account.url}-${index}`} account={account} lang={lang} />

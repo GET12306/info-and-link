@@ -50,8 +50,9 @@ test("anniversaries use the calendar day and list each activity once per histori
     { startAt: "2025-11-28T00:30" },
   ] }
   const exhibition = { ...show, id: "exhibition", performances: [], startDate: "2024-11-26", endDate: "2024-11-28" }
-  const lateShow = { ...show, id: "late-show", performances: [{ startAt: "2023-11-28T00:30" }] }
-  const matches = findActivityAnniversaries([exhibition, show, lateShow, doubleShow], "2026-11-27", "Asia/Hong_Kong")
+  const lateShow = { ...show, id: "late-show", category: "Live", performances: [{ startAt: "2023-11-28T00:30" }] }
+  const program = { ...doubleShow, id: "program", category: "Program" }
+  const matches = findActivityAnniversaries([exhibition, show, lateShow, doubleShow, program], "2026-11-27", "Asia/Hong_Kong")
   assert.deepEqual(matches.map(({ activity, date }) => [activity.id, date]), [
     ["double-show", "2025-11-27"], ["exhibition", "2024-11-27"], ["late-show", "2023-11-27"],
   ])

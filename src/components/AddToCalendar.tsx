@@ -34,7 +34,8 @@ export default function AddToCalendar({ activity, lang, now }: {
   const availableEventKinds = getAvailableCalendarEventKinds(occurrences)
   const displayOccurrences = getActivityOccurrences(activity)
   const availableKeys = new Set(occurrences.map(getCalendarOccurrenceKey))
-  const buttonClass = "inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-coco-accent transition-colors hover:bg-coco-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent disabled:opacity-50"
+  const toolbarButtonClass = "inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-coco-accent transition-colors hover:bg-coco-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent disabled:opacity-50"
+  const rowActionClass = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs font-medium leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:opacity-50"
   const eventKindLabels: Record<CalendarEventKind, string> = {
     performance: activity.category === "Program" ? t.milestone_update : t.milestone_start,
     doors: t.milestone_doors,
@@ -56,7 +57,7 @@ export default function AddToCalendar({ activity, lang, now }: {
       lang={lang}
       startLabel={activity.category === "Program" ? t.milestone_update : undefined}
       actions={occurrences.length > 0 && <>
-        <button type="button" disabled={busy} className={buttonClass}
+        <button type="button" disabled={busy} className={toolbarButtonClass}
           aria-label={t.calendar_add_all}
           onClick={() => download({ kind: "all", eventKinds })}>
           <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -64,7 +65,7 @@ export default function AddToCalendar({ activity, lang, now }: {
           <span className="hidden sm:inline">{t.calendar_add_all}</span>
         </button>
         {availableEventKinds.length > 1 && (
-          <button type="button" className={`${buttonClass} px-2.5 sm:px-3`}
+          <button type="button" className={`${toolbarButtonClass} px-2.5 sm:px-3`}
             aria-expanded={settingsOpen} aria-controls={settingsId}
             aria-label={t.calendar_options} title={t.calendar_options}
             onClick={() => setSettingsOpen((open) => !open)}>
@@ -103,19 +104,20 @@ export default function AddToCalendar({ activity, lang, now }: {
         if (!canMark && !canExport) return null
         const label = [key.replace("T", " "), occurrence.label?.[lang]].filter(Boolean).join(" · ")
         return (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-start gap-x-1">
             {canMark && <button type="button" aria-pressed={saved}
               aria-label={`${t.attendance_toggle} · ${label}`}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${saved ? "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300" : "grid-line text-coco-ink/65 hover:bg-violet-500/5"}`}
+              className={`${rowActionClass} focus-visible:outline-violet-500 ${saved ? "bg-violet-500/10 text-violet-700 hover:bg-violet-500/15 dark:text-violet-300" : "text-coco-ink/65 hover:bg-violet-500/8"}`}
               onClick={() => toggleAttendance(attendanceKey)}>
-              <Bookmark className={`h-3.5 w-3.5 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
-              {saved ? t.attendance_saved : t.attendance_toggle}
+              <Bookmark className={`h-3.5 w-3.5 shrink-0 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
+              <span className="min-w-0 break-words">{saved ? t.attendance_saved : t.attendance_toggle}</span>
             </button>}
-            {canExport && <button type="button" disabled={busy} className={buttonClass}
+            {canExport && <button type="button" disabled={busy}
+              className={`${rowActionClass} text-coco-accent hover:bg-coco-accent/8 focus-visible:outline-coco-accent`}
               aria-label={`${t.calendar_add_performance}: ${label}`}
               onClick={() => download({ kind: "performances", keys: [key], eventKinds })}>
-              <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.calendar_add_performance}
+              <CalendarPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 break-words">{t.calendar_add_performance}</span>
             </button>}
           </div>
         )

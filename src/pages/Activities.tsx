@@ -28,7 +28,7 @@ export default function Activities({ lang }: { lang: Language }) {
 
   return (
     <PageLayout>
-      <PageHeader title={t.activities} subtitle="Performance Schedule" />
+      <PageHeader title={t.activities} subtitle="Performance Schedule" back={{ lang }} />
 
       <div className="space-y-18">
         {ACTIVITY_CATEGORY_ORDER.map((category) => {

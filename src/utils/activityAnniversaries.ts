@@ -5,6 +5,7 @@ import { dateTimeForViewer, viewerTimeZone } from "./timeZone"
 export function findActivityAnniversaries(activities: Activity[], today: string, timeZone = viewerTimeZone()) {
   const monthDay = today.slice(5)
   return activities.flatMap(activity => {
+    if (activity.category === "Program") return []
     const dates = new Set<string>()
     for (const occurrence of getActivityOccurrences(activity)) {
       const date = occurrence.allDay ? occurrence.date : dateTimeForViewer(occurrence.startInstant, timeZone).slice(0, 10)

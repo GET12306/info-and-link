@@ -346,7 +346,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   const visibleEntries = entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => {
     const activity = referencesById.get(String(entry.activityId ?? ""))
     const linkLabels = Array.isArray(entry.links) ? entry.links.filter(isRecord).map(link => localizedSearchText(link.label)) : []
-    return (!isActivityResource || !category || activity?.category === category) &&
+    return (!hasActivityReference || !category || activity?.category === category) &&
     [localizedSearchText(entry.title ?? entry.name), ...(Array.isArray(entry.aliases) ? entry.aliases : []), ...linkLabels, String(entry.id ?? ""), String(entry.activityId ?? ""), String(entry.performance ?? ""), activitySearchText(activity),
       String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry)]
       .join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
@@ -465,13 +465,13 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     <main className="editor-layout"><aside className="activity-sidebar">
       <div className="sidebar-tools">
         <label className="search-field"><Search /><input aria-label="搜索资源" value={query} placeholder={isActivityResource ? "搜索活动名称、资源、日期或 ID" : "搜索标题、ID 或日期"} onChange={event => setQuery(event.target.value)} /></label>
-        {isActivityResource && <>
+        {hasActivityReference && (
           <span className="select-wrap"><select aria-label="活动类别" value={category} onChange={event => setCategory(event.target.value)}>
             <option value="">全部活动类别</option>
             {ACTIVITY_CATEGORY_ORDER.map(value => <option key={value}>{value}</option>)}
           </select><ChevronDown aria-hidden="true" /></span>
-          <p className="sidebar-sort-note">按活动分组 · 最早场次从新到旧</p>
-        </>}
+        )}
+        {isActivityResource && <p className="sidebar-sort-note">按活动分组 · 最早场次从新到旧</p>}
       </div>
       <div className="sidebar-title"><span>{visibleEntries.length} / {entries.length} 条记录</span><button type="button" disabled={loading || saving} onClick={() => add()}><Plus /> 新建</button></div>
       <nav className="activity-list" aria-label="记录列表">

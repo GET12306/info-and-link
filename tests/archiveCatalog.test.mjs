@@ -10,19 +10,28 @@ const { MemoryRouter } = await server.ssrLoadModule("react-router-dom")
 const { default: Entry } = await server.ssrLoadModule("/src/components/ArchivedActivityEntry.tsx")
 const base = { id: "test", title: {ja:"公演",en:"Show"}, category:"Live",scheduleLabel:"2025.01.01",link:"https://example.com/show" }
 const render = activity => renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Entry,{activity,lang:"en"})))
-test("cast disclosures appear in the museum archive only", async () => {
+test("activity cast and resource buttons share a toolbar while the museum keeps compact disclosures", async () => {
   const { default: ActivityRow } = await server.ssrLoadModule("/src/components/ActivityRow.tsx")
   const activity = {
     ...base,
-    id: "2022-mygo-1st-live",
+    id: "2027-anisama-fukuoka-day1",
     sources: [{ label: "Event record", url: "https://example.com/record" }],
   }
-  const appearance = renderToStaticMarkup(createElement(MemoryRouter, null,
+  const renderRow = activity => renderToStaticMarkup(createElement(MemoryRouter, null,
     createElement(ActivityRow, { activity, lang: "en" })))
+  const appearance = renderRow(activity)
   const archive = render(activity)
 
-  assert.doesNotMatch(appearance, /Cast \(\d+\)/)
-  assert.match(archive, /Cast \(6\)/)
+  const buttons = [...appearance.matchAll(/<button[^>]*aria-label="(Cast|Related resources)"[^>]*>/g)]
+  assert.deepEqual(buttons.map(match => match[1]), ["Cast", "Related resources"])
+  for (const [button] of buttons) {
+    assert.match(button, /rounded-full border grid-line/)
+    const panelId = button.match(/aria-controls="([^"]+)"/)[1]
+    assert.ok(appearance.includes(`id="${panelId}" hidden=""`))
+  }
+  assert.doesNotMatch(renderRow(base), /aria-label="Cast"/)
+  assert.doesNotMatch(archive, /aria-label="Cast"/)
+  assert.match(archive, /<summary[^>]*>Cast \(\d+\)<\/summary>/)
   assert.match(appearance, />Sources<\/summary>/)
   assert.match(archive, />Sources<\/summary>/)
 })

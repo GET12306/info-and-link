@@ -15,7 +15,7 @@ export default function Credits({ lang }: { lang: Language }) {
   const filters: { value: CreditFilter; label: string }[] = (["all", "anime", "game", "film", "television", "audio", "other"] as const)
     .map(value => ({ value, label: t[`credits_filter_${value}`] }))
 
-  return <ArchiveCatalog title={t.credits} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.credits} lang={lang}>
     <CatalogFilterBar<CreditFilter> label={t.credits_filter_label} options={filters} value={filter} onChange={setFilter} />
     <p role="status" className="text-xs text-coco-ink/50">{t.credits_count.replace("{count}", String(visible.length))}</p>
     <CatalogGrid>

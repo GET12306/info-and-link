@@ -31,7 +31,7 @@ export default function Media({ lang }: { lang: Language }) {
     { value: "article", label: t.media_filter_articles },
   ]
 
-  return <ArchiveCatalog title={t.media} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.media} lang={lang}>
     <CatalogFilterBar<MediaFilter> label={t.media_filter_label} options={filters} value={filter} onChange={setFilter} />
     {filter === "photobook" && <p className="text-xs leading-6 text-coco-ink/55">{t.photobooks_introduction}</p>}
     <p role="status" className="text-xs text-coco-ink/50">{t.media_count.replace("{count}", String(visible.length))}</p>

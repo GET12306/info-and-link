@@ -1,5 +1,5 @@
 import { useMemo, useRef, type ReactNode } from "react"
-import { useLocation, useSearchParams } from "react-router-dom"
+import { useSearchParams } from "react-router-dom"
 import { TRANSLATIONS } from "../i18n"
 import type { Language } from "../types"
 import { matchesDirectoryQuery } from "../utils/activityIndex"
@@ -20,11 +20,10 @@ export default function ArchiveDirectory<T extends DirectoryEntry>({ entries, la
   entries: readonly T[]
   lang: Language
   searchLabel: string
-  renderEntry: (entry: T, directorySearch: string) => ReactNode
+  renderEntry: (entry: T) => ReactNode
 }) {
   const t = TRANSLATIONS[lang]
   const [params, setParams] = useSearchParams()
-  const { search } = useLocation()
   const resultsRef = useRef<HTMLParagraphElement>(null)
   const query = params.get("q") ?? ""
   const mode = lang === "en" || params.get("index") === "latin" ? "latin" : "kana"
@@ -116,7 +115,7 @@ export default function ArchiveDirectory<T extends DirectoryEntry>({ entries, la
       {matches.length ? t.directory_result_range.replace("{start}", String(start + 1))
         .replace("{end}", String(end)).replace("{total}", String(matches.length)) : t.museum_search_no_results}
     </p>
-    {visible.length > 0 && <CatalogGrid>{visible.map(({ entry }) => renderEntry(entry, search))}</CatalogGrid>}
+    {visible.length > 0 && <CatalogGrid>{visible.map(({ entry }) => renderEntry(entry))}</CatalogGrid>}
     {pageCount > 1 && <nav aria-label={t.directory_pages} className="flex flex-wrap items-center justify-center gap-3 text-xs text-coco-ink/65">
       <button type="button" className={pageButton} disabled={page === 1} onClick={() => changePage(page - 1)}>{t.directory_previous}</button>
       <select aria-label={t.directory_pages} className="min-h-11 rounded border grid-line bg-coco-bg px-3"

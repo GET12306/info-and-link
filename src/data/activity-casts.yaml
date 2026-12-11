@@ -1867,3 +1867,456 @@
       role:
         ja: "キーボード（大阪）"
         en: "Keyboards (Osaka)"
+
+- activityId: "2023-ijigen-fes-idolmaster-lovelive"
+  coverage: "complete"
+  sourceUrl: "https://www.ijigen-fes.jp/utagassen/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "aihara-kotomi"
+      performances: ["show-01"]
+      role: { ja: "一ノ瀬志希役（アイドルマスター シンデレラガールズ）", en: "Shiki Ichinose (The Idolmaster Cinderella Girls)" }
+    - performerId: "igarashi-hiromi"
+      performances: ["show-01"]
+      role: { ja: "双葉 杏役（アイドルマスター シンデレラガールズ）", en: "Anzu Futaba (The Idolmaster Cinderella Girls)" }
+    - performerId: "takano-asami"
+      performances: ["show-01"]
+      role: { ja: "宮本フレデリカ役（アイドルマスター シンデレラガールズ）", en: "Frederica Miyamoto (The Idolmaster Cinderella Girls)" }
+    - performerId: "nakashima-yuki"
+      performances: ["show-01"]
+      role: { ja: "乙倉悠貴役（アイドルマスター シンデレラガールズ）", en: "Yuuki Otokura (The Idolmaster Cinderella Girls)" }
+    - performerId: "iida-yuko"
+      performances: ["show-01"]
+      role: { ja: "速水 奏役（アイドルマスター シンデレラガールズ）", en: "Kanade Hayami (The Idolmaster Cinderella Girls)" }
+    - performerId: "inoue-honoka"
+      performances: ["show-01"]
+      role: { ja: "浅利七海役（アイドルマスター シンデレラガールズ）", en: "Nanami Asari (The Idolmaster Cinderella Girls)" }
+    - performerId: "uesaka-sumire"
+      performances: ["show-01"]
+      role: { ja: "アナスタシア役（アイドルマスター シンデレラガールズ）", en: "Anastasia (The Idolmaster Cinderella Girls)" }
+    - performerId: "suzaki-aya"
+      performances: ["show-01"]
+      role: { ja: "新田美波役（アイドルマスター シンデレラガールズ）", en: "Minami Nitta (The Idolmaster Cinderella Girls)" }
+    - performerId: "tomita-miyu"
+      performances: ["show-01"]
+      role: { ja: "砂塚あきら役（アイドルマスター シンデレラガールズ）", en: "Akira Sunazuka (The Idolmaster Cinderella Girls)" }
+    - performerId: "ru-thing"
+      performances: ["show-01"]
+      role: { ja: "塩見周子役（アイドルマスター シンデレラガールズ）", en: "Syuko Shiomi (The Idolmaster Cinderella Girls)" }
+    - performerId: "ikuta-teru"
+      performances: ["show-01"]
+      role: { ja: "ナターリア役（アイドルマスター シンデレラガールズ）", en: "Natalia (The Idolmaster Cinderella Girls)" }
+    - performerId: "tachibana-hina"
+      performances: ["show-01"]
+      role: { ja: "久川 凪役（アイドルマスター シンデレラガールズ）", en: "Nagi Hisakawa (The Idolmaster Cinderella Girls)" }
+    - performerId: "yamashita-nanami"
+      performances: ["show-01"]
+      role: { ja: "大槻 唯役（アイドルマスター シンデレラガールズ）", en: "Yui Otsuki (The Idolmaster Cinderella Girls)" }
+    - performerId: "yamazaki-haruka"
+      performances: ["show-01"]
+      role: { ja: "春日未来役（アイドルマスター ミリオンライブ！）", en: "Mirai Kasuga (The Idolmaster Million Live!)" }
+    - performerId: "tadokoro-azusa"
+      performances: ["show-01"]
+      role: { ja: "最上静香役（アイドルマスター ミリオンライブ！）", en: "Shizuka Mogami (The Idolmaster Million Live!)" }
+    - performerId: "machico"
+      performances: ["show-01"]
+      role: { ja: "伊吹 翼役（アイドルマスター ミリオンライブ！）", en: "Tsubasa Ibuki (The Idolmaster Million Live!)" }
+    - performerId: "asakura-momo"
+      performances: ["show-01"]
+      role: { ja: "箱崎星梨花役（アイドルマスター ミリオンライブ！）", en: "Serika Hakozaki (The Idolmaster Million Live!)" }
+    - performerId: "koiwai-kotori"
+      performances: ["show-01"]
+      role: { ja: "天空橋朋花役（アイドルマスター ミリオンライブ！）", en: "Tomoka Tenkubashi (The Idolmaster Million Live!)" }
+    - performerId: "nakamura-atsuki"
+      performances: ["show-01"]
+      role: { ja: "ロコ役（アイドルマスター ミリオンライブ！）", en: "Roco (The Idolmaster Million Live!)" }
+    - performerId: "hirayama-emi"
+      performances: ["show-01"]
+      role: { ja: "北上麗花役（アイドルマスター ミリオンライブ！）", en: "Reika Kitakami (The Idolmaster Million Live!)" }
+    - performerId: "watanabe-yui"
+      performances: ["show-01"]
+      role: { ja: "横山奈緒役（アイドルマスター ミリオンライブ！）", en: "Nao Yokoyama (The Idolmaster Million Live!)" }
+    - performerId: "isobe-karin"
+      performances: ["show-01"]
+      role: { ja: "月岡恋鐘役（アイドルマスター シャイニーカラーズ）", en: "Kogane Tsukioka (The Idolmaster Shiny Colors)" }
+    - performerId: "suganuma-chisa"
+      performances: ["show-01"]
+      role: { ja: "田中摩美々役（アイドルマスター シャイニーカラーズ）", en: "Mamimi Tanaka (The Idolmaster Shiny Colors)" }
+    - performerId: "yamaki-anna"
+      performances: ["show-01"]
+      role: { ja: "白瀬咲耶役（アイドルマスター シャイニーカラーズ）", en: "Sakuya Shirase (The Idolmaster Shiny Colors)" }
+    - performerId: "kisui-shio"
+      performances: ["show-01"]
+      role: { ja: "三峰結華役（アイドルマスター シャイニーカラーズ）", en: "Yuika Mitsumine (The Idolmaster Shiny Colors)" }
+    - performerId: "yuina-mizuki"
+      performances: ["show-01"]
+      role: { ja: "幽谷霧子役（アイドルマスター シャイニーカラーズ）", en: "Kiriko Yukoku (The Idolmaster Shiny Colors)" }
+    - performerId: "kuroki-honoka"
+      performances: ["show-01"]
+      role: { ja: "大崎甘奈役（アイドルマスター シャイニーカラーズ）", en: "Amana Osaki (The Idolmaster Shiny Colors)" }
+    - performerId: "maekawa-ryoko"
+      performances: ["show-01"]
+      role: { ja: "大崎甜花役（アイドルマスター シャイニーカラーズ）", en: "Tenka Osaki (The Idolmaster Shiny Colors)" }
+    - performerId: "shibasaki-noriko"
+      performances: ["show-01"]
+      role: { ja: "桑山千雪役（アイドルマスター シャイニーカラーズ）", en: "Chiyuki Kuwayama (The Idolmaster Shiny Colors)" }
+    - performerId: "wakui-yu"
+      performances: ["show-01"]
+      role: { ja: "浅倉 透役（アイドルマスター シャイニーカラーズ）", en: "Toru Asakura (The Idolmaster Shiny Colors)" }
+    - performerId: "tsuchiya-rio"
+      performances: ["show-01"]
+      role: { ja: "樋口円香役（アイドルマスター シャイニーカラーズ）", en: "Madoka Higuchi (The Idolmaster Shiny Colors)" }
+    - performerId: "tajima-saran"
+      performances: ["show-01"]
+      role: { ja: "福丸小糸役（アイドルマスター シャイニーカラーズ）", en: "Koito Fukumaru (The Idolmaster Shiny Colors)" }
+    - performerId: "okasaki-miho"
+      performances: ["show-01"]
+      role: { ja: "市川雛菜役（アイドルマスター シャイニーカラーズ）", en: "Hinana Ichikawa (The Idolmaster Shiny Colors)" }
+    - performerId: "shizuki-azusa"
+      performances: ["show-01"]
+      role: { ja: "七草にちか役（アイドルマスター シャイニーカラーズ）", en: "Nichika Nanakusa (The Idolmaster Shiny Colors)" }
+    - performerId: "yamane-aya"
+      performances: ["show-01"]
+      role: { ja: "緋田美琴役（アイドルマスター シャイニーカラーズ）", en: "Mikoto Aketa (The Idolmaster Shiny Colors)" }
+    - performerId: "ohashi-ayaka"
+      performances: ["show-02"]
+      role: { ja: "島村卯月役（アイドルマスター シンデレラガールズ）", en: "Uzuki Shimamura (The Idolmaster Cinderella Girls)" }
+    - performerId: "fukuhara-ayaka"
+      performances: ["show-02"]
+      role: { ja: "渋谷 凛役（アイドルマスター シンデレラガールズ）", en: "Rin Shibuya (The Idolmaster Cinderella Girls)" }
+    - performerId: "hara-sayuri"
+      performances: ["show-02"]
+      role: { ja: "本田未央役（アイドルマスター シンデレラガールズ）", en: "Mio Honda (The Idolmaster Cinderella Girls)" }
+    - performerId: "sato-amina"
+      performances: ["show-02"]
+      role: { ja: "橘 ありす役（アイドルマスター シンデレラガールズ）", en: "Arisu Tachibana (The Idolmaster Cinderella Girls)" }
+    - performerId: "kurosawa-tomoyo"
+      performances: ["show-02"]
+      role: { ja: "赤城みりあ役（アイドルマスター シンデレラガールズ）", en: "Miria Akagi (The Idolmaster Cinderella Girls)" }
+    - performerId: "tamegai-hana"
+      performances: ["show-02"]
+      role: { ja: "的場梨沙役（アイドルマスター シンデレラガールズ）", en: "Risa Matoba (The Idolmaster Cinderella Girls)" }
+    - performerId: "koichi-makoto"
+      performances: ["show-02"]
+      role: { ja: "結城 晴役（アイドルマスター シンデレラガールズ）", en: "Haru Yuuki (The Idolmaster Cinderella Girls)" }
+    - performerId: "imai-asaka"
+      performances: ["show-02"]
+      role: { ja: "佐々木千枝役（アイドルマスター シンデレラガールズ）", en: "Chie Sasaki (The Idolmaster Cinderella Girls)" }
+    - performerId: "haruse-natsumi"
+      performances: ["show-02"]
+      role: { ja: "龍崎 薫役（アイドルマスター シンデレラガールズ）", en: "Kaoru Ryuzaki (The Idolmaster Cinderella Girls)" }
+    - performerId: "kuno-misaki"
+      performances: ["show-02"]
+      role: { ja: "市原仁奈役（アイドルマスター シンデレラガールズ）", en: "Nina Ichihara (The Idolmaster Cinderella Girls)" }
+    - performerId: "komori-yuri"
+      performances: ["show-02"]
+      role: { ja: "古賀小春役（アイドルマスター シンデレラガールズ）", en: "Koharu Koga (The Idolmaster Cinderella Girls)" }
+    - performerId: "nakazawa-mina"
+      performances: ["show-02"]
+      role: { ja: "佐城雪美役（アイドルマスター シンデレラガールズ）", en: "Yukimi Sajo (The Idolmaster Cinderella Girls)" }
+    - performerId: "hanatani-maki"
+      performances: ["show-02"]
+      role: { ja: "遊佐こずえ役（アイドルマスター シンデレラガールズ）", en: "Kozue Yusa (The Idolmaster Cinderella Girls)" }
+    - performerId: "aimi"
+      performances: ["show-02"]
+      role: { ja: "ジュリア役（アイドルマスター ミリオンライブ！）", en: "Julia (The Idolmaster Million Live!)" }
+    - performerId: "ito-miku"
+      performances: ["show-02"]
+      role: { ja: "七尾百合子役（アイドルマスター ミリオンライブ！）", en: "Yuriko Nanao (The Idolmaster Million Live!)" }
+    - performerId: "kido-ibuki"
+      performances: ["show-02"]
+      role: { ja: "矢吹可奈役（アイドルマスター ミリオンライブ！）", en: "Kana Yabuki (The Idolmaster Million Live!)" }
+    - performerId: "kori-arisa"
+      performances: ["show-02"]
+      role: { ja: "桜守歌織役（アイドルマスター ミリオンライブ！）", en: "Kaori Sakuramori (The Idolmaster Million Live!)" }
+    - performerId: "komagata-yuri"
+      performances: ["show-02"]
+      role: { ja: "高山紗代子役（アイドルマスター ミリオンライブ！）", en: "Sayoko Takayama (The Idolmaster Million Live!)" }
+    - performerId: "suegara-rie"
+      performances: ["show-02"]
+      role: { ja: "豊川風花役（アイドルマスター ミリオンライブ！）", en: "Fuka Toyokawa (The Idolmaster Million Live!)" }
+    - performerId: "minami-saki"
+      performances: ["show-02"]
+      role: { ja: "白石 紬役（アイドルマスター ミリオンライブ！）", en: "Tsumugi Shiraishi (The Idolmaster Million Live!)" }
+    - performerId: "yamaguchi-rikako"
+      performances: ["show-02"]
+      role: { ja: "百瀬莉緒役（アイドルマスター ミリオンライブ！）", en: "Rio Momose (The Idolmaster Million Live!)" }
+    - performerId: "sekine-hitomi"
+      performances: ["show-02"]
+      role: { ja: "櫻木真乃役（アイドルマスター シャイニーカラーズ）", en: "Mano Sakuragi (The Idolmaster Shiny Colors)" }
+    - performerId: "kondo-reina"
+      performances: ["show-02"]
+      role: { ja: "風野灯織役（アイドルマスター シャイニーカラーズ）", en: "Hiori Kazano (The Idolmaster Shiny Colors)" }
+    - performerId: "mineda-mayu"
+      performances: ["show-02"]
+      role: { ja: "八宮めぐる役（アイドルマスター シャイニーカラーズ）", en: "Meguru Hachimiya (The Idolmaster Shiny Colors)" }
+    - performerId: "kono-hiyori"
+      performances: ["show-02"]
+      role: { ja: "小宮果穂役（アイドルマスター シャイニーカラーズ）", en: "Kaho Komiya (The Idolmaster Shiny Colors)" }
+    - performerId: "shiraishi-haruka"
+      performances: ["show-02"]
+      role: { ja: "園田智代子役（アイドルマスター シャイニーカラーズ）", en: "Chiyoko Sonoda (The Idolmaster Shiny Colors)" }
+    - performerId: "nagai-mariko"
+      performances: ["show-02"]
+      role: { ja: "西城樹里役（アイドルマスター シャイニーカラーズ）", en: "Juri Saijo (The Idolmaster Shiny Colors)" }
+    - performerId: "maruoka-wakana"
+      performances: ["show-02"]
+      role: { ja: "杜野凛世役（アイドルマスター シャイニーカラーズ）", en: "Rinze Morino (The Idolmaster Shiny Colors)" }
+    - performerId: "suzumoto-akiho"
+      performances: ["show-02"]
+      role: { ja: "有栖川夏葉役（アイドルマスター シャイニーカラーズ）", en: "Natsuha Arisugawa (The Idolmaster Shiny Colors)" }
+    - performerId: "tanaka-yuki"
+      performances: ["show-02"]
+      role: { ja: "芹沢あさひ役（アイドルマスター シャイニーカラーズ）", en: "Asahi Serizawa (The Idolmaster Shiny Colors)" }
+    - performerId: "yukimura-eri"
+      performances: ["show-02"]
+      role: { ja: "黛 冬優子役（アイドルマスター シャイニーカラーズ）", en: "Fuyuko Mayuzumi (The Idolmaster Shiny Colors)" }
+    - performerId: "kitahara-sayaka"
+      performances: ["show-02"]
+      role: { ja: "和泉愛依役（アイドルマスター シャイニーカラーズ）", en: "Mei Izumi (The Idolmaster Shiny Colors)" }
+    - performerId: "kawaguchi-rina"
+      performances: ["show-02"]
+      role: { ja: "斑鳩ルカ役（アイドルマスター シャイニーカラーズ）", en: "Luca Ikaruga (The Idolmaster Shiny Colors)" }
+    - performerId: "mikawa-hazuki"
+      performances: ["show-02"]
+      role: { ja: "鈴木羽那役（アイドルマスター シャイニーカラーズ）", en: "Hana Suzuki (The Idolmaster Shiny Colors)" }
+    - performerId: "ozawa-reina"
+      performances: ["show-02"]
+      role: { ja: "郁田はるき役（アイドルマスター シャイニーカラーズ）", en: "Haruki Ikuta (The Idolmaster Shiny Colors)" }
+    - performerId: "inami-anju"
+      role: { ja: "高海千歌役（Aqours）", en: "Chika Takami (Aqours)" }
+    - performerId: "aida-rikako"
+      role: { ja: "桜内梨子役（Aqours）", en: "Riko Sakurauchi (Aqours)" }
+    - performerId: "suwa-nanaka"
+      role: { ja: "松浦果南役（Aqours）", en: "Kanan Matsuura (Aqours)" }
+    - performerId: "komiya-arisa"
+      role: { ja: "黒澤ダイヤ役（Aqours）", en: "Dia Kurosawa (Aqours)" }
+    - performerId: "saito-shuka"
+      role: { ja: "渡辺 曜役（Aqours）", en: "You Watanabe (Aqours)" }
+    - performerId: "kobayashi-aika"
+      role: { ja: "津島善子役（Aqours）", en: "Yoshiko Tsushima (Aqours)" }
+    - performerId: "takatsuki-kanako"
+      role: { ja: "国木田花丸役（Aqours）", en: "Hanamaru Kunikida (Aqours)" }
+    - performerId: "suzuki-aina"
+      role: { ja: "小原鞠莉役（Aqours）", en: "Mari Ohara (Aqours)" }
+    - performerId: "furihata-ai"
+      role: { ja: "黒澤ルビィ役（Aqours）", en: "Ruby Kurosawa (Aqours)" }
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役（虹ヶ咲学園スクールアイドル同好会）", en: "Ayumu Uehara (Nijigasaki High School Idol Club)" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役（虹ヶ咲学園スクールアイドル同好会）", en: "Kasumi Nakasu (Nijigasaki High School Idol Club)" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役（虹ヶ咲学園スクールアイドル同好会）", en: "Shizuku Osaka (Nijigasaki High School Idol Club)" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役（虹ヶ咲学園スクールアイドル同好会）", en: "Karin Asaka (Nijigasaki High School Idol Club)" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役（虹ヶ咲学園スクールアイドル同好会）", en: "Ai Miyashita (Nijigasaki High School Idol Club)" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役（虹ヶ咲学園スクールアイドル同好会）", en: "Kanata Konoe (Nijigasaki High School Idol Club)" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役（虹ヶ咲学園スクールアイドル同好会）", en: "Setsuna Yuki (Nijigasaki High School Idol Club)" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役（虹ヶ咲学園スクールアイドル同好会）", en: "Emma Verde (Nijigasaki High School Idol Club)" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役（虹ヶ咲学園スクールアイドル同好会）", en: "Rina Tennoji (Nijigasaki High School Idol Club)" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役（虹ヶ咲学園スクールアイドル同好会）", en: "Shioriko Mifune (Nijigasaki High School Idol Club)" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役（虹ヶ咲学園スクールアイドル同好会）", en: "Mia Taylor (Nijigasaki High School Idol Club)" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役（虹ヶ咲学園スクールアイドル同好会）", en: "Lanzhu Zhong (Nijigasaki High School Idol Club)" }
+    - performerId: "yano-hinaki"
+      role: { ja: "高咲 侑役（虹ヶ咲学園スクールアイドル同好会・応援出演）", en: "Yu Takasaki (Nijigasaki High School Idol Club, supporting appearance)" }
+    - performerId: "date-sayuri"
+      role: { ja: "澁谷かのん役（Liella!）", en: "Kanon Shibuya (Liella!)" }
+    - performerId: "liyuu"
+      role: { ja: "唐 可可役（Liella!）", en: "Keke Tang (Liella!)" }
+    - performerId: "misaki-nako"
+      role: { ja: "嵐 千砂都役（Liella!）", en: "Chisato Arashi (Liella!)" }
+    - performerId: "payton-naomi"
+      role: { ja: "平安名すみれ役（Liella!）", en: "Sumire Heanna (Liella!)" }
+    - performerId: "aoyama-nagisa"
+      role: { ja: "葉月 恋役（Liella!）", en: "Ren Hazuki (Liella!)" }
+    - performerId: "suzuhara-nozomi"
+      role: { ja: "桜小路きな子役（Liella!）", en: "Kinako Sakurakoji (Liella!)" }
+    - performerId: "yabushima-akane"
+      role: { ja: "米女メイ役（Liella!）", en: "Mei Yoneme (Liella!)" }
+    - performerId: "okuma-wakana"
+      role: { ja: "若菜四季役（Liella!）", en: "Shiki Wakana (Liella!)" }
+    - performerId: "emori-aya"
+      role: { ja: "鬼塚夏美役（Liella!）", en: "Natsumi Onitsuka (Liella!)" }
+    - performerId: "yuina"
+      role: { ja: "ウィーン・マルガレーテ役（Liella!）", en: "Margarete Wien (Liella!)" }
+    - performerId: "sakakura-sakura"
+      role: { ja: "鬼塚冬毬役（Liella!）", en: "Tomari Onitsuka (Liella!)" }
+    - performerId: "nirei-nozomi"
+      role: { ja: "日野下花帆役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kaho Hinoshita (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "nonaka-kokona"
+      role: { ja: "村野さやか役（蓮ノ空女学院スクールアイドルクラブ）", en: "Sayaka Murano (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "hanamiya-nina"
+      role: { ja: "乙宗 梢役（蓮ノ空女学院スクールアイドルクラブ）", en: "Kozue Otomune (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "sasaki-kotoko"
+      role: { ja: "夕霧綴理役（蓮ノ空女学院スクールアイドルクラブ）", en: "Tsuzuri Yugiri (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "kan-kanna"
+      role: { ja: "大沢瑠璃乃役（蓮ノ空女学院スクールアイドルクラブ）", en: "Rurino Osawa (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "tsukine-kona"
+      role: { ja: "藤島 慈役（蓮ノ空女学院スクールアイドルクラブ）", en: "Megumi Fujishima (Hasunosora Girls’ High School Idol Club)" }
+    - performerId: "horiuchi-marina"
+      role: { ja: "椿 ルリカ役（スクールアイドルミュージカル）", en: "Rurika Tsubaki (School Idol Musical)" }
+    - performerId: "asai-nanami"
+      role: { ja: "皇 ユズハ役（スクールアイドルミュージカル）", en: "Yuzuha Sumeragi (School Idol Musical)" }
+    - performerId: "an-julia"
+      role: { ja: "北条ユキノ役（スクールアイドルミュージカル）", en: "Yukino Hojo (School Idol Musical)" }
+    - performerId: "koyama-rina"
+      role: { ja: "天草ヒカル役（スクールアイドルミュージカル）", en: "Hikaru Amakusa (School Idol Musical)" }
+    - performerId: "sato-minami"
+      role: { ja: "三笠マーヤ役（スクールアイドルミュージカル）", en: "Maya Mikasa (School Idol Musical)" }
+    - performerId: "sekine-yuna"
+      role: { ja: "滝沢アンズ役（スクールアイドルミュージカル）", en: "Anzu Takizawa (School Idol Musical)" }
+    - performerId: "minamino-hana"
+      role: { ja: "若槻ミスズ役（スクールアイドルミュージカル）", en: "Misuzu Wakatsuki (School Idol Musical)" }
+    - performerId: "kurogi-miyu"
+      role: { ja: "来栖トア役（スクールアイドルミュージカル）", en: "Toa Kurusu (School Idol Musical)" }
+    - performerId: "kato-yuka"
+      role: { ja: "鈴賀レナ役（スクールアイドルミュージカル）", en: "Rena Suzuka (School Idol Musical)" }
+    - performerId: "yamamoto-airi"
+      role: { ja: "晴風サヤカ役（スクールアイドルミュージカル）", en: "Sayaka Harukaze (School Idol Musical)" }
+    - performerId: "suzuki-mayuri"
+      role: { ja: "アンサンブル（スクールアイドルミュージカル）", en: "Ensemble (School Idol Musical)" }
+    - performerId: "morita-kahana"
+      role: { ja: "アンサンブル（スクールアイドルミュージカル）", en: "Ensemble (School Idol Musical)" }
+    - performerId: "morimoto-sakura"
+      role: { ja: "アンサンブル（スクールアイドルミュージカル）", en: "Ensemble (School Idol Musical)" }
+    - performerId: "watanabe-nanami"
+      role: { ja: "アンサンブル（スクールアイドルミュージカル）", en: "Ensemble (School Idol Musical)" }
+
+- activityId: "2026-koto-aru-ravel"
+  coverage: "complete"
+  sourceUrl: "https://kotoravel.com/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "matsui-kenta"
+      role: { ja: "谷口祥太役", en: "Shota Taniguchi" }
+    - performerId: "tsumugi-risa"
+      role: { ja: "藤原めぐ役", en: "Megu Fujiwara" }
+    - performerId: "tsukamoto-ryo"
+      role: { ja: "山本翼役", en: "Tsubasa Yamamoto" }
+    - performerId: "koyama-momoyo"
+      role: { ja: "中村沙良役", en: "Sara Nakamura" }
+    - performerId: "hayashi-coco"
+      role: { ja: "谷口友理奈役", en: "Yurina Taniguchi" }
+    - performerId: "kimura-masataka"
+      role: { ja: "中村沙良の恋人役", en: "Sara Nakamura’s boyfriend" }
+    - performerId: "manabe-kosei"
+      role: { ja: "栗原役", en: "Kurihara" }
+    - performerId: "hayama-subaru"
+      role: { ja: "神宮寺役", en: "Jinguji" }
+    - performerId: "kaneko-norihito"
+      role: { ja: "咲山光大役", en: "Moving company president" }
+    - performerId: "nagayama-takashi"
+      role: { ja: "清水裕樹役", en: "Detective Shimizu" }
+    - performerId: "miyamoto-taisei"
+      role: { ja: "谷口てつと役", en: "Tetsuto Taniguchi" }
+    - performerId: "minaguchi-yuko"
+      role: { ja: "谷口由起役", en: "Yuki Taniguchi" }
+    - performerId: "matsushima-shota"
+      performances: ["show-01"]
+      role: { ja: "ゲストトーク", en: "Guest talk" }
+    - performerId: "kyoten-waku"
+      performances: ["show-01"]
+      role: { ja: "ゲストトーク", en: "Guest talk" }
+    - performerId: "suda-momoka"
+      performances: []
+      role: { ja: "スウィング", en: "Swing" }
+
+- activityId: "2027-01-score-musical-friends"
+  coverage: "partial"
+  sourceUrl: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/"
+  defaultPerformances: "all"
+  members:
+    - performerId: "nakagawa-akinori"
+      role: { ja: "音楽の先生役（第1部）", en: "Music teacher (Part 1)" }
+    - performerId: "dion"
+    - performerId: "leioh"
+    - performerId: "suzuki-arisa"
+    - performerId: "hayashi-coco"
+    - performerId: "shiramata-atsushi"
+      performances: ["show-01", "show-02", "show-03", "show-04", "show-05"]
+    - performerId: "takeuchi-yume"
+      performances: ["show-01", "show-02", "show-03", "show-04", "show-05"]
+    - performerId: "isono-dai"
+      performances: ["show-06", "show-07", "show-08", "show-09", "show-10"]
+    - performerId: "sato-hinata"
+      performances: ["show-06", "show-07", "show-08", "show-09", "show-10"]
+    - performerId: "exile-nesmith"
+      performances: ["show-01"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "mayama-rika"
+      performances: ["show-01"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "yumecchi"
+      performances: ["show-01"]
+      role: { ja: "日替わりゲスト（3時のヒロイン）", en: "Guest (Sanji no Heroine)" }
+    - performerId: "watanabe-eri"
+      performances: ["show-01"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "izawa-yuki"
+      performances: ["show-02", "show-03"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "ogata-megumi"
+      performances: ["show-02", "show-03"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "nanami-urara"
+      performances: ["show-02", "show-03"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "umeda-ayaka"
+      performances: ["show-04", "show-05"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "kogaken"
+      performances: ["show-04", "show-05"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "sugimoto-takuya"
+      performances: ["show-04", "show-05"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "haida-shoko"
+      performances: ["show-04", "show-05"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "irei-kanata"
+      performances: ["show-06", "show-07"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "shimizu-miisha"
+      performances: ["show-06", "show-07"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "suzuki-fuku"
+      performances: ["show-06", "show-07"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "niizuma-seiko"
+      performances: ["show-06"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "arisa-hitomi"
+      performances: ["show-07"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "aya-oka"
+      performances: ["show-08"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "obata-no-oniisan"
+      performances: ["show-08"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "tokunaga-yuki"
+      performances: ["show-08"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "yuasa-michiru"
+      performances: ["show-08"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "fuurin-takuya"
+      performances: ["show-09", "show-10"]
+      role: { ja: "日替わりゲスト（風輪）", en: "Guest (Fuurin)" }
+    - performerId: "fuurin-shoji"
+      performances: ["show-09", "show-10"]
+      role: { ja: "日替わりゲスト（風輪）", en: "Guest (Fuurin)" }
+    - performerId: "mori-kumiko"
+      performances: ["show-09", "show-10"]
+      role: { ja: "日替わりゲスト", en: "Guest" }
+    - performerId: "yamada-kento"
+      performances: ["show-09", "show-10"]
+      role: { ja: "日替わりゲスト", en: "Guest" }

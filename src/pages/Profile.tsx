@@ -10,7 +10,7 @@ export default function ProfilePage({ lang }: { lang: Language }) {
   return (
     <PageLayout compact>
       <PageHeader title={localizedText(profile.name, lang)} subtitle={t.hero_subtitle}
-        backLink={{ to: "/", label: t.home }} />
+        back={{ lang, fallback: { to: "/", label: t.home } }} />
       <section className="space-y-6">
         <h2 className="text-[15px] font-bold uppercase tracking-[0.3em] text-coco-accent">{t.about}</h2>
         <dl className="profile-grid">

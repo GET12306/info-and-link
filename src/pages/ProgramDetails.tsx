@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams, useSearchParams } from "react-router-dom"
+import { useLocation, useParams, useSearchParams } from "react-router-dom"
 import ACTIVITIES from "../data/activities"
 import type { Language } from "../types"
 import { TRANSLATIONS } from "../i18n"
@@ -6,6 +6,7 @@ import { hasEpisodeArchive } from "../utils/programEpisodes"
 import ProgramEpisodes from "../components/ProgramEpisodes"
 import ExternalAnchor from "../components/ExternalAnchor"
 import { useActivityHighlight } from "../hooks/useActivityHighlight"
+import { SiteBackLink } from "../components/SiteNavigation"
 
 export default function ProgramDetails({ lang }: { lang: Language }) {
   const { activityId } = useParams()
@@ -19,7 +20,8 @@ export default function ProgramDetails({ lang }: { lang: Language }) {
 
   return <div className="archive-catalog">
     <header className="catalog-header">
-      <Link to="/museum/programs" className="inline-flex min-h-11 items-center text-sm text-coco-ink/60 hover:text-coco-accent">← {t.program_episode_back}</Link>
+      <SiteBackLink lang={lang} fallback={{ to: "/museum/programs", label: t.program_episode_back }}
+        className="inline-flex min-h-11 items-center gap-2 text-sm text-coco-ink/60 hover:text-coco-accent" />
       <h1 className="mt-4 break-words font-serif text-3xl sm:text-4xl">{activity?.title[lang] ?? t.program_episode_not_found}</h1>
       {activity && <>
         {description && <p className="mt-3 break-words text-sm leading-6 text-coco-ink/60">{description}</p>}

@@ -331,6 +331,10 @@
       date: "2026-12-04"
     - url: "https://x.com/PodcastsMs_jp/status/2126285097225613565"
       date: "2026-11-27"
+    - url: "https://x.com/cocohayashi515/status/2131384258782794151"
+      date: "2026-12-11"
+    - url: "https://x.com/PodcastsMs_jp/status/2131388712454181015"
+      date: "2026-12-11"
 - activityId: "2026-liberte-first-act"
   kind: "photo"
   platform: "x"
@@ -624,6 +628,11 @@
       label:
         ja: "顔合わせ"
         en: "Meeting"
+    - url: "https://x.com/kotoravel2026/status/2131222456295899568"
+      date: "2026-12-11"
+      label:
+        ja: "開幕まであと５日"
+        en: "5 days until opening day"
 - activityId: "2024-coco-ichiban-photobook-release-events-2"
   kind: "photo"
   platform: "x"
@@ -1704,3 +1713,49 @@
         en: "Nori Shiba"
     - url: "https://x.com/noriko_tama/status/1749035515821850697"
       date: "2024-01-21"
+
+- activityId: "2023-ijigen-fes-idolmaster-lovelive"
+  kind: "video"
+  platform: "web"
+  title:
+    ja: "ライブ映像"
+    en: "Concert footage"
+  links:
+    - url: "https://www.lovelive-anime.jp/uranohoshi/detail.php?p=01_5802"
+      date: "2026-01-30"
+      label:
+        ja: "Day.1・Day.2のレンタル・デジタル販売"
+        en: "Day 1 and Day 2 for digital rental or purchase"
+    - url: "https://catalog.bandainamcomusiclive.co.jp/release/71961/"
+      date: "2024-08-07"
+      label:
+        ja: "Day.1・Day.2収録のBlu-ray"
+        en: "Blu-ray featuring Day 1 and Day 2"
+
+- activityId: "2023-ijigen-fes-idolmaster-lovelive"
+  kind: "other"
+  platform: "web"
+  title:
+    ja: "ライブ音源・公式セットリスト"
+    en: "Live recordings and official setlists"
+  links:
+    - url: "https://catalog.bandainamcomusiclive.co.jp/release/71904/"
+      date: "2024-08-07"
+      label:
+        ja: "コラボ楽曲を収録したライブ音源CD"
+        en: "Live CD featuring selected crossover performances"
+    - url: "https://ijigen.lnk.to/Day2_setlist"
+      date: "2023-12-10"
+      label:
+        ja: "Day.2 セットリストプレイリスト"
+        en: "Day 2 setlist playlist"
+    - url: "https://ijigen.lnk.to/Day1_setlist"
+      date: "2023-12-09"
+      label:
+        ja: "Day.1 セットリストプレイリスト"
+        en: "Day 1 setlist playlist"
+    - url: "https://www.lovelive-anime.jp/nijigasaki/detail.php?p=01_2579"
+      date: "2023-09-01"
+      label:
+        ja: "テーマソング「異次元★♥BIGBANG」"
+        en: "Event theme song “Ijigen★♥BIGBANG”"

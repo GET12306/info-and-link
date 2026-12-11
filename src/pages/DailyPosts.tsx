@@ -12,7 +12,7 @@ export default function DailyPosts({ lang }: { lang: Language }) {
   const posts = DATA as DailyPost[]
   const visible = sortDailyPosts(posts)
   const platforms: Record<ActivityResourcePlatform, string> = { x: "X", instagram: "Instagram", youtube: "YouTube", web: t.daily_posts_web, other: t.daily_posts_other }
-  return <ArchiveCatalog title={t.daily_posts} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.daily_posts} lang={lang}>
     <p role="status" className="text-xs text-coco-ink/50">{t.daily_posts_count.replace("{count}", String(visible.length))}</p>
     {visible.length ? <CatalogGrid>{visible.map((post, index) => {
       const links = dailyPostLinks(post)

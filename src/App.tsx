@@ -6,6 +6,7 @@ import { useTheme } from "./hooks/useDarkMode"
 import type { Language } from "./types"
 import Loading from "./components/Loading"
 import NavBar from "./components/NavBar"
+import { SiteNavigation } from "./components/SiteNavigation"
 import { useLanguage } from "./hooks/useLanguage"
 import { pageLoaders, preloadPage } from "./utils/pageLoaders"
 
@@ -90,7 +91,9 @@ export default function App() {
           isDark={isDark}
         />
 
-        <AnimatedRoutes lang={lang} />
+        <SiteNavigation>
+          <AnimatedRoutes lang={lang} />
+        </SiteNavigation>
 
         <footer className="border-t grid-line py-12 px-6">
           <div className="max-w-7xl mx-auto flex flex-col items-center gap-6 text-[10px] uppercase tracking-widest font-medium text-coco-ink/30">

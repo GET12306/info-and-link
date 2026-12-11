@@ -18,13 +18,13 @@ export default function VenueArchive({ lang }: { lang: Language }) {
       venue.formalName?.ja, venue.formalName?.en, ...(venue.aliases?.ja ?? []), ...(venue.aliases?.en ?? [])],
   })), [lang])
 
-  return <ArchiveCatalog title={t.venue_archive} backLabel={t.back_to_museum}>
+  return <ArchiveCatalog title={t.venue_archive} lang={lang}>
     <ArchiveDirectory entries={venues} lang={lang} searchLabel={t.venue_search}
-      renderEntry={({ venue, label }, directorySearch) => {
+      renderEntry={({ venue, label }) => {
         const formerName = venue.formerName?.[lang] || venue.formerName?.ja || venue.formerName?.en
         return <CatalogEntry key={venue.id}>
           <CatalogEntryTitle>
-            <Link to={`/venues/${venue.id}`} state={{ fromVenueArchive: true, directorySearch }} className="hover:text-coco-accent">{label}</Link>
+            <Link to={`/venues/${venue.id}`} className="hover:text-coco-accent">{label}</Link>
           </CatalogEntryTitle>
           {formerName && formerName !== label && <p className="mt-1 text-xs text-coco-ink/55">{t.venue_former_name} · {formerName}</p>}
           <p className="mt-1 text-xs text-coco-ink/55">

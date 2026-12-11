@@ -28,7 +28,7 @@ export default function About({ lang }: { lang: Language }) {
 
   return (
     <PageLayout>
-      <PageHeader title={t.about_this_site} subtitle="About This Site" />
+      <PageHeader title={t.about_this_site} subtitle="About This Site" back={{ lang }} />
 
       <div className="space-y-8">
         <div className="p-8 border grid-line bg-white hover:border-coco-accent transition-colors dark:bg-neutral-900">
