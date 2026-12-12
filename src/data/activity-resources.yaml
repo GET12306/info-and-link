@@ -283,6 +283,11 @@
       label:
         ja: "コメント動画"
         en: "Comment Video"
+    - url: "https://x.com/Chu12652648/reposts"
+      date: "2026-12-12"
+      label:
+        ja: "劇場でお会いしましょう"
+        en: "Let's meet at the theater."
 - activityId: "2026-skip-and-loafer-musical"
   kind: "post"
   platform: "x"
@@ -1602,6 +1607,11 @@
         en: "Zuimaro Awashima"
     - url: "https://x.com/ZuimaroAwashima/status/2129418083102248975"
       date: "2026-12-06"
+      label:
+        ja: "粟島瑞丸"
+        en: "Zuimaro Awashima"
+    - url: "https://x.com/ZuimaroAwashima/status/2131573433142296936"
+      date: "2026-12-12"
       label:
         ja: "粟島瑞丸"
         en: "Zuimaro Awashima"
