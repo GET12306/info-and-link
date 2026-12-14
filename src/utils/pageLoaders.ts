@@ -27,6 +27,7 @@ export const pageLoaders = {
   venueDetails: createPageLoader(() => import("../pages/VenueDetails")),
   venueArchive: createPageLoader(() => import("../pages/VenueArchive")),
   performerArchive: createPageLoader(() => import("../pages/PerformerArchive")),
+  staffDetails: createPageLoader(() => import("../pages/StaffDetails")),
 }
 
 const routes: Record<string, () => Promise<unknown>> = {
@@ -49,6 +50,7 @@ const routes: Record<string, () => Promise<unknown>> = {
 export function preloadPage(pathname: string) {
   const load = pathname.startsWith("/venues/") ? pageLoaders.venueDetails
     : pathname.startsWith("/museum/performers/") ? pageLoaders.performerArchive
+    : pathname.startsWith("/museum/staff/") ? pageLoaders.staffDetails
     : pathname.startsWith("/museum/programs/") ? pageLoaders.programDetails : routes[pathname]
   // Speculative loading must not interrupt the outgoing page or produce unhandled rejections.
   return load?.().catch(() => undefined)

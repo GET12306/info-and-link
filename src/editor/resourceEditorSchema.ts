@@ -1,4 +1,4 @@
-export const RESOURCE_DOCUMENT_KEYS = ["activity-resources", "performers", "activity-casts", "daily-posts", "archived-accounts", "magazines", "notes", "programs"] as const
+export const RESOURCE_DOCUMENT_KEYS = ["activity-resources", "performers", "activity-casts", "staff", "activity-staff", "daily-posts", "archived-accounts", "magazines", "notes", "programs"] as const
 export type ResourceDocumentKey = typeof RESOURCE_DOCUMENT_KEYS[number]
 
 export interface ActivityReference {
@@ -120,6 +120,31 @@ export const RESOURCE_EDITOR_DOCUMENTS: Record<ResourceDocumentKey, {
       ] } },
     ],
     create: () => ({ activityId: "", coverage: "partial", sourceUrl: "", members: [] }),
+  },
+  staff: {
+    label: "Staff",
+    filename: "staff.yaml",
+    description: "制作人员与机构的共用档案。请先查重再新建，后续活动复用同一 ID。",
+    fields: [
+      { key: "id", kind: "text", required: true },
+      { key: "kind", kind: "select", required: true, options: ["person", "organization"] },
+      { key: "name", kind: "archiveText", required: true },
+    ],
+    create: () => ({ id: "", kind: "person", name: { ja: "", en: "" } }),
+  },
+  "activity-staff": {
+    label: "Activity Staff",
+    filename: "activity-staff.yaml",
+    description: "每个活动一份制作名单。同一人的多项职务分别添加，detail 可填写当时所属团体或原作书名。校对链接填入活动的 editorSources。",
+    fields: [
+      { key: "activityId", kind: "text", required: true },
+      { key: "credits", kind: "array", required: true, item: { key: "credit", kind: "object", required: true, fields: [
+        { key: "staffId", kind: "text", required: true, placeholder: "按姓名、机构名或 ID 选择" },
+        { key: "roles", kind: "array", required: true, item: { key: "role", kind: "localized", required: true } },
+        { key: "detail", kind: "archiveText" },
+      ] } },
+    ],
+    create: () => ({ activityId: "", credits: [] }),
   },
   "daily-posts": {
     label: "Everyday Posts",

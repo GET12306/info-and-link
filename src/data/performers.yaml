@@ -1422,3 +1422,15 @@
 - id: "yamada-kento"
   name: { ja: "山田健登", en: "Kent Yamada" }
   reading: "やまだけんと"
+
+- id: "yamashita-daiki"
+  name: { ja: "山下大輝", en: "Daiki Yamashita" }
+  reading: "やましただいき"
+
+- id: "uchiyama-yurina"
+  name: { ja: "内山悠里菜", en: "Yurina Uchiyama" }
+  reading: "うちやまゆりな"
+
+- id: "sasa-tsubasa"
+  name: { ja: "笹翼", en: "Tsubasa Sasa" }
+  reading: "ささつばさ"

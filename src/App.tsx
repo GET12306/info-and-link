@@ -26,6 +26,7 @@ const About = lazy(pageLoaders.about)
 const VenueDetails = lazy(pageLoaders.venueDetails)
 const VenueArchive = lazy(pageLoaders.venueArchive)
 const PerformerArchive = lazy(pageLoaders.performerArchive)
+const StaffDetails = lazy(pageLoaders.staffDetails)
 
 function AnimatedRoutes({ lang }: { lang: Language }) {
   const location = useLocation()
@@ -58,6 +59,7 @@ function AnimatedRoutes({ lang }: { lang: Language }) {
                 <Route path="/museum/venues" element={<VenueArchive lang={lang} />} />
                 <Route path="/museum/performers" element={<PerformerArchive lang={lang} />} />
                 <Route path="/museum/performers/:performerId" element={<PerformerArchive lang={lang} />} />
+                <Route path="/museum/staff/:staffId" element={<StaffDetails lang={lang} />} />
                 <Route path="/museum/activities" element={<PastActivities lang={lang} />} />
                 <Route path="/tickets" element={<TicketInfo lang={lang} />} />
                 <Route path="/museum" element={<Museum lang={lang} />} />

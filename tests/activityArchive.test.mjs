@@ -97,6 +97,32 @@ function renderRoute(Component, entry, path, lang = "en") {
   ))
 }
 
+test("reading staff are linked through the Museum event only and stay separate from co-performers", async () => {
+  const { default: ArchivedActivityEntry } = await server.ssrLoadModule("/src/components/ArchivedActivityEntry.tsx")
+  const { default: ActivityRow } = await server.ssrLoadModule("/src/components/ActivityRow.tsx")
+  const { default: StaffDetails } = await server.ssrLoadModule("/src/pages/StaffDetails.tsx")
+  const { default: Museum } = await server.ssrLoadModule("/src/pages/Museum.tsx")
+  const { ACTIVITY_STAFF, STAFF_BY_ID } = await server.ssrLoadModule("/src/data/activityStaff.ts")
+  assert.deepEqual(validateResourceDocument("activity-staff", ACTIVITY_STAFF, activityIds, undefined, new Set(STAFF_BY_ID.keys())), [])
+  const activity = activities.find(item => item.id === "2024-itsuka-nemuri-ni-tsuku-hi")
+  const render = Component => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Component, { activity, lang: "ja" })))
+  const html = render(ArchivedActivityEntry)
+  assert.match(html, /スタッフ（3）/)
+  assert.match(html, /脚本・演出/)
+  assert.match(html, /href="\/museum\/staff\/obu-kyohei"/)
+  assert.match(html, /株式会社M-SMILE/)
+  assert.doesNotMatch(html, /eventernote|1810222295509549448/)
+  assert.doesNotMatch(render(ActivityRow), /\/museum\/staff/)
+  assert.doesNotMatch(renderRoute(Museum, "/museum", "/museum"), /\/museum\/staff/)
+  const detail = renderRoute(StaffDetails, "/museum/staff/m-smile", "/museum/staff/:staffId")
+  assert.match(detail, /Organizer \/ Production/)
+  assert.match(detail, /href="\/museum\/activities\?activity=2024-itsuka-nemuri-ni-tsuku-hi"/)
+  assert.match(renderRoute(StaffDetails, "/museum/staff/unknown", "/museum/staff/:staffId"), /Staff record not found/)
+  const performers = indexActivitiesByPerformer(activities, ACTIVITY_CASTS)
+  assert.equal(performers.has("m-smile"), false)
+  assert.equal(performers.get("tsuchiya-rio").find(record => record.activity.id === activity.id).sharedPerformances.length, 2)
+})
+
 test("the directories render only one page and apply locale initials, order and search before pagination", async () => {
   const { default: PerformerArchive } = await server.ssrLoadModule("/src/pages/PerformerArchive.tsx")
   const { default: VenueArchive } = await server.ssrLoadModule("/src/pages/VenueArchive.tsx")

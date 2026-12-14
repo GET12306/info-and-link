@@ -1896,21 +1896,53 @@
 
 - id: "2024-itsuka-nemuri-ni-tsuku-hi"
   category: "Reading"
-  scheduleLabel: "2024.08.17"
   performances:
-    - startAt: "2024-08-17T14:30"
-      label:
-        ja: "昼公演"
-        en: "Matinee"
-    - startAt: "2024-08-17T18:00"
-      label:
-        ja: "夜公演"
-        en: "Evening"
+    - id: "show-01"
+      startAt: "2024-08-17T14:30"
+      label: { ja: "第1部", en: "Show 1" }
+      milestones:
+        - { kind: "doors", at: "14:00" }
+    - id: "show-02"
+      startAt: "2024-08-17T18:00"
+      label: { ja: "第2部（千秋楽）", en: "Show 2 (Final)" }
+      milestones:
+        - { kind: "doors", at: "17:30" }
   title:
     ja: "キミに贈る朗読会「いつか、眠りにつく日」"
     en: "A Reading for You: The Day I Will Someday Fall Asleep"
   venueIds: [ "tokyo-fm-hall" ]
-  link: "https://www.eventernote.com/events/384761"
+  description: { ja: "主演・森野蛍役", en: "As Hotaru Morino (lead)" }
+  link: "https://x.com/shibuya2theater/status/1806613509134045551"
+  editorSources:
+    - label: "主办方公布两场售票时间及 LivePocket 入口"
+      url: "https://x.com/shibuya2theater/status/1806613509134045551"
+    - label: "主办方公布主演及角色"
+      url: "https://x.com/shibuya2theater/status/1810222295509549448"
+    - label: "林鼓子本人确认主演森野蛍"
+      url: "https://x.com/cocohayashi515/status/1810237987122459002"
+    - label: "M-SMILE 第2部配信、出演者、原作、脚本／演出及主催／制作"
+      url: "https://premier.twitcasting.tv/msmile_info/shopcart/325448"
+    - label: "ステージナタリー 公演、原作与制作人员"
+      url: "https://natalie.mu/stage/news/576024"
+    - label: "第1部开场、开演及票价。16:00 终演为第三方估计"
+      url: "https://www.eventernote.com/events/384760"
+    - label: "第2部开场、开演及票价。19:30 终演为第三方估计"
+      url: "https://www.eventernote.com/events/384761"
+    - label: "8 月 19 日观剧记录提到第1部演后谈及土屋李央一人分饰两角，具体角色待核"
+      url: "https://southtorikago.hatenablog.com/entry/2024/08/19/103918"
+  ticketInfo:
+    price: { ja: "最前席 12,000円／通常席 8,000円", en: "Front row ¥12,000 / Regular ¥8,000" }
+    entries:
+      - type: { ja: "第1部 会場チケット", en: "Show 1 · In person" }
+        startAt: "2024-07-08T21:00"
+        link: "https://t.livepocket.jp/e/vd1j0"
+      - type: { ja: "第2部 会場チケット", en: "Show 2 · In person" }
+        startAt: "2024-07-08T21:00"
+        link: "https://t.livepocket.jp/e/5n-yp"
+      - type: { ja: "第2部 ツイキャスプレミア配信", en: "Show 2 · TwitCasting Premier Live" }
+        scheduleLabel: "—"
+        price: { ja: "3,800円（税込）", en: "¥3,800 (tax included)" }
+        link: "https://premier.twitcasting.tv/msmile_info/shopcart/325448"
 
 - id: "2024-voice-stories-10"
   category: "Reading"

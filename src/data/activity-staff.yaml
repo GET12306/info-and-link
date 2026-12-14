@@ -1,0 +1,22 @@
+# 每个活动一份制作名单，同一人或机构的多项职务分开填写。校对链接见活动的 editorSources。
+- activityId: "2024-itsuka-nemuri-ni-tsuku-hi"
+  credits:
+    - staffId: "inujun"
+      roles:
+        - { ja: "原作", en: "Original novel" }
+      detail: { ja: "『いつか、眠りにつく日』（スターツ出版文庫）", en: "Itsuka, Nemuri ni Tsuku Hi (Starts Publishing Bunko)" }
+    - staffId: "obu-kyohei"
+      roles:
+        - { ja: "脚本", en: "Script" }
+        - { ja: "演出", en: "Direction" }
+      detail: { ja: "おぶちゃ", en: "Obucha" }
+    - staffId: "m-smile"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+        - { ja: "制作", en: "Production" }
+- activityId: "coco-fc2025-event2027-01"
+  credits:
+    - staffId: "shoohei3"
+      roles:
+        - ja: "キービジュアル撮影"
+          en: "Key Visual Photo Shoot"

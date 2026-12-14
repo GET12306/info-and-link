@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { RecordId } from "./CopyIdButton"
 import { AlertCircle, ChevronDown, ChevronUp, Copy, FileCode2, Plus, RefreshCw, Save, Search, Trash2 } from "lucide-react"
 import { stringify } from "yaml"
-import type { Performer } from "../types"
+import type { Performer, StaffProfile } from "../types"
 import {
   RESOURCE_EDITOR_DOCUMENTS,
   RESOURCE_LINK_FIELDS,
@@ -23,6 +23,7 @@ type ResourceResponse = {
   revision: string
   activityReferences?: ActivityReference[]
   performerReferences?: Performer[]
+  staffReferences?: StaffProfile[]
   error?: string
 }
 
@@ -199,7 +200,7 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
         </small>}
       </>
       : field.multiline ? <textarea rows={3} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />
-        : <input type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
+        : <input list={field.key === "staffId" ? "staff-ids" : undefined} type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
   </label>
 }
 
@@ -315,7 +316,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   const [savedEntries, setSavedEntries] = useState<RecordValue[]>([])
   const [revision, setRevision] = useState("")
   const [activityReferences, setActivityReferences] = useState<ActivityReference[]>([])
-  const [performerReferences, setPerformerReferences] = useState<Performer[]>([])
+  const [profileReferences, setProfileReferences] = useState<(Performer | StaffProfile)[]>([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
@@ -331,24 +332,31 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   const referencesById = useMemo(() => new Map(activityReferences.map(activity => [activity.id, activity])), [activityReferences])
   const sortedReferences = useMemo(() => [...activityReferences].sort(compareEditorActivities), [activityReferences])
   const activityIds = useMemo(() => activityReferences.map(activity => activity.id), [activityReferences])
-  const performerIds = useMemo(() => new Set(performerReferences.map(performer => performer.id)), [performerReferences])
-  const hasActivityReference = documentKey === "activity-resources" || documentKey === "activity-casts"
-  const activityListId = documentKey === "activity-casts" ? "cast-activity-ids" : "activity-ids"
+  const profileIds = useMemo(() => new Set(profileReferences.map(profile => profile.id)), [profileReferences])
+  const staffNames = useMemo(() => new Map(profileReferences.map(profile => [profile.id, localizedSearchText(profile.name)])), [profileReferences])
+  const hasRoster = documentKey === "activity-casts" || documentKey === "activity-staff"
+  const hasActivityReference = documentKey === "activity-resources" || hasRoster
+  const activityListId = `${documentKey}-activity-ids`
   const selectedActivityId = hasActivityReference ? String(selected?.activityId ?? "") : ""
   const selectedActivityTitle = activityTitles.get(selectedActivityId)
   const unknownFields = selected ? unknownFieldNames(selected, schema.fields) : []
   const issues = useMemo(() => validateResourceDocument(
     documentKey, entries, hasActivityReference ? new Set(activityIds) : undefined, referencesById,
-    documentKey === "activity-casts" ? performerIds : undefined,
-  ), [documentKey, entries, hasActivityReference, activityIds, referencesById, performerIds])
+    hasRoster ? profileIds : undefined,
+  ), [documentKey, entries, hasActivityReference, hasRoster, activityIds, referencesById, profileIds])
   const selectedIssues = issues.filter(issue => issue.path === `${documentKey}[${selectedIndex}]` || issue.path.startsWith(`${documentKey}[${selectedIndex}].`))
   const isActivityResource = documentKey === "activity-resources"
   const visibleEntries = entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => {
     const activity = referencesById.get(String(entry.activityId ?? ""))
     const linkLabels = Array.isArray(entry.links) ? entry.links.filter(isRecord).map(link => localizedSearchText(link.label)) : []
+    const staffTerms = documentKey === "activity-staff" && Array.isArray(entry.credits)
+      ? entry.credits.filter(isRecord).flatMap(credit => [
+        credit.staffId, staffNames.get(String(credit.staffId)), localizedSearchText(credit.detail),
+        ...(Array.isArray(credit.roles) ? credit.roles.map(localizedSearchText) : []),
+      ]) : []
     return (!hasActivityReference || !category || activity?.category === category) &&
     [localizedSearchText(entry.title ?? entry.name), ...(Array.isArray(entry.aliases) ? entry.aliases : []), ...linkLabels, String(entry.id ?? ""), String(entry.activityId ?? ""), String(entry.performance ?? ""), activitySearchText(activity),
-      String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry)]
+      String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry), ...staffTerms]
       .join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   })
   const activityGroups = isActivityResource ? groupActivityResourceEntries(visibleEntries, referencesById) : []
@@ -361,7 +369,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
       setSavedEntries(structuredClone(payload.entries))
       setRevision(payload.revision)
       setActivityReferences(payload.activityReferences ?? [])
-      setPerformerReferences(payload.performerReferences ?? [])
+      setProfileReferences(payload.performerReferences ?? payload.staffReferences ?? [])
       setSelectedIndex(0)
     }).catch(error => { if (!cancelled) setMessage(error instanceof Error ? error.message : "读取失败") })
       .finally(() => { if (!cancelled) setLoading(false) })
@@ -373,7 +381,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     fetchLatest: () => fetchEntries(documentKey),
     onRefresh: (payload) => {
       setActivityReferences(payload.activityReferences ?? [])
-      setPerformerReferences(payload.performerReferences ?? [])
+      setProfileReferences(payload.performerReferences ?? payload.staffReferences ?? [])
       if (payload.revision === revision) return
       setEntries(payload.entries)
       setSavedEntries(structuredClone(payload.entries))
@@ -394,7 +402,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
       setSavedEntries(structuredClone(payload.entries))
       setRevision(payload.revision)
       setActivityReferences(payload.activityReferences ?? [])
-      setPerformerReferences(payload.performerReferences ?? [])
+      setProfileReferences(payload.performerReferences ?? payload.staffReferences ?? [])
       setSelectedIndex(index => Math.min(index, Math.max(0, payload.entries.length - 1)))
       setMessage("")
     } catch (error) { setMessage(error instanceof Error ? error.message : "读取失败") }
@@ -464,7 +472,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     <div className="status-bar"><span className={dirty ? "dirty" : "saved"}>{dirty ? "有未保存修改" : "内容已同步"}</span><span className={issues.length ? "errors" : "valid"}>{issues.length ? `${issues.length} 个错误` : "校验通过"}</span><strong>src/data/{schema.filename}</strong></div>
     <main className="editor-layout"><aside className="activity-sidebar">
       <div className="sidebar-tools">
-        <label className="search-field"><Search /><input aria-label="搜索资源" value={query} placeholder={isActivityResource ? "搜索活动名称、资源、日期或 ID" : "搜索标题、ID 或日期"} onChange={event => setQuery(event.target.value)} /></label>
+        <label className="search-field"><Search /><input aria-label="搜索资源" value={query} placeholder={documentKey === "activity-staff" ? "搜索活动、人员、机构或职务" : isActivityResource ? "搜索活动名称、资源、日期或 ID" : "搜索标题、ID 或日期"} onChange={event => setQuery(event.target.value)} /></label>
         {hasActivityReference && (
           <span className="select-wrap"><select aria-label="活动类别" value={category} onChange={event => setCategory(event.target.value)}>
             <option value="">全部活动类别</option>
@@ -510,6 +518,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
         <section className="editor-section"><div className="section-heading"><div><h2>记录字段</h2><p>字段名称对应 YAML；optional 留空时会省略。嵌套项目可添加、删除和调整顺序。</p>
           {isActivityResource && <p>title 是合集名称（如本人、官方、事务所、其他演员）；links[].label 是每条链接的具体内容概括，只有一条链接时也会显示。</p>}
         </div></div>
+          {documentKey === "activity-staff" && <datalist id="staff-ids">{profileReferences.map(profile => <option key={profile.id} value={profile.id} label={localizedLabel(profile.name)} />)}</datalist>}
           {hasActivityReference && <datalist id={activityListId}>{sortedReferences.map(activity => <option value={activity.id} label={`${localizedLabel(activity.title) || activity.id} · ${activityDateLabel(activity)}`} key={activity.id} />)}</datalist>}
           <div className={documentKey === "daily-posts" ? "resource-fields daily-post-fields" : "resource-fields"} key={selectedIndex}>{schema.fields.map(field => isActivityResource && field.key === "title"
             ? <ActivityResourceTitleEditor key={`title-${selectedIndex}`} value={selected.title} onChange={title => updateSelected({ ...selected, title })}>
@@ -542,7 +551,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
             </label>
             : documentKey === "activity-casts" && field.key === "members"
               ? <CastMembersEditor key={field.key} record={selected} onChange={updateSelected}
-                performers={performerReferences} performances={referencesById.get(selectedActivityId)?.castPerformances} />
+                performers={profileReferences} performances={referencesById.get(selectedActivityId)?.castPerformances} />
               : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected}
               activityTitles={activityTitles} activityListId={hasActivityReference ? activityListId : undefined} />)}</div>
         </section>

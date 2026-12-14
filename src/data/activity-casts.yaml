@@ -2320,3 +2320,15 @@
     - performerId: "yamada-kento"
       performances: ["show-09", "show-10"]
       role: { ja: "日替わりゲスト", en: "Guest" }
+
+- activityId: "2024-itsuka-nemuri-ni-tsuku-hi"
+  coverage: "complete"
+  sourceUrl: "https://premier.twitcasting.tv/msmile_info/shopcart/325448"
+  defaultPerformances: "all"
+  members:
+    - performerId: "hayashi-coco"
+      role: { ja: "森野蛍役", en: "Hotaru Morino" }
+    - performerId: "yamashita-daiki"
+    - performerId: "uchiyama-yurina"
+    - performerId: "tsuchiya-rio"
+    - performerId: "sasa-tsubasa"

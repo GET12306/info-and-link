@@ -1615,6 +1615,41 @@
       label:
         ja: "粟島瑞丸"
         en: "Zuimaro Awashima"
+    - url: "https://x.com/risa_tsumugi/status/2132376076328587702"
+      date: "2026-12-14"
+      label:
+        ja: "紡木吏佐"
+        en: "Risa Tsumugi"
+    - url: "https://x.com/matsu0801ken/status/2132426693495443962"
+      date: "2026-12-14"
+      label:
+        ja: "松井健太"
+        en: "Ken Matsui"
+    - url: "https://x.com/taisei_1966/status/2131400349005344812"
+      date: "2026-12-11"
+      label:
+        ja: "宮本大誠"
+        en: "Taisei Miyamoto"
+    - url: "https://x.com/kosei49/status/2130157789641429109"
+      date: "2026-12-08"
+      label:
+        ja: "真辺幸星"
+        en: "Kosei Manabe"
+    - url: "https://x.com/teyanday_MK/status/2129795401880666189"
+      date: "2026-12-07"
+      label:
+        ja: "木村優良"
+        en: "Yoshio Kimura"
+    - url: "https://x.com/kosei49/status/2128726809542111518"
+      date: "2026-12-04"
+      label:
+        ja: "真辺幸星"
+        en: "Kosei Manabe"
+    - url: "https://x.com/minaguchiyuko/status/2127760261633495422"
+      date: "2026-12-01"
+      label:
+        ja: "皆口裕子"
+        en: "Yuko Minaguchi "
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"
@@ -1769,3 +1804,50 @@
       label:
         ja: "テーマソング「異次元★♥BIGBANG」"
         en: "Event theme song “Ijigen★♥BIGBANG”"
+- activityId: "2024-itsuka-nemuri-ni-tsuku-hi"
+  kind: "post"
+  platform: "x"
+  title: { ja: "ココポスト", en: "Coco's Posts" }
+  links:
+    - url: "https://x.com/cocohayashi515/status/1810237987122459002"
+      date: "2024-07-08"
+      label: { ja: "主演・森野蛍役のご報告", en: "Announcing the lead role of Hotaru Morino" }
+- activityId: "2024-itsuka-nemuri-ni-tsuku-hi"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "キャストポスト"
+    en: "Other Cast Members' Posts"
+  links:
+    - url: "https://x.com/Tsuchiya_Rio/status/1824785944601334151"
+      date: "2024-08-17"
+      label:
+        ja: "土屋李央"
+        en: "Rio Tsuchiya"
+- activityId: "2024-2025-lovelive-asia-tour"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "ココポスト"
+    en: "Coco's Posts"
+  links:
+    - url: "https://x.com/cocohayashi515/status/1867734644139209061"
+      date: "2024-12-14"
+      label:
+        ja: "안영~!"
+        en: "Hi~!"
+    - url: "https://x.com/cocohayashi515/status/1867927883941056689"
+      date: "2024-12-14"
+      label:
+        ja: "감사합니다~!!♡"
+        en: "Thank you so much~!!♡"
+- activityId: "2024-2025-lovelive-asia-tour"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "公式ポスト"
+    en: "Official Posts"
+  links:
+    - url: "https://x.com/LoveLive_staff/status/1867925497503703255"
+      date: "2024-12-14"
+      label: "Day1"

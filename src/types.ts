@@ -108,6 +108,24 @@ export interface ActivityCast {
   members: ActivityCastMember[];
 }
 
+export interface StaffProfile {
+  id: string;
+  kind: "person" | "organization";
+  name: ArchiveText;
+}
+
+export interface StaffCredit {
+  staffId: string;
+  roles: LocalizedText[];
+  /** Work title, affiliation or other billing specific to this production. */
+  detail?: ArchiveText;
+}
+
+export interface ActivityStaff {
+  activityId: string;
+  credits: StaffCredit[];
+}
+
 export interface VenueSource {
   label: string;
   url: string;

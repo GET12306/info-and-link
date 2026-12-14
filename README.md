@@ -197,7 +197,7 @@ Recommended fields:
 - `venueIds`: stable IDs from `src/data/venues.yaml`, shared by activity, ticket, and calendar displays. Use `venueNote.ja` / `venueNote.en` for an area or an unannounced venue; the legacy `venue` field is no longer displayed.
 - `description.ja` and `description.en`: role, appearance note, or other short context. Use `venueIds` / `venueNote` for venue information.
 
-### Cast records and venue lookup
+### Cast records
 
 The Museum's **Co-performers** directory searches the names, aliases, and
 permanent IDs in `src/data/performers.yaml`. To record participation, create
@@ -228,6 +228,20 @@ default and fill in each known assignment. Use the performance's `id`, or its
 as matches. If the activity includes performances without Coco, add her as a
 member and list her own slots. The local editor has **Performers** and
 **Activity Casts** tabs.
+
+### Production staff
+
+In **Staff** (`src/data/staff.yaml`), give each person or organization a stable
+ID. In **Activity Staff** (`src/data/activity-staff.yaml`), create one record
+per activity. Add each `staffId` once under `credits`, with separate Japanese
+and English labels for each item in `roles`. Use `detail` for a work title or
+an affiliation at the time of the production. Keep verification links in the
+activity's `editorSources`.
+
+Visitors can expand **Staff** on a Museum event and follow a name to the other
+activities credited to that ID. Production credits do not affect cast counts.
+
+### Venue lookup
 
 The Museum's **Venues** directory searches both current and former names. The
 venue page lists all activities with the same `venueIds` reference. Keep the

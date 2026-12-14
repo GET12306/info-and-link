@@ -26,13 +26,13 @@ function recordIds(entries: unknown[]) {
   return new Set(entries.flatMap(entry => isRecord(entry) && typeof entry.id === "string" ? [entry.id] : []))
 }
 
-async function readPerformerRecords(dataDirectory: string) {
-  const source = await readFile(path.join(dataDirectory, "performers.yaml"), "utf8")
+async function readProfiles(dataDirectory: string, key: "performers" | "staff") {
+  const source = await readFile(path.join(dataDirectory, `${key}.yaml`), "utf8")
   return parseListDocument(source).activities
 }
 
-async function readCastRecords(dataDirectory: string) {
-  const file = path.join(dataDirectory, "activity-casts.yaml")
+async function readRosterRecords(dataDirectory: string, key: "activity-casts" | "activity-staff") {
+  const file = path.join(dataDirectory, `${key}.yaml`)
   const source = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return "[]"
     throw error
@@ -122,7 +122,8 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
         const isActivity = requestUrl.pathname === API_PATH
         const isVenue = requestUrl.pathname === VENUE_API_PATH
         const documentKey = resourceKey as ResourceDocumentKey | null
-        const referencesActivities = documentKey === "activity-resources" || documentKey === "activity-casts"
+        const profileKey = documentKey === "activity-casts" ? "performers" : documentKey === "activity-staff" ? "staff" : undefined
+        const referencesActivities = documentKey === "activity-resources" || !!profileKey
         const currentPath = isActivity
           ? dataPath
           : isVenue ? venuePath : path.join(dataDirectory, `${documentKey}.yaml`)
@@ -163,8 +164,8 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
                 activityReferences: (await readActivityDocuments(dataDirectory)).activities.map(
                   item => activityReference(item, documentKey === "activity-casts")),
               } : {}),
-              ...(documentKey === "activity-casts" ? {
-                performerReferences: await readPerformerRecords(dataDirectory),
+              ...(profileKey ? {
+                [profileKey === "staff" ? "staffReferences" : "performerReferences"]: await readProfiles(dataDirectory, profileKey),
               } : {}),
             })
           }
@@ -196,14 +197,16 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               }
               const nextIds = recordIds(entries)
               const originalIds = recordIds(snapshot.activities)
-              const castRecords = await readCastRecords(dataDirectory)
-              const castIssues = castRecords.flatMap((entry, index) => {
+              const castRecords = await readRosterRecords(dataDirectory, "activity-casts")
+              const staffRecords = await readRosterRecords(dataDirectory, "activity-staff")
+              const orphaned = (key: string, entries: unknown[]) => entries.flatMap((entry, index) => {
                 const id = isRecord(entry) ? entry.activityId : undefined
                 return typeof id === "string" && originalIds.has(id) && !nextIds.has(id)
-                  ? [{ path: `activity-casts[${index}].activityId`, message: `活动 ${id} 仍有关联出演名单` }]
+                  ? [{ path: `${key}[${index}].activityId`, message: `活动 ${id} 仍有关联名单` }]
                   : []
               })
-              if (castIssues.length) return sendJson(response, 422, { error: "请先解除出演名单的关联", issues: castIssues })
+              const rosterIssues = [...orphaned("activity-casts", castRecords), ...orphaned("activity-staff", staffRecords)]
+              if (rosterIssues.length) return sendJson(response, 422, { error: "请先解除出演或制作名单的关联", issues: rosterIssues })
               const serialized = serializeActivityDocuments(snapshot, entries as Activity[])
               const verificationIssues = validateActivities(serialized.activities, venueIds)
               if (verificationIssues.some(issue => issue.severity === "error")) {
@@ -221,19 +224,20 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               return sendJson(response, 200, { revision: saved.revision, modifiedAt: saved.modifiedAt, issues })
             })
 
-            const managesCastReferences = documentKey === "activity-casts" || documentKey === "performers"
-            return await withFileWrite(managesCastReferences ? dataPath : currentPath, async () => {
+            const managesRoster = !!profileKey || documentKey === "performers" || documentKey === "staff"
+            return await withFileWrite(managesRoster ? dataPath : currentPath, async () => {
               const references = referencesActivities
                 ? new Map((await readActivityDocuments(dataDirectory)).activities.map(
                   item => [item.id, activityReference(item, documentKey === "activity-casts")]))
                 : undefined
               const activityIds = references ? new Set(references.keys()) : undefined
-              const performerIds = documentKey === "activity-casts"
-                ? recordIds(await readPerformerRecords(dataDirectory))
+              const profileIds = profileKey
+                ? recordIds(await readProfiles(dataDirectory, profileKey))
                 : undefined
-              const issues = isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references, performerIds)
-              if (documentKey === "performers") {
-                issues.push(...validateResourceDocument("activity-casts", await readCastRecords(dataDirectory), undefined, undefined, recordIds(entries)))
+              const issues = isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references, profileIds)
+              if (documentKey === "performers" || documentKey === "staff") {
+                const roster = documentKey === "staff" ? "activity-staff" : "activity-casts"
+                issues.push(...validateResourceDocument(roster, await readRosterRecords(dataDirectory, roster), undefined, undefined, recordIds(entries)))
               }
               const errors = isVenue
                 ? issues.filter((issue) => "severity" in issue && issue.severity === "error")
@@ -255,7 +259,7 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               const verification = isVenue
                 ? parseVenueDocument(nextSource).venues
                 : parseListDocument(nextSource).activities
-              const verificationIssues = isVenue ? validateVenues(verification) : validateResourceDocument(documentKey!, verification, activityIds, references, performerIds)
+              const verificationIssues = isVenue ? validateVenues(verification) : validateResourceDocument(documentKey!, verification, activityIds, references, profileIds)
               const verificationErrors = isVenue
                 ? verificationIssues.filter((issue) => "severity" in issue && issue.severity === "error")
                 : verificationIssues

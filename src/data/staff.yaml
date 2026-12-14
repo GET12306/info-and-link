@@ -1,0 +1,17 @@
+# 人物和团体共用稳定 ID。职务及当时的署名信息保存在 activity-staff.yaml。
+- id: "inujun"
+  kind: "person"
+  name: { ja: "いぬじゅん", en: "Inujun" }
+
+- id: "obu-kyohei"
+  kind: "person"
+  name: { ja: "大部恭平", en: "Kyohei Obu" }
+
+- id: "m-smile"
+  kind: "organization"
+  name: { ja: "株式会社M-SMILE", en: "M-SMILE Co., Ltd." }
+- id: "shoohei3"
+  kind: "person"
+  name:
+    ja: "ヨシダショーヘイ "
+    en: "Yoshida Shohei"

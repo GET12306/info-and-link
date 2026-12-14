@@ -114,7 +114,7 @@ export function validateResourceDocument(
   value: unknown,
   activityIds?: ReadonlySet<string>,
   activityReferences?: ReadonlyMap<string, ActivityReference>,
-  performerIds?: ReadonlySet<string>
+  profileIds?: ReadonlySet<string>
 ): ResourceValidationIssue[] {
   const issues: ResourceValidationIssue[] = []
   if (!Array.isArray(value)) return [{ path: key, message: "顶层必须是列表" }]
@@ -128,7 +128,7 @@ export function validateResourceDocument(
       validateField(field.kind === "resourceTarget" ? entry : entry[field.key], field,
         field.kind === "resourceTarget" ? path : `${path}.${field.key}`, issues)
     }
-    if ((key === "activity-resources" || key === "activity-casts") && activityIds && isNonempty(entry.activityId) && !activityIds.has(entry.activityId)) {
+    if ((key === "activity-resources" || key === "activity-casts" || key === "activity-staff") && activityIds && isNonempty(entry.activityId) && !activityIds.has(entry.activityId)) {
       issues.push({ path: `${path}.activityId`, message: "activities.yaml 中找不到这个 id" })
     }
     if (key === "activity-resources" && entry.performance !== undefined && activityReferences &&
@@ -141,19 +141,39 @@ export function validateResourceDocument(
     if (key === "activity-resources" && entry.url !== undefined) {
       issues.push({ path: `${path}.url`, message: "链接应作为带 date 的对象填写在 links[] 中" })
     }
-    if (key === "performers" && (!isNonempty(entry.id) || !SLUG.test(entry.id))) {
+    if ((key === "performers" || key === "staff") && (!isNonempty(entry.id) || !SLUG.test(entry.id))) {
       issues.push({ path: `${path}.id`, message: "ID 只能使用小写字母、数字和单个连字符" })
     }
-    if ((key === "magazines" || key === "daily-posts" || key === "archived-accounts" || key === "performers") && isNonempty(entry.id)) {
+    if ((key === "magazines" || key === "daily-posts" || key === "archived-accounts" || key === "performers" || key === "staff") && isNonempty(entry.id)) {
       if (uniqueIds.has(entry.id)) issues.push({ path: `${path}.id`, message: "id 不能重复" })
       uniqueIds.add(entry.id)
     }
-    if (key === "activity-casts") {
+    if (key === "activity-casts" || key === "activity-staff") {
       if (isNonempty(entry.activityId)) {
         if (!SLUG.test(entry.activityId)) issues.push({ path: `${path}.activityId`, message: "活动 ID 格式无效" })
         if (uniqueIds.has(entry.activityId)) issues.push({ path: `${path}.activityId`, message: "同一活动只能有一份名单" })
         uniqueIds.add(entry.activityId)
       }
+    }
+    if (key === "activity-staff" && Array.isArray(entry.credits)) {
+      const staffIds = new Set<string>()
+      entry.credits.forEach((credit, index) => {
+        if (!isRecord(credit) || !isNonempty(credit.staffId)) return
+        const creditPath = `${path}.credits[${index}]`
+        if (!SLUG.test(credit.staffId) || (profileIds && !profileIds.has(credit.staffId))) {
+          issues.push({ path: `${creditPath}.staffId`, message: "请选择 Staff 中已登记的人员或机构" })
+        }
+        if (staffIds.has(credit.staffId)) issues.push({ path: `${creditPath}.staffId`, message: "同一人员或机构请合并到一条记录" })
+        staffIds.add(credit.staffId)
+        const roles = new Set<string>()
+        if (Array.isArray(credit.roles)) credit.roles.forEach((role, roleIndex) => {
+          if (!isRecord(role) || !isNonempty(role.ja)) return
+          if (roles.has(role.ja)) issues.push({ path: `${creditPath}.roles[${roleIndex}]`, message: "职务不能重复" })
+          roles.add(role.ja)
+        })
+      })
+    }
+    if (key === "activity-casts") {
       const members = new Set<string>()
       const performanceKeys = activityReferences
         ? new Set(activityReferences.get(String(entry.activityId))?.castPerformances?.map(item => item.key))
@@ -162,7 +182,7 @@ export function validateResourceDocument(
         if (!isRecord(member) || !isNonempty(member.performerId)) return
         const memberPath = `${path}.members[${memberIndex}]`
         const performerPath = `${memberPath}.performerId`
-        if (!SLUG.test(member.performerId) || (performerIds && !performerIds.has(member.performerId))) {
+        if (!SLUG.test(member.performerId) || (profileIds && !profileIds.has(member.performerId))) {
           issues.push({ path: performerPath, message: "请使用 performers.yaml 中已登记的 ID" })
         }
         if (members.has(member.performerId)) issues.push({ path: performerPath, message: "同一名单不能重复收录一人" })

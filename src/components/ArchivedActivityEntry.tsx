@@ -7,6 +7,7 @@ import VenueLabel from "./VenueLabel"
 import ActivityPerformanceDetails from "./ActivityPerformanceDetails"
 import ActivityResourcesDisclosure from "./ActivityResourcesDisclosure"
 import ActivityArchiveReferences from "./ActivityArchiveReferences"
+import ActivityStaffDisclosure from "./ActivityStaffDisclosure"
 import { getActivityDisplaySchedule } from "../utils/activityDisplaySchedule"
 import ProgramEpisodes from "./ProgramEpisodes"
 import { hasEpisodeArchive } from "../utils/programEpisodes"
@@ -31,6 +32,7 @@ export default function ArchivedActivityEntry({ activity, lang }: { activity: Ac
     {hasEpisodeArchive(activity) ? <ProgramEpisodes activity={activity} lang={lang} compact showResources={false} /> : !activity.recurrence && <ActivityPerformanceDetails compact performances={activity.performances} durationMinutes={activity.durationMinutes} sourceZone={activity.timeZone} lang={lang} startLabel={activity.category === "Program" ? t.milestone_update : undefined} />}
     <ActivityResourcesDisclosure activityId={activity.id} lang={lang} />
     <ActivityArchiveReferences activity={activity} lang={lang} showCast />
+    <ActivityStaffDisclosure activityId={activity.id} lang={lang} />
     {tickets.length > 0 && <CatalogDisclosure deferMount label={t.archived_ticket_records.replace("{count}", String(tickets.length))}>
       {() => <div className="divide-y divide-coco-ink/10">
         {tickets.map((entry, index) => <section key={index} className="space-y-2 py-3 first:pt-0">

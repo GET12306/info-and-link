@@ -191,6 +191,33 @@ test("the cast editor can resolve both references and refuses to orphan saved en
   assert.deepEqual(parse(await readFile(castPath, "utf8"))[0].members[0].performances, [])
 })
 
+test("staff credits require existing profiles and activities and preserve multiple roles", async t => {
+  const { directory, request } = await childScheduleFixture(t)
+  const staff = { id: "company", kind: "organization", name: "Company" }
+  const staffApi = "/__activity-editor/data/staff"
+  const creditApi = "/__activity-editor/data/activity-staff"
+  await writeFile(path.join(directory, "staff.yaml"), JSON.stringify([staff]))
+  await writeFile(path.join(directory, "activity-staff.yaml"), "[]\n")
+  const { body } = await request("GET", undefined, creditApi)
+  assert.deepEqual(body.staffReferences, [staff])
+  assert.equal(body.activityReferences[0].id, base.id)
+  const roles = [{ ja: "主催", en: "Organizer" }, { ja: "制作", en: "Production" }]
+  const credit = { staffId: staff.id, roles }
+  const save = (credits, activityId = base.id) => request("PUT", {
+    entries: [{ activityId, credits }], revision: body.revision,
+  }, creditApi)
+  assert.equal((await save([credit], "missing")).status, 422)
+  assert.equal((await save([{ ...credit, staffId: "unknown" }])).status, 422)
+  assert.equal((await save([credit, credit])).status, 422)
+  assert.equal((await save([{ ...credit, roles: [roles[0], roles[0]] }])).status, 422)
+  assert.equal((await save([credit])).status, 200)
+  assert.deepEqual((await request("GET", undefined, creditApi)).body.entries[0].credits, [credit])
+  const profiles = await request("GET", undefined, staffApi)
+  const activities = await request("GET")
+  assert.equal((await request("PUT", { entries: [], revision: profiles.body.revision }, staffApi)).status, 422)
+  assert.equal((await request("PUT", { activities: [], revision: activities.body.revision })).status, 422)
+})
+
 test("the activity API reads and saves common performances in their child YAML without duplicating them", async t => {
   const { parentPath, childPath, request } = await childScheduleFixture(t)
   const initialParent = await readFile(parentPath, "utf8")
