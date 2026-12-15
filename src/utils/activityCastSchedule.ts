@@ -3,14 +3,14 @@ import { getActivityOccurrences, type ActivityOccurrence } from "./activitySched
 
 export const COCO_PERFORMER_ID = "hayashi-coco"
 
-export type TimedPerformance = ActivityOccurrence & { startAt: string }
+export type CastPerformance = ActivityOccurrence & ({ id: string } | { startAt: string })
 
 export function getCastPerformances(occurrences: ActivityOccurrence[]) {
-  return occurrences.filter((item): item is TimedPerformance => Boolean(item.startAt))
+  return occurrences.filter((item): item is CastPerformance => Boolean(item.id || item.startAt))
 }
 
-export function castPerformanceKey(performance: TimedPerformance) {
-  return performance.id ?? performance.startAt
+export function castPerformanceKey(performance: CastPerformance) {
+  return performance.id ?? performance.startAt ?? performance.date
 }
 
 export function getSharedCastPerformances(activity: Activity, cast: ActivityCast) {

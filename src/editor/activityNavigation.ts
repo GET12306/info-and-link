@@ -18,7 +18,7 @@ export function activityReference(activity: Activity, includeCastPerformances = 
     })) : undefined,
     ...(includeCastPerformances ? { castPerformances: getCastPerformances(occurrences).map(item => ({
       key: castPerformanceKey(item),
-      title: [item.startAt.replace("T", " "), item.label?.ja].filter(Boolean).join(" · "),
+      title: [item.startAt?.replace("T", " ") ?? item.date, item.label?.ja].filter(Boolean).join(" · "),
     })) } : {}),
     ...(first ? { startAt: first.startAt ?? first.date, startInstant: first.startInstant } : {}),
   }

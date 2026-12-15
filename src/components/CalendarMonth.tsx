@@ -19,13 +19,76 @@ const DAY_LABELS_JA = ["日", "月", "火", "水", "木", "金", "土"]
 const DAY_LABELS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const DAY_LABELS_EN_COMPACT = ["S", "M", "T", "W", "T", "F", "S"]
 
-function formatMonthLabel(key: string, lang: Language): string {
-  const [y, m] = key.split("-")
-  const date = new Date(parseInt(y), parseInt(m) - 1)
-  return new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", {
-    year: "numeric",
-    month: "long",
-  }).format(date)
+type PickerMode = "combined" | "split"
+
+function CalendarSelect({ label, value, options, onChange }: {
+  label: string
+  value: string
+  options: { value: string, label: string }[]
+  onChange: (value: string) => void
+}) {
+  return (
+    <div className="relative inline-flex items-center rounded transition-colors hover:bg-coco-accent/10 focus-within:bg-coco-accent/10">
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label={label}
+        className="cursor-pointer appearance-none bg-transparent py-1 pl-3 pr-8 text-xs font-bold uppercase tracking-widest text-coco-accent outline-none"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-coco-accent" aria-hidden="true" />
+    </div>
+  )
+}
+
+function CalendarPicker({ lang, mode, value, months, onChange }: {
+  lang: Language
+  mode: PickerMode
+  value: string
+  months: CalendarMonthData[]
+  onChange: (key: string) => void
+}) {
+  const split = mode === "split"
+  const year = value.slice(0, 4)
+  const formatter = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", {
+    year: split ? undefined : "numeric",
+    month: split ? "short" : "long",
+  })
+  const monthSelect = (
+    <CalendarSelect
+      label={lang === "ja" ? "表示する月を選択" : "Select month"}
+      value={value}
+      options={months.filter(({ key }) => !split || key.startsWith(year)).map(({ key }) => ({
+        value: key,
+        label: formatter.format(new Date(Number(key.slice(0, 4)), Number(key.slice(5)) - 1)),
+      }))}
+      onChange={onChange}
+    />
+  )
+  if (!split) return monthSelect
+
+  const years = [...new Set(months.map(({ key }) => key.slice(0, 4)))].reverse()
+  function selectYear(nextYear: string) {
+    const available = months.filter(({ key }) => key.startsWith(nextYear))
+    const distance = (key: string) => Math.abs(Number(key.slice(5)) - Number(value.slice(5)))
+    const closest = available.reduce((best, item) => distance(item.key) < distance(best.key) ? item : best)
+    onChange(closest.key)
+  }
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-1">
+      <CalendarSelect
+        label={lang === "ja" ? "表示する年を選択" : "Select year"}
+        value={year}
+        options={years.map((y) => ({ value: y, label: lang === "ja" ? y + "年" : y }))}
+        onChange={selectYear}
+      />
+      {monthSelect}
+    </div>
+  )
 }
 
 function CalendarEventCard({
@@ -183,6 +246,7 @@ export default function CalendarMonth({
   onNext,
   months,
   onSelectMonth,
+  pickerMode = "combined",
   eventActionLabel,
   attendingKeys,
   className = "",
@@ -198,6 +262,7 @@ export default function CalendarMonth({
   onPrev: () => void
   onNext: () => void
   months: CalendarMonthData[]
+  pickerMode?: PickerMode
   onSelectMonth: (monthKey: string) => void
   eventActionLabel?: string
   attendingKeys?: ReadonlySet<string>
@@ -265,24 +330,13 @@ export default function CalendarMonth({
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <div className="relative inline-flex items-center rounded transition-colors hover:bg-coco-accent/10 focus-within:bg-coco-accent/10">
-          <select
-            value={month.key}
-            onChange={(event) => onSelectMonth(event.target.value)}
-            aria-label={lang === "ja" ? "表示する月を選択" : "Select month"}
-            className="cursor-pointer appearance-none bg-transparent py-1 pl-3 pr-8 text-xs font-bold uppercase tracking-widest text-coco-accent outline-none"
-          >
-            {months.map(({ key: monthKey }) => (
-              <option key={monthKey} value={monthKey}>
-                {formatMonthLabel(monthKey, lang)}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-coco-accent"
-            aria-hidden="true"
-          />
-        </div>
+        <CalendarPicker
+          lang={lang}
+          mode={pickerMode}
+          value={month.key}
+          months={months}
+          onChange={onSelectMonth}
+        />
         <button
           onClick={onNext}
           disabled={!hasNext}

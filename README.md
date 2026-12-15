@@ -219,13 +219,12 @@ one entry per activity in `src/data/activity-casts.yaml`:
 
 Use `complete` when the record includes everyone named by the cited roster in
 the activity's scope. Co-performance is calculated from the overlap with Coco's
-timed performances. Use `defaultPerformances: "all"` if the roster generally
+performances. Use `defaultPerformances: "all"` if the roster generally
 applies to all performances and use `members[].performances` for exceptions.
 Ordinary members inherit the default. An empty list overrides it when the
 performer has no linked slot. If the lineup varies substantially, omit the
 default and fill in each known assignment. Use the performance's `id`, or its
-`startAt` if the performance has no ID. Dates without a start time do not count
-as matches. If the activity includes performances without Coco, add her as a
+`startAt` if the performance has no ID. Give date-only shows a stable ID to count them before start times are announced. If the activity includes performances without Coco, add her as a
 member and list her own slots. The local editor has **Performers** and
 **Activity Casts** tabs.
 

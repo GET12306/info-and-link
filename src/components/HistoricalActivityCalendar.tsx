@@ -28,6 +28,7 @@ export default function HistoricalActivityCalendar({
 
   return <CalendarMonth
     month={month}
+    pickerMode="split"
     lang={lang}
     activities={activities}
     onSelectEvent={(activityId, archivePath) => {

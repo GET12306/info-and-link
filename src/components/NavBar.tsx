@@ -55,7 +55,7 @@ export default function NavBar({
   return (
     <>
       <nav className="fixed top-0 w-full z-50 border-b grid-line bg-coco-bg/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <div className="site-container h-20 flex items-center justify-between">
           <Link
             to="/"
             className="font-serif text-2xl tracking-tight hover:opacity-80 transition-opacity"

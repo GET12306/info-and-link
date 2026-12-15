@@ -46,9 +46,7 @@ function AnimatedRoutes({ lang }: { lang: Language }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.4 }}
-            className={`min-h-[60vh] min-w-0 ${
-              isHome ? "home-container" : "mx-auto w-full max-w-7xl px-6 md:px-12"
-            }`}
+            className="site-container min-h-[60vh] min-w-0"
           >
             <div className={isHome || isCatalog ? "w-full" : "max-w-4xl"}>
               <Routes location={location}>

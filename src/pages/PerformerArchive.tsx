@@ -84,8 +84,8 @@ function PerformerDetails({ performerId, lang }: { performerId: string; lang: La
         </div>
         {sharedPerformances.length > 0 && <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-5 text-coco-ink/55">
           {sharedPerformances.map(performance => <li key={castPerformanceKey(performance)}>
-            <time dateTime={new Date(performance.startInstant).toISOString()}>
-              {formatScheduleDateTime(dateTimeForViewer(performance.startInstant))}
+            <time dateTime={performance.allDay ? performance.date : new Date(performance.startInstant).toISOString()}>
+              {formatScheduleDateTime(performance.allDay ? performance.date : dateTimeForViewer(performance.startInstant))}
             </time>
           </li>)}
         </ul>}

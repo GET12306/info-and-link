@@ -2185,3 +2185,20 @@ venues:
         url: "https://mice.osaka-info.jp/venue_search/cool-japan-park-osaka/"
         covers:
           - "address"
+
+  - id: "belluna-dome"
+    name: { ja: "ベルーナドーム", en: "Belluna Dome" }
+    reading: "べるーなどーむ"
+    address:
+      postalCode: "359-1189"
+      region: { ja: "埼玉県", en: "Saitama" }
+      locality: { ja: "所沢市", en: "Tokorozawa" }
+      street: { ja: "上山口2135", en: "2135 Kamiyamaguchi" }
+    capacity:
+      seated: 31552
+      note: { ja: "野球開催時。ライブでは座席配置により異なります。", en: "Baseball configuration. Concert capacity varies by layout." }
+    officialUrl: "https://bellunadome.seibulions.co.jp/"
+    sources:
+      - label: "ベルーナドーム・施設概要"
+        url: "https://bellunadome.seibulions.co.jp/eng.html"
+        covers: ["name", "address", "capacity"]

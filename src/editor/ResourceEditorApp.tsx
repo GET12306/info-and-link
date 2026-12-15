@@ -264,7 +264,7 @@ function CastMembersEditor({ record, onChange, performers, performances = [] }: 
               <button type="button" className="quiet-button" disabled={!selected} onClick={() => assign()}>沿用名单默认</button>
               <button type="button" className="quiet-button" disabled={selected?.length === 0} onClick={() => assign([])}>设为无关联场次</button>
             </div>
-            {performances.length === 0 && <p className="empty-copy">请先保存该活动有开演时间的日程。</p>}
+            {performances.length === 0 && <p className="empty-copy">请先保存带有场次 ID 或开演时间的日程。</p>}
             {performances.map(({ key, title }) => {
               const checked = selected ? selected.includes(key) : all
               return <label key={key}><input type="checkbox" checked={checked} onChange={event => {

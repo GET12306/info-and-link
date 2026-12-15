@@ -2332,3 +2332,35 @@
     - performerId: "uchiyama-yurina"
     - performerId: "tsuchiya-rio"
     - performerId: "sasa-tsubasa"
+
+- activityId: "2027-06-nijigasaki-9th"
+  coverage: "complete"
+  sourceUrl: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"
+  defaultPerformances: "all"
+  members:
+    - performerId: "onishi-aguri"
+      role: { ja: "上原歩夢役", en: "Ayumu Uehara" }
+    - performerId: "sagara-mayu"
+      role: { ja: "中須かすみ役", en: "Kasumi Nakasu" }
+    - performerId: "maeda-kaori"
+      role: { ja: "桜坂しずく役", en: "Shizuku Osaka" }
+    - performerId: "kubota-miyu"
+      role: { ja: "朝香果林役", en: "Karin Asaka" }
+    - performerId: "murakami-natsumi"
+      role: { ja: "宮下 愛役", en: "Ai Miyashita" }
+    - performerId: "kito-akari"
+      role: { ja: "近江彼方役", en: "Kanata Konoe" }
+    - performerId: "hayashi-coco"
+      role: { ja: "優木せつ菜役", en: "Setsuna Yuki" }
+    - performerId: "sashide-maria"
+      role: { ja: "エマ・ヴェルデ役", en: "Emma Verde" }
+    - performerId: "tanaka-chiemi"
+      role: { ja: "天王寺璃奈役", en: "Rina Tennoji" }
+    - performerId: "koizumi-moeka"
+      role: { ja: "三船栞子役", en: "Shioriko Mifune" }
+    - performerId: "uchida-shu"
+      role: { ja: "ミア・テイラー役", en: "Mia Taylor" }
+    - performerId: "homoto-akina"
+      role: { ja: "鐘 嵐珠役", en: "Lanzhu Zhong" }
+    - performerId: "yano-hinaki"
+      role: { ja: "応援出演（高咲 侑役）", en: "Supporting appearance (Yu Takasaki)" }

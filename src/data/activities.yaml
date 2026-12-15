@@ -5746,7 +5746,7 @@
       ja: "・スペシャル特典付き会員：7700円（税込）・会員一般：5500円（税込）・一般：6600円（税込）"
       en: "・Membership with Special Goods: 7,700 yen (tax included) ・General Membership: 5,500 yen (tax included) ・General Admission: 6,600 yen (tax included)"
 - id: "2027-01-score-musical-friends"
-  category: "Live"
+  category: "Musical"
   title:
     ja: "SCORE!! 〜Musical friends〜 2027"
     en: "SCORE!! 〜Musical friends〜 2027"
@@ -5768,30 +5768,46 @@
       id: "show-01"
     - startAt: "2027-01-10T13:00"
       id: "show-02"
-      label: { ja: "昼公演", en: "Matinee" }
+      label:
+        ja: "昼公演"
+        en: "Matinee"
     - startAt: "2027-01-10T18:00"
       id: "show-03"
-      label: { ja: "夜公演", en: "Evening" }
+      label:
+        ja: "夜公演"
+        en: "Evening"
     - startAt: "2027-01-11T13:00"
       id: "show-04"
-      label: { ja: "昼公演", en: "Matinee" }
+      label:
+        ja: "昼公演"
+        en: "Matinee"
     - startAt: "2027-01-11T18:00"
       id: "show-05"
-      label: { ja: "夜公演", en: "Evening" }
+      label:
+        ja: "夜公演"
+        en: "Evening"
     - startAt: "2027-01-13T13:00"
       id: "show-06"
-      label: { ja: "昼公演", en: "Matinee" }
+      label:
+        ja: "昼公演"
+        en: "Matinee"
     - startAt: "2027-01-13T18:00"
       id: "show-07"
-      label: { ja: "夜公演", en: "Evening" }
+      label:
+        ja: "夜公演"
+        en: "Evening"
     - startAt: "2027-01-14T13:00"
       id: "show-08"
     - startAt: "2027-01-15T13:00"
       id: "show-09"
-      label: { ja: "昼公演", en: "Matinee" }
+      label:
+        ja: "昼公演"
+        en: "Matinee"
     - startAt: "2027-01-15T18:00"
       id: "show-10"
-      label: { ja: "夜公演", en: "Evening" }
+      label:
+        ja: "夜公演"
+        en: "Evening"
   ticketInfo:
     link: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/#ticket"
     price:
@@ -5900,3 +5916,22 @@
       endAt: "2026-11-26T09:00"
     - startAt: "2026-11-27T08:50"
       endAt: "2026-11-27T09:00"
+
+- id: "2027-06-nijigasaki-9th"
+  category: "Live"
+  performances:
+    - id: "show-01"
+      occursOn: "2027-06-19"
+      label: { ja: "Day.1", en: "Day 1" }
+    - id: "show-02"
+      occursOn: "2027-06-20"
+      label: { ja: "Day.2", en: "Day 2" }
+  title:
+    ja: "ラブライブ！虹ヶ咲学園スクールアイドル同好会 9th Live! School Idol GPX ～虹の約束～"
+    en: "Love Live! Nijigasaki High School Idol Club 9th Live! School Idol GPX ～Niji no Yakusoku～"
+  venueIds: [ "belluna-dome" ]
+  description: { ja: "優木せつ菜役", en: "As Setsuna Yuki" }
+  link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"
+  editorSources:
+    - label: "9th Live! 官方日程、会场、出演者及应援出演"
+      url: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"

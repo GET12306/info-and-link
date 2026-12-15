@@ -62,7 +62,22 @@ test("the performer query uses show assignments for recurring casts, opening act
   assert.equal(shanghai[0].timeZone, "Asia/Shanghai")
 })
 
-test("different times on the same day and dates without a start time do not count", () => {
+test("Nijigasaki 9th counts both dated shows for the entire roster before times are announced", async () => {
+  const id = "2027-06-nijigasaki-9th"
+  const cast = ACTIVITY_CASTS.find(item => item.activityId === id)
+  const index = indexActivitiesByPerformer(activities, [cast])
+  assert.equal(index.size, 13)
+  for (const [record] of index.values()) {
+    assert.deepEqual(record.sharedPerformances.map(show => show.id), ["show-01", "show-02"])
+  }
+  assert.deepEqual(activityReferences.get(id).castPerformances.map(show => show.key), ["show-01", "show-02"])
+  const { default: Archive } = await server.ssrLoadModule("/src/pages/PerformerArchive.tsx")
+  const html = renderRoute(Archive, "/museum/performers/onishi-aguri?filter=shared", "/museum/performers/:performerId")
+  assert.match(html, /datetime="2027-06-19">2027.06.19<\/time>/i)
+  assert.match(html, /datetime="2027-06-20">2027.06.20<\/time>/i)
+})
+
+test("different times on the same day and dates without a matching show ID do not count", () => {
   const activity = { id: "example", performances: [
     { id: "matinee", startAt: "2025-09-20T13:00" },
     { startAt: "2025-09-20T18:00" },

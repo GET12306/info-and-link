@@ -95,7 +95,7 @@ export interface Performer {
 export interface ActivityCastMember {
   performerId: string;
   role?: ArchiveText;
-  /** Timed performance IDs or startAt values. An empty list overrides the roster default. */
+  /** Performance IDs or startAt values. An empty list overrides the roster default. */
   performances?: string[];
 }
 
