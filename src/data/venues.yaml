@@ -2202,3 +2202,24 @@ venues:
       - label: "ベルーナドーム・施設概要"
         url: "https://bellunadome.seibulions.co.jp/eng.html"
         covers: ["name", "address", "capacity"]
+
+  - id: "marunouchi-piccadilly"
+    name: { ja: "丸の内ピカデリー", en: "Marunouchi Piccadilly" }
+    reading: "まるのうちぴかでりー"
+    address:
+      region: { ja: "東京都", en: "Tokyo" }
+      locality: { ja: "千代田区", en: "Chiyoda" }
+      street: { ja: "有楽町2-5-1 有楽町マリオン", en: "Yurakucho Marion, 2-5-1 Yurakucho" }
+    transport:
+      - type: "train"
+        station: { ja: "JR有楽町駅", en: "JR Yurakucho Station" }
+        exit: { ja: "銀座口", en: "Ginza Exit" }
+        walkingMinutes: 1
+      - type: "subway"
+        station: { ja: "東京メトロ銀座駅", en: "Tokyo Metro Ginza Station" }
+        walkingMinutes: 1
+    officialUrl: "https://www.smt-cinema.com/site/marunouchi/"
+    sources:
+      - label: "丸の内ピカデリー・アクセス"
+        url: "https://www.smt-cinema.com/site/marunouchi/access.html"
+        covers: ["name", "address", "transport"]

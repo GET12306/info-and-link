@@ -5935,3 +5935,53 @@
   editorSources:
     - label: "9th Live! 官方日程、会场、出演者及应援出演"
       url: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"
+
+- id: "2027-02-movie-final-stage-greeting"
+  category: "Event"
+  title:
+    ja: "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章』公開記念舞台挨拶"
+    en: "Love Live! Nijigasaki High School Idol Club Final Chapter Part 3 Release Celebration Stage Greetings"
+  venueIds: ["marunouchi-piccadilly"]
+  description: { ja: "優木せつ菜役", en: "As Setsuna Yuki" }
+  durationMinutes: 129
+  performances:
+    - id: "show-01"
+      startAt: "2027-02-07T11:00"
+      label: { ja: "第1回・上映後舞台挨拶", en: "Screening 1 with post-film stage greeting" }
+      milestones:
+        - { kind: "doors", at: "10:30" }
+    - id: "show-02"
+      startAt: "2027-02-07T14:15"
+      label: { ja: "第2回・上映後舞台挨拶", en: "Screening 2 with post-film stage greeting" }
+      milestones:
+        - { kind: "doors", at: "13:45" }
+  link: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
+  editorSources:
+    - label: "映画公式・両回とも上映79分＋舞台挨拶50分予定、登壇者、販売期間、全国同時生中継"
+      url: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
+    - label: "チケットぴあ・公演概要と販売区分"
+      url: "https://t.pia.jp/pia/event/event.do?eventCd=2692073"
+    - label: "プレリザーブ・各回の開場時刻、登壇者、当落発表"
+      url: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=01970"
+  ticketInfo:
+    link: "https://t.pia.jp/pia/event/event.do?eventCd=2692073"
+    price: { ja: "全席指定 4,200円（税込・手数料別）", en: "Reserved seating ¥4,200 (tax included, fees extra)" }
+    entries:
+      - type: { ja: "チケットぴあ先行抽選（プレリザーブ）", en: "Ticket Pia advance lottery" }
+        startAt: "2026-12-16T11:00"
+        endAt: "2027-01-07T23:59"
+        link: "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=01970"
+        description:
+          ja: "1人2枚まで。当落発表は1月8日18:00頃から順次、入金期間は1月8日18:00～1月14日23:59（日本時間）。"
+          en: "Up to 2 tickets per person. Results from around 18:00 on Jan 8. Payment from Jan 8 at 18:00 to Jan 14 at 23:59 JST."
+      - type: { ja: "チケットぴあ一般販売（先着）", en: "Ticket Pia general sale (first come, first served)" }
+        startAt: "2027-01-16T10:00"
+        endAt: "2027-02-06T16:00"
+        description: { ja: "1申込み2枚まで。予定枚数に達し次第終了。", en: "Up to 2 tickets per order, while supplies last." }
+      - type: { ja: "全国同時生中継ライブビューイング", en: "Nationwide cinema live viewing" }
+        startAt: "2027-02-02T00:00"
+        price: { ja: "一律 2,500円（税込）", en: "¥2,500 (tax included)" }
+        link: "https://eigakan.org/theaterpage/schedule.php?t=nijigakumovie3"
+        description:
+          ja: "両回の舞台挨拶を生中継。実施劇場は1月21日頃発表予定。各劇場で順次販売。ムビチケ・前売券は利用不可。"
+          en: "Both stage greetings will be broadcast live. Participating cinemas are due to be announced around Jan 21. Sales start separately at each cinema. Advance movie tickets, including MoviTicke, are not accepted."
