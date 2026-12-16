@@ -5944,9 +5944,7 @@
   description:
     ja: "結衣役"
     en: "As Yui"
-  venueNote:
-    ja: "三越劇場"
-    en: "Mitsukoshi Theater"
+  venueIds: ["mitsukoshi-theater"]
   performances:
     - startAt: "2027-02-22T13:00"
       id: "show-01"

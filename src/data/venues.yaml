@@ -2223,3 +2223,28 @@ venues:
       - label: "丸の内ピカデリー・アクセス"
         url: "https://www.smt-cinema.com/site/marunouchi/access.html"
         covers: ["name", "address", "transport"]
+
+  - id: "mitsukoshi-theater"
+    name: { ja: "三越劇場", en: "Mitsukoshi Theater" }
+    reading: "みつこしげきじょう"
+    address:
+      postalCode: "103-8001"
+      region: { ja: "東京都", en: "Tokyo" }
+      locality: { ja: "中央区", en: "Chuo City" }
+      street: { ja: "日本橋室町1-4-1 日本橋三越本店 本館6階", en: "6F, Main Building, Nihombashi Mitsukoshi Main Store, 1-4-1 Nihonbashi Muromachi" }
+    capacity:
+      seated: 514
+      note: { ja: "1階402席、2階112席", en: "402 seats on the first level and 112 on the second" }
+    transport:
+      - type: "subway"
+        station: { ja: "三越前駅", en: "Mitsukoshimae Station" }
+        line: { ja: "東京メトロ銀座線・半蔵門線", en: "Tokyo Metro Ginza and Hanzomon lines" }
+        walkingMinutes: 1
+      - type: "train"
+        station: { ja: "JR新日本橋駅", en: "JR Shin-Nihombashi Station" }
+        walkingMinutes: 7
+    officialUrl: "https://mitsukoshi.mistore.jp/bunka/theater/"
+    sources:
+      - { label: "三越劇場・劇場について・座席表", url: "https://mitsukoshi.mistore.jp/bunka/theater/about.html", covers: ["name", "capacity"] }
+      - { label: "三越劇場・案内図", url: "https://mitsukoshi.mistore.jp/bunka/theater/map.html", covers: ["address"] }
+      - { label: "日本橋三越本店・アクセス", url: "https://www.mistore.jp/store/nihombashi/access.html", covers: ["address", "transport"] }
