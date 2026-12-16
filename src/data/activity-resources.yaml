@@ -288,6 +288,16 @@
       label:
         ja: "劇場でお会いしましょう"
         en: "Let's meet at the theater."
+    - url: "https://x.com/cocohayashi515/status/2133194922572599552"
+      date: "2026-12-16"
+      label:
+        ja: "初日ありがとうございました"
+        en: "Thank you for the first day."
+    - url: "https://x.com/cocohayashi515/status/2132842937189060885"
+      date: "2026-12-15"
+      label:
+        ja: "いよいよ明日"
+        en: "It's finally tomorrow"
 - activityId: "2026-skip-and-loafer-musical"
   kind: "post"
   platform: "x"
@@ -1650,6 +1660,24 @@
       label:
         ja: "皆口裕子"
         en: "Yuko Minaguchi "
+    - url: "https://x.com/koyamamomoyo/status/2132831433115029519"
+      date: "2026-12-15"
+      label:
+        ja: "小山百代"
+        en: "Momoyo Koyama"
+    - url: "https://x.com/risa_tsumugi/status/2133196687044993085"
+      date: "2026-12-16"
+      label:
+        ja: "紡木吏佐"
+        en: "Risa Tsumugi"
+    - url: "https://x.com/minaguchiyuko/status/2133184861695303969"
+      date: "2026-12-16"
+      label:
+        ja: "皆口裕子"
+        en: "Yuko Minaguchi "
+    - url: "https://x.com/koyamamomoyo/status/2132864504094703815"
+      date: "2026-12-16"
+      label: "𝑩𝑰𝑮 𝑳𝑶𝑽𝑬と𝑩𝑰𝑮 𝑳𝑶𝑽𝑬。"
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"
@@ -1851,3 +1879,36 @@
     - url: "https://x.com/LoveLive_staff/status/1867925497503703255"
       date: "2024-12-14"
       label: "Day1"
+- activityId: "2026-koto-aru-ravel"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "事務所ポスト"
+    en: "Agency Posts"
+  links:
+    - url: "https://x.com/LIBERTE__2024/status/2133191598838251896"
+      date: "2026-12-16"
+      label:
+        ja: "初日をむかえました"
+        en: "The first day has arrived."
+- activityId: "2026-12-maison-de-coco-1st-anniversary-event"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "公式ポスト"
+    en: "Official Posts"
+  links:
+    - url: "https://x.com/PodcastsMs_jp/status/2133124984755347802"
+      date: "2026-12-16"
+- activityId: "2027-06-nijigasaki-9th"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "ココポスト"
+    en: "Coco's Posts"
+  links:
+    - url: "https://x.com/cocohayashi515/status/2132843609615651067"
+      date: "2026-12-15"
+      label:
+        ja: "必ず、会いましょう"
+        en: "Let's definitely meet up."

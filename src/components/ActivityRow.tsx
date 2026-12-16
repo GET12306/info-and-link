@@ -52,8 +52,8 @@ export default function ActivityRow({
         {localSchedule ?? activity.scheduleLabel}
         {activity.recurrence && activity.program?.appearanceNote?.[lang] && <span className="mt-1 block text-xs text-coco-ink/50">{activity.program.appearanceNote[lang]}</span>}
       </div>
-      <div className="flex flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-start">
-        <div className="min-w-0 flex-1">
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] items-start sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
           {categoryLabel && (
             <div className="mb-1 text-[10px] uppercase tracking-widest text-coco-ink/40">
               {categoryLabel}
@@ -80,6 +80,8 @@ export default function ActivityRow({
               </div>
             )}
           </div>
+        </div>
+        <div className="col-span-full min-w-0">
           {hasEpisodeArchive(activity) ? activity.program?.showSchedule !== false && <ProgramEpisodes activity={activity} lang={lang} scope="all" showResources={false} /> : !activity.recurrence && (scheduleContent ?? <ActivityPerformanceDetails
               performances={activity.performances}
               durationMinutes={activity.durationMinutes}
@@ -95,7 +97,7 @@ export default function ActivityRow({
           <Link
             to={ticketAction.to}
             state={ticketAction.state}
-            className="inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-coco-accent transition-opacity hover:opacity-70"
+            className="mt-4 inline-flex justify-self-start sm:col-start-2 sm:row-start-1 sm:ml-4 sm:mt-0 items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-coco-accent transition-opacity hover:opacity-70"
           >
             <Tickets className="h-3.5 w-3.5" aria-hidden="true" />
             {ticketAction.label}
