@@ -5,6 +5,32 @@ import type { ActivityReference } from "./resourceEditorSchema"
 export interface ResourceValidationIssue {
   path: string
   message: string
+  duplicate?: { index: number; field: string }
+}
+
+export function resourceUrls(entry: Record<string, unknown>) {
+  const result: { url: string; field: string }[] = []
+  function add(value: unknown, field: string) {
+    if (isNonempty(value)) result.push({ url: value.trim(), field })
+  }
+  function collect(record: Record<string, unknown>, prefix: string) {
+    add(record.url, prefix + "url")
+    add(record.link, prefix + "link")
+    for (const key of ["links", "relatedLinks"]) {
+      const items = record[key]
+      if (!Array.isArray(items)) continue
+      items.forEach((item, index) => {
+        const field = `${prefix}${key}[${index}]`
+        if (isRecord(item)) add(item.url, field + ".url")
+        else add(item, field)
+      })
+    }
+  }
+  collect(entry, "")
+  if (Array.isArray(entry.relatedResources)) entry.relatedResources.forEach((item, index) => {
+    if (isRecord(item)) collect(item, `relatedResources[${index}].`)
+  })
+  return result
 }
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -44,15 +70,7 @@ function validateField(value: unknown, field: EditorField, path: string, issues:
   if (field.kind === "array") {
     if (!Array.isArray(value)) { issues.push({ path, message: "必须是列表" }); return }
     if (field.required && value.length === 0) issues.push({ path, message: "至少需要一项" })
-    const urls = new Set<string>()
     value.forEach((item, index) => {
-      if (field.item?.kind === "resourceLink") {
-        const url = typeof item === "string" ? item : isRecord(item) ? item.url : undefined
-        if (isNonempty(url)) {
-          if (urls.has(url)) issues.push({ path: `${path}[${index}]`, message: "同一组中的链接不能重复" })
-          urls.add(url)
-        }
-      }
       if (field.item) validateField(item, field.item, `${path}[${index}]`, issues)
     })
     return
@@ -120,10 +138,19 @@ export function validateResourceDocument(
   if (!Array.isArray(value)) return [{ path: key, message: "顶层必须是列表" }]
   const schema = RESOURCE_EDITOR_DOCUMENTS[key]
   const uniqueIds = new Set<string>()
+  const checkLinks = schema.fields.some(field => field.key === "links" || field.key === "relatedResources")
+  const byUrl = new Map<string, { index: number; field: string }[]>()
 
   value.forEach((entry, index) => {
     const path = `${key}[${index}]`
     if (!isRecord(entry)) { issues.push({ path, message: "每项必须是对象" }); return }
+    if (checkLinks) {
+      for (const { url, field } of resourceUrls(entry)) {
+        const matches = byUrl.get(url)
+        if (matches) matches.push({ index, field })
+        else byUrl.set(url, [{ index, field }])
+      }
+    }
     for (const field of schema.fields) {
       validateField(field.kind === "resourceTarget" ? entry : entry[field.key], field,
         field.kind === "resourceTarget" ? path : `${path}.${field.key}`, issues)
@@ -202,5 +229,16 @@ export function validateResourceDocument(
       })
     }
   })
+  for (const matches of byUrl.values()) {
+    if (matches.length < 2) continue
+    matches.forEach(({ index, field }, i) => {
+      const duplicate = matches[(i + 1) % matches.length]
+      issues.push({
+        path: `${key}[${index}].${field}`,
+        message: `资料链接不能重复，已出现 ${matches.length} 次（另一处：${key}[${duplicate.index}].${duplicate.field}）`,
+        duplicate,
+      })
+    })
+  }
   return issues
 }

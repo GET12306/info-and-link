@@ -234,7 +234,7 @@ export function activityEditorPlugin(enabled: boolean): Plugin {
               const profileIds = profileKey
                 ? recordIds(await readProfiles(dataDirectory, profileKey))
                 : undefined
-              const issues = isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references, profileIds)
+              const issues = [...(isVenue ? validateVenues(entries) : validateResourceDocument(documentKey!, entries, activityIds, references, profileIds))]
               if (documentKey === "performers" || documentKey === "staff") {
                 const roster = documentKey === "staff" ? "activity-staff" : "activity-casts"
                 issues.push(...validateResourceDocument(roster, await readRosterRecords(dataDirectory, roster), undefined, undefined, recordIds(entries)))

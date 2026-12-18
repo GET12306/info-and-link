@@ -298,6 +298,11 @@
       label:
         ja: "いよいよ明日"
         en: "It's finally tomorrow"
+    - url: "https://x.com/cocohayashi515/status/2133905761923367252"
+      date: "2026-12-18"
+      label:
+        ja: "3日目もありがとうございました"
+        en: "Thank you for Day 3."
 - activityId: "2026-skip-and-loafer-musical"
   kind: "post"
   platform: "x"
@@ -350,6 +355,8 @@
       date: "2026-12-11"
     - url: "https://x.com/PodcastsMs_jp/status/2131388712454181015"
       date: "2026-12-11"
+    - url: "https://x.com/cocohayashi515/status/2133906321514918140"
+      date: "2026-12-18"
 - activityId: "2026-liberte-first-act"
   kind: "photo"
   platform: "x"
@@ -1659,7 +1666,7 @@
       date: "2026-12-01"
       label:
         ja: "皆口裕子"
-        en: "Yuko Minaguchi "
+        en: "Yuko Minaguchi"
     - url: "https://x.com/koyamamomoyo/status/2132831433115029519"
       date: "2026-12-15"
       label:
@@ -1678,6 +1685,31 @@
     - url: "https://x.com/koyamamomoyo/status/2132864504094703815"
       date: "2026-12-16"
       label: "𝑩𝑰𝑮 𝑳𝑶𝑽𝑬と𝑩𝑰𝑮 𝑳𝑶𝑽𝑬。"
+    - url: "https://x.com/kosei49/status/2132815095130722506"
+      date: "2026-12-15"
+      label:
+        ja: "真辺幸星"
+        en: "Kosei Manabe"
+    - url: "https://x.com/ishii_haruna/status/2133534375824515319"
+      date: "2026-12-17"
+      label:
+        ja: "石井陽菜"
+        en: "Haruna Ishii"
+    - url: "https://x.com/risa_tsumugi/status/2133547835442532440"
+      date: "2026-12-17"
+      label:
+        ja: "紡木吏佐"
+        en: "Risa Tsumugi"
+    - url: "https://x.com/minaguchiyuko/status/2133935956625383716"
+      date: "2026-12-18"
+      label:
+        ja: "皆口裕子"
+        en: "Yuko Minaguchi "
+    - url: "https://x.com/minaguchiyuko/status/2130132629945196894"
+      date: "2026-12-08"
+      label:
+        ja: "皆口裕子"
+        en: "Yuko Minaguchi"
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"

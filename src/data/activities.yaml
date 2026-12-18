@@ -462,7 +462,7 @@
     - startAt: "2026-12-17T14:00"
       id: "show-02"
       label:
-        ja: "昼公演"
+        ja: "マチネ"
         en: "Matinee"
       description:
         ja: "終演後トーク：紡木吏佐・小山百代・林鼓子"
@@ -477,7 +477,7 @@
     - startAt: "2026-12-17T19:00"
       id: "show-03"
       label:
-        ja: "夜公演"
+        ja: "ソワレ"
         en: "Evening"
       description:
         ja: "終演後トーク：松井健太・塚本凌生・木村優良"
@@ -504,7 +504,7 @@
     - startAt: "2026-12-19T13:00"
       id: "show-05"
       label:
-        ja: "昼公演"
+        ja: "マチネ"
         en: "Matinee"
       milestones:
         - kind: "other"
@@ -516,7 +516,7 @@
     - startAt: "2026-12-19T17:00"
       id: "show-06"
       label:
-        ja: "夜公演"
+        ja: "ソワレ"
         en: "Evening"
       description:
         ja: "終演後トーク：紡木吏佐・小山百代・林鼓子・塚本凌生"
@@ -531,7 +531,7 @@
     - startAt: "2026-12-20T12:00"
       id: "show-07"
       label:
-        ja: "昼公演"
+        ja: "マチネ"
         en: "Matinee"
       milestones:
         - kind: "other"
@@ -543,7 +543,7 @@
     - startAt: "2026-12-20T16:00"
       id: "show-08"
       label:
-        ja: "夜公演"
+        ja: "ソワレ"
         en: "Evening"
       milestones:
         - kind: "other"

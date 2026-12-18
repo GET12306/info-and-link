@@ -84,6 +84,32 @@ test("partial translations reject non-text values in either supplied language", 
   }
 })
 
+test("activity links match across collections regardless of titles, labels, dates and order", () => {
+  const url = "https://example.com/Post?id=1"
+  const entries = ["Official", "Cast", "Agency"].map((title, i) => ({
+    activityId: "concert", title: { ja: title, en: title }, kind: "post", platform: "x",
+    links: [{ url: i ? url : ` ${url} `, date: `2026-11-0${i + 1}`, label: title }],
+  }))
+  const check = () => validateResourceDocument("activity-resources", entries).filter(issue => issue.duplicate)
+  assert.deepEqual(check().map(issue => issue.duplicate.index), [1, 2, 0])
+  entries[1].links[0].url = url + "2"
+  entries[2].links[0].url = url.toLowerCase()
+  assert.deepEqual(check(), [])
+  entries[0].links.push({ url, date: "2026-11-04" })
+  assert.deepEqual(check().map(issue => issue.duplicate.field), ["links[1].url", "links[0].url"])
+})
+
+test("single URLs, nested links and primary post URLs share duplicate detection", () => {
+  const url = "https://example.com/photo"
+  const resource = { kind: "photo", platform: "x", title: "Group" }
+  const relatedResources = [{ ...resource, url }, { ...resource, links: [url, ""] }]
+  const issues = validateResourceDocument("magazines", [{ title: "Photos", relatedResources }])
+  assert.deepEqual(issues.filter(issue => issue.duplicate).map(issue => issue.duplicate.field),
+    ["relatedResources[1].links[0]", "relatedResources[0].url"])
+  assert.equal(validateResourceDocument("daily-posts", [{ url, links: [{ url }, "", ""] }])
+    .filter(issue => issue.duplicate).length, 2)
+})
+
 test("duplicate URLs are rejected within a resource group, including mixed link forms", () => {
   const entry = { title: "Photos", relatedResources: [{ kind: "photo", platform: "x", title: "Group", links: [
     "https://example.com/photo", { url: "https://example.com/photo", date: "2026-09-11" },

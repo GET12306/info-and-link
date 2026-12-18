@@ -10,7 +10,7 @@ import {
   type EditorField,
   type ResourceDocumentKey,
 } from "./resourceEditorSchema"
-import { validateResourceDocument } from "./resourceValidation"
+import { resourceUrls, validateResourceDocument } from "./resourceValidation"
 import { useEditorAutoRefresh, useUnsavedChanges } from "./useEditorAutoRefresh"
 import { ACTIVITY_CATEGORY_ORDER } from "../config/activityCategories"
 import { activityDateLabel, activitySearchText, compareEditorActivities, groupActivityResourceEntries } from "./activityNavigation"
@@ -127,7 +127,7 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
         </span>
       </div>
       {many ? <FieldEditor field={{ key: "links", kind: "array", required: true, item: { key: "links[]", kind: "resourceLink" } }} path={path} record={record} onChange={onChange} />
-        : <label className="form-field"><span>{path ? `${path}.` : ""}url <em className="required">required</em></span><input type="url" value={typeof record.url === "string" ? record.url : ""} onChange={event => onChange({ ...record, url: event.target.value })} /></label>}
+        : <label className="form-field"><span>{path ? `${path}.` : ""}url <em className="required">required</em></span><input data-url-field={path + ".url"} type="url" value={typeof record.url === "string" ? record.url : ""} onChange={event => onChange({ ...record, url: event.target.value })} /></label>}
     </div>
   }
 
@@ -200,7 +200,7 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
         </small>}
       </>
       : field.multiline ? <textarea rows={3} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />
-        : <input list={field.key === "staffId" ? "staff-ids" : undefined} type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
+        : <input data-url-field={field.kind === "url" ? name : undefined} list={field.key === "staffId" ? "staff-ids" : undefined} type={field.kind === "url" ? "url" : "text"} placeholder={field.placeholder} value={typeof value === "string" ? value : ""} onChange={event => change(event.target.value)} />}
   </label>
 }
 
@@ -299,7 +299,7 @@ function ResourceLinkEditor({ value, path, onChange }: { value: unknown; path: s
       <button type="button" className={objectMode ? "selected" : ""} onClick={() => onChange(details)}>URL + details</button>
     </div>
     {objectMode ? <div className="resource-fields">{RESOURCE_LINK_FIELDS.map(field => <FieldEditor key={field.key} field={field} path={path} record={details} onChange={onChange} />)}</div>
-      : <label className="form-field"><span>{path} <em className="required">required</em></span><input type="url" value={typeof value === "string" ? value : ""} onChange={event => onChange(event.target.value)} /></label>}
+      : <label className="form-field"><span>{path} <em className="required">required</em></span><input data-url-field={path} type="url" value={typeof value === "string" ? value : ""} onChange={event => onChange(event.target.value)} /></label>}
   </div>
 }
 
@@ -345,6 +345,14 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     hasRoster ? profileIds : undefined,
   ), [documentKey, entries, hasActivityReference, hasRoster, activityIds, referencesById, profileIds])
   const selectedIssues = issues.filter(issue => issue.path === `${documentKey}[${selectedIndex}]` || issue.path.startsWith(`${documentKey}[${selectedIndex}].`))
+  function locateUrl(index: number, field: string) {
+    setSelectedIndex(index)
+    requestAnimationFrame(() => {
+      const input = contentRef.current?.querySelector<HTMLInputElement>(`[data-url-field="${field}"]`)
+      input?.scrollIntoView({ block: "center" })
+      input?.focus({ preventScroll: true })
+    })
+  }
   const isActivityResource = documentKey === "activity-resources"
   const visibleEntries = entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => {
     const activity = referencesById.get(String(entry.activityId ?? ""))
@@ -356,7 +364,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
       ]) : []
     return (!hasActivityReference || !category || activity?.category === category) &&
     [localizedSearchText(entry.title ?? entry.name), ...(Array.isArray(entry.aliases) ? entry.aliases : []), ...linkLabels, String(entry.id ?? ""), String(entry.activityId ?? ""), String(entry.performance ?? ""), activitySearchText(activity),
-      String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry), ...staffTerms]
+      String(entry.kind ?? ""), String(entry.platform ?? ""), String(entry.date ?? entry.publicationDate ?? ""), ...resourceLinkDates(entry), ...staffTerms, ...resourceUrls(entry).map(link => link.url)]
       .join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   })
   const activityGroups = isActivityResource ? groupActivityResourceEntries(visibleEntries, referencesById) : []
@@ -472,7 +480,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     <div className="status-bar"><span className={dirty ? "dirty" : "saved"}>{dirty ? "有未保存修改" : "内容已同步"}</span><span className={issues.length ? "errors" : "valid"}>{issues.length ? `${issues.length} 个错误` : "校验通过"}</span><strong>src/data/{schema.filename}</strong></div>
     <main className="editor-layout"><aside className="activity-sidebar">
       <div className="sidebar-tools">
-        <label className="search-field"><Search /><input aria-label="搜索资源" value={query} placeholder={documentKey === "activity-staff" ? "搜索活动、人员、机构或职务" : isActivityResource ? "搜索活动名称、资源、日期或 ID" : "搜索标题、ID 或日期"} onChange={event => setQuery(event.target.value)} /></label>
+        <label className="search-field"><Search /><input aria-label="搜索资源" value={query} placeholder={documentKey === "activity-staff" ? "搜索活动、人员、机构或职务" : isActivityResource ? "搜索活动、资源、日期、ID 或 URL" : "搜索标题、ID 或日期"} onChange={event => setQuery(event.target.value)} /></label>
         {hasActivityReference && (
           <span className="select-wrap"><select aria-label="活动类别" value={category} onChange={event => setCategory(event.target.value)}>
             <option value="">全部活动类别</option>
@@ -561,7 +569,22 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     </section></main>
     {(message || selectedIssues.length > 0) && <aside className="notification-stack" aria-live="polite" aria-label="编辑器通知">
       {message && <div className="message-toast">{message}</div>}
-      {selectedIssues.length > 0 && <div className="issue-panel"><div className="issue-panel-heading"><AlertCircle /><strong>当前条目有 {selectedIssues.length} 条校验提示</strong></div><div className="issue-list">{selectedIssues.map((issue, index) => <div className="error" key={`${issue.path}-${index}`}><AlertCircle /><span><strong>{issue.path.replace(`${documentKey}[${selectedIndex}].`, "")}</strong>{issue.message}</span></div>)}</div></div>}
+      {selectedIssues.length > 0 && <div className="issue-panel">
+        <div className="issue-panel-heading"><AlertCircle /><strong>当前条目有 {selectedIssues.length} 条校验提示</strong></div>
+        <div className="issue-list">{selectedIssues.map((issue, index) => {
+          const field = issue.path.replace(`${documentKey}[${selectedIndex}].`, "")
+          const other = issue.duplicate
+          return <div className="error" key={`${issue.path}-${index}`}><AlertCircle /><span>
+            <strong>{field}</strong>{issue.message}
+            {other && <div className="duplicate-actions">
+              <button type="button" onClick={() => locateUrl(selectedIndex, field)}>定位此处</button>
+              <button type="button" onClick={() => locateUrl(other.index, other.field)}>
+                查看另一处{other.index !== selectedIndex && ` · ${localizedLabel(entries[other.index]?.title)}`}
+              </button>
+            </div>}
+          </span></div>
+        })}</div>
+      </div>}
     </aside>}
   </div>
 }
