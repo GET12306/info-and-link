@@ -1710,6 +1710,11 @@
       label:
         ja: "皆口裕子"
         en: "Yuko Minaguchi"
+    - url: "https://x.com/koyamamomoyo/status/2134280727579779454"
+      date: "2026-12-19"
+      label:
+        ja: "もえぴが来ました"
+        en: "Moepi is here."
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"
