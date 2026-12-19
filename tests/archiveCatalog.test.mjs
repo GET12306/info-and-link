@@ -10,7 +10,7 @@ const { MemoryRouter } = await server.ssrLoadModule("react-router-dom")
 const { default: Entry } = await server.ssrLoadModule("/src/components/ArchivedActivityEntry.tsx")
 const base = { id: "test", title: {ja:"公演",en:"Show"}, category:"Live",scheduleLabel:"2025.01.01",link:"https://example.com/show" }
 const render = activity => renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Entry,{activity,lang:"en"})))
-test("activity cast and resource buttons share a toolbar while the museum keeps compact disclosures", async () => {
+test("active rows link to detailed cast and sources while retaining quick resources", async () => {
   const { default: ActivityRow } = await server.ssrLoadModule("/src/components/ActivityRow.tsx")
   const activity = {
     ...base,
@@ -18,12 +18,18 @@ test("activity cast and resource buttons share a toolbar while the museum keeps 
     sources: [{ label: "Event record", url: "https://example.com/record" }],
   }
   const renderRow = activity => renderToStaticMarkup(createElement(MemoryRouter, null,
-    createElement(ActivityRow, { activity, lang: "en" })))
+    createElement(ActivityRow, { activity, lang: "en", now: "2026-12-17T10:00" })))
+  const { ActivityOverview } = await server.ssrLoadModule("/src/pages/ActivityDetails.tsx")
+  const detail = renderToStaticMarkup(createElement(MemoryRouter, null,
+    createElement(ActivityOverview, { activity, lang: "en", now: "2026-12-17T10:00" })))
+  assert.match(detail, /href="\/museum\/performers\//)
   const appearance = renderRow(activity)
+  assert.ok(appearance.includes('href="/activities/' + activity.id + '"'))
+  assert.ok(appearance.includes(base.link))
   const archive = render(activity)
 
   const buttons = [...appearance.matchAll(/<button[^>]*aria-label="(Cast|Related resources)"[^>]*>/g)]
-  assert.deepEqual(buttons.map(match => match[1]), ["Cast", "Related resources"])
+  assert.deepEqual(buttons.map(match => match[1]), ["Related resources"])
   for (const [button] of buttons) {
     assert.match(button, /rounded-full border grid-line/)
     const panelId = button.match(/aria-controls="([^"]+)"/)[1]
@@ -32,7 +38,7 @@ test("activity cast and resource buttons share a toolbar while the museum keeps 
   assert.doesNotMatch(renderRow(base), /aria-label="Cast"/)
   assert.doesNotMatch(archive, /aria-label="Cast"/)
   assert.match(archive, /<summary[^>]*>Cast \(\d+\)<\/summary>/)
-  assert.match(appearance, />Sources<\/summary>/)
+  assert.match(detail, />Sources<\/summary>/)
   assert.match(archive, />Sources<\/summary>/)
 })
 

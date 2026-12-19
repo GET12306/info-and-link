@@ -13,6 +13,7 @@ export function createPageLoader<T>(load: () => Promise<T>) {
 export const pageLoaders = {
   home: createPageLoader(() => import("../pages/Home")),
   profile: createPageLoader(() => import("../pages/Profile")),
+  activityDetails: createPageLoader(() => import("../pages/ActivityDetails")),
   activities: createPageLoader(() => import("../pages/Activities")),
   tickets: createPageLoader(() => import("../pages/TicketInfo")),
   museum: createPageLoader(() => import("../pages/Museum")),
@@ -48,7 +49,8 @@ const routes: Record<string, () => Promise<unknown>> = {
 }
 
 export function preloadPage(pathname: string) {
-  const load = pathname.startsWith("/venues/") ? pageLoaders.venueDetails
+  const load = pathname.startsWith("/activities/") ? pageLoaders.activityDetails
+    : pathname.startsWith("/venues/") ? pageLoaders.venueDetails
     : pathname.startsWith("/museum/performers/") ? pageLoaders.performerArchive
     : pathname.startsWith("/museum/staff/") ? pageLoaders.staffDetails
     : pathname.startsWith("/museum/programs/") ? pageLoaders.programDetails : routes[pathname]

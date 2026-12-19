@@ -9,6 +9,14 @@ export default function ActivityStaffDisclosure({ activityId, lang }: { activity
   const credits = STAFF_BY_ACTIVITY.get(activityId)
   if (!credits?.length) return null
   return <CatalogDisclosure label={TRANSLATIONS[lang].staff_count.replace("{count}", String(credits.length))}>
+    <ActivityStaffList activityId={activityId} lang={lang} />
+  </CatalogDisclosure>
+}
+
+export function ActivityStaffList({ activityId, lang }: { activityId: string; lang: Language }) {
+  const credits = STAFF_BY_ACTIVITY.get(activityId)
+  if (!credits?.length) return null
+  return (
     <dl className="grid grid-cols-[fit-content(40%)_minmax(0,1fr)] gap-x-3 gap-y-2 break-words text-sm leading-5">
       {credits.map(credit => {
         const profile = STAFF_BY_ID.get(credit.staffId)
@@ -24,5 +32,5 @@ export default function ActivityStaffDisclosure({ activityId, lang }: { activity
         </div>
       })}
     </dl>
-  </CatalogDisclosure>
+  )
 }

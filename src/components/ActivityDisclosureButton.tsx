@@ -10,7 +10,7 @@ export default function ActivityDisclosureButton({ label, shortLabel = label, ic
   panelId: string
   onClick: () => void
 }) {
-  return <button type="button" aria-expanded={open} aria-controls={panelId} aria-label={label} onClick={onClick} className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-coco-ink/50 transition-colors hover:border-coco-accent hover:text-coco-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent">
+  return <button type="button" aria-expanded={open} aria-controls={panelId} aria-label={label} onClick={onClick} className="inline-flex min-h-11 aria-expanded:bg-coco-ink/5 shrink-0 cursor-pointer items-center gap-2 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-coco-ink/50 transition-colors hover:border-coco-accent hover:text-coco-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent">
     {icon}
     <span className="sm:hidden">{shortLabel}</span>
     <span className="hidden sm:inline">{label}</span>

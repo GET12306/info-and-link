@@ -1,5 +1,5 @@
 import { Bookmark, CalendarPlus, Check, SlidersHorizontal } from "lucide-react"
-import { useId, useState } from "react"
+import { type ReactNode, useId, useState } from "react"
 import { TRANSLATIONS } from "../i18n"
 import type { Activity, Language } from "../types"
 import {
@@ -18,7 +18,9 @@ import { getAttendanceKey } from "../utils/attendance"
 import { toggleAttendance, useAttendance } from "../hooks/useAttendance"
 import { instantFromSourceKey, sourceTimeZone } from "../utils/timeZone"
 
-export default function AddToCalendar({ activity, lang, now }: {
+export default function AddToCalendar({ activity, lang, now, extraAction, extraPanel }: {
+  extraAction?: ReactNode
+  extraPanel?: ReactNode
   activity: Activity
   lang: Language
   now: string
@@ -34,7 +36,7 @@ export default function AddToCalendar({ activity, lang, now }: {
   const availableEventKinds = getAvailableCalendarEventKinds(occurrences)
   const displayOccurrences = getActivityOccurrences(activity)
   const availableKeys = new Set(occurrences.map(getCalendarOccurrenceKey))
-  const toolbarButtonClass = "inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-coco-accent transition-colors hover:bg-coco-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent disabled:opacity-50"
+  const toolbarButtonClass = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border grid-line px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide transition-colors hover:bg-coco-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coco-accent disabled:opacity-50"
   const rowActionClass = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs font-medium leading-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:opacity-50"
   const eventKindLabels: Record<CalendarEventKind, string> = {
     performance: activity.category === "Program" ? t.milestone_update : t.milestone_start,
@@ -51,13 +53,15 @@ export default function AddToCalendar({ activity, lang, now }: {
     })
   }
 
+  if (!displayOccurrences.length) return extraAction ? <div className="mt-3">{extraAction}{extraPanel}</div> : null
+
   return (
     <ActivityPerformanceDetails
       occurrences={displayOccurrences}
       lang={lang}
       startLabel={activity.category === "Program" ? t.milestone_update : undefined}
-      actions={occurrences.length > 0 && <>
-        <button type="button" disabled={busy} className={toolbarButtonClass}
+      actions={<>{extraAction}{occurrences.length > 0 && <>
+        <button type="button" disabled={busy} className={`${toolbarButtonClass} text-coco-accent`}
           aria-label={t.calendar_add_all}
           onClick={() => download({ kind: "all", eventKinds })}>
           <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -65,7 +69,7 @@ export default function AddToCalendar({ activity, lang, now }: {
           <span className="hidden sm:inline">{t.calendar_add_all}</span>
         </button>
         {availableEventKinds.length > 1 && (
-          <button type="button" className={`${toolbarButtonClass} px-2.5 sm:px-3`}
+          <button type="button" className={`${toolbarButtonClass} text-coco-ink/65 aria-expanded:bg-coco-ink/10`}
             aria-expanded={settingsOpen} aria-controls={settingsId}
             aria-label={t.calendar_options} title={t.calendar_options}
             onClick={() => setSettingsOpen((open) => !open)}>
@@ -73,8 +77,8 @@ export default function AddToCalendar({ activity, lang, now }: {
             <span className="sr-only sm:not-sr-only">{t.calendar_options}</span>
           </button>
         )}
-      </>}
-      toolbarPanel={settingsOpen && availableEventKinds.length > 1 && (
+      </>}</>}
+      toolbarPanel={<>{extraPanel}{settingsOpen && availableEventKinds.length > 1 && (
         <fieldset id={settingsId} className="mt-3 rounded border grid-line bg-coco-ink/2.5 px-3 py-3 dark:bg-white/2.5">
           <legend className="sr-only">{t.calendar_options}</legend>
           <div className="flex flex-wrap gap-2">
@@ -94,7 +98,7 @@ export default function AddToCalendar({ activity, lang, now }: {
             })}
           </div>
         </fieldset>
-      )}
+      )}</>}
       renderPerformanceAction={(occurrence) => {
         const key = getCalendarOccurrenceKey(occurrence)
         const attendanceKey = getAttendanceKey(activity, occurrence)

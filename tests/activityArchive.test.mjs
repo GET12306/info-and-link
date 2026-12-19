@@ -112,7 +112,7 @@ function renderRoute(Component, entry, path, lang = "en") {
   ))
 }
 
-test("reading staff are linked through the Museum event only and stay separate from co-performers", async () => {
+test("reading staff stay off the schedule list and stay separate from co-performers", async () => {
   const { default: ArchivedActivityEntry } = await server.ssrLoadModule("/src/components/ArchivedActivityEntry.tsx")
   const { default: ActivityRow } = await server.ssrLoadModule("/src/components/ActivityRow.tsx")
   const { default: StaffDetails } = await server.ssrLoadModule("/src/pages/StaffDetails.tsx")
@@ -120,7 +120,7 @@ test("reading staff are linked through the Museum event only and stay separate f
   const { ACTIVITY_STAFF, STAFF_BY_ID } = await server.ssrLoadModule("/src/data/activityStaff.ts")
   assert.deepEqual(validateResourceDocument("activity-staff", ACTIVITY_STAFF, activityIds, undefined, new Set(STAFF_BY_ID.keys())), [])
   const activity = activities.find(item => item.id === "2024-itsuka-nemuri-ni-tsuku-hi")
-  const render = Component => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Component, { activity, lang: "ja" })))
+  const render = Component => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Component, { activity, lang: "ja", now: "2026-12-17T10:00" })))
   const html = render(ArchivedActivityEntry)
   assert.match(html, /スタッフ（3）/)
   assert.match(html, /脚本・演出/)

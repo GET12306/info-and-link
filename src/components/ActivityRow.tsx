@@ -1,16 +1,11 @@
-import { Tickets } from "lucide-react"
-import type { ReactNode } from "react"
+import { Tickets, ExternalLink, ChevronRight } from "lucide-react"
 import { Link } from "react-router-dom"
 import type { Activity, Language } from "../types"
 import { TRANSLATIONS } from "../i18n"
-import ActivityPerformanceDetails from "./ActivityPerformanceDetails"
 import ExternalAnchor from "./ExternalAnchor"
 import VenueLabel from "./VenueLabel"
 import ActivityReferenceActions from "./ActivityReferenceActions"
-import ActivityArchiveReferences from "./ActivityArchiveReferences"
 import { getActivityDisplaySchedule } from "../utils/activityDisplaySchedule"
-import { hasEpisodeArchive } from "../utils/programEpisodes"
-import ProgramEpisodes from "./ProgramEpisodes"
 
 export default function ActivityRow({
   activity,
@@ -18,13 +13,13 @@ export default function ActivityRow({
   categoryLabel,
   highlighted,
   ticketAction,
-  scheduleContent,
+  now,
 }: {
   activity: Activity
   lang: Language
   categoryLabel?: string
   highlighted?: boolean
-  scheduleContent?: ReactNode
+  now: string
   ticketAction?: {
     label: string
     to: string
@@ -59,12 +54,14 @@ export default function ActivityRow({
               {categoryLabel}
             </div>
           )}
-          <ExternalAnchor
-            href={activity.link}
-            className="inline-block text-xl font-serif leading-relaxed transition-colors hover:text-coco-accent"
-          >
-            {activity.title[lang]}
-          </ExternalAnchor>
+          <div className="flex flex-wrap items-center gap-x-4">
+            <Link to={`/activities/${activity.id}`} className="break-words font-serif text-xl leading-relaxed hover:text-coco-accent">
+              {activity.title[lang]} <ChevronRight className="inline h-4 w-4 text-coco-ink/50" aria-hidden="true" />
+            </Link>
+            <ExternalAnchor href={activity.link} className="inline-flex min-h-11 items-center gap-1 text-xs text-coco-ink/65 hover:text-coco-accent">
+              {t.activity_site}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </ExternalAnchor>
+          </div>
           <div className="mt-1 space-y-1">
             {(activity.venueIds?.length || activity.venueNote) && (
               <VenueLabel
@@ -82,15 +79,7 @@ export default function ActivityRow({
           </div>
         </div>
         <div className="col-span-full min-w-0">
-          {hasEpisodeArchive(activity) ? activity.program?.showSchedule !== false && <ProgramEpisodes activity={activity} lang={lang} scope="all" showResources={false} /> : !activity.recurrence && (scheduleContent ?? <ActivityPerformanceDetails
-              performances={activity.performances}
-              durationMinutes={activity.durationMinutes}
-              sourceZone={activity.timeZone}
-              lang={lang}
-              startLabel={activity.category === "Program" ? t.milestone_update : undefined}
-            />)}
-          <ActivityReferenceActions activity={activity} lang={lang} />
-          <ActivityArchiveReferences activity={activity} lang={lang} />
+          <ActivityReferenceActions activity={activity} lang={lang} now={now} />
         </div>
 
         {ticketAction && (

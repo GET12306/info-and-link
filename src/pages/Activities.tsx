@@ -12,7 +12,6 @@ import { hasCurrentTicketInfo } from "../utils/ticketStatus"
 import { ACTIVITY_CATEGORY_META, ACTIVITY_CATEGORY_ORDER } from "../config/activityCategories"
 import useJapanNow from "../hooks/useJapanNow"
 import ActivityRow from "../components/ActivityRow"
-import AddToCalendar from "../components/AddToCalendar"
 import { PageHeader, PageLayout } from "../components/PageLayout"
 
 export default function Activities({ lang }: { lang: Language }) {
@@ -51,7 +50,7 @@ export default function Activities({ lang }: { lang: Language }) {
                     activity={act}
                     lang={lang}
                     highlighted={highlighted === act.id}
-                    scheduleContent={<AddToCalendar activity={act} lang={lang} now={now} />}
+                    now={now}
                     ticketAction={
                       hasCurrentTicketInfo(act, now)
                         ? {
