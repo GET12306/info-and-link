@@ -562,7 +562,7 @@
     en: "As Yurina Taniguchi"
   link: "https://kotoravel.com/"
   editorSources:
-    - label: "演出日程、演后谈名单和票务"
+    - label: "演出日程、演后谈名单和票务、官网 Staff 完整名单（含协力单位）"
       url: "https://kotoravel.com/"
     - label: "制作方公布的演员与角色"
       url: "https://prtimes.jp/main/html/rd/p/000000270.000021465.html"
@@ -1477,6 +1477,8 @@
       url: "https://fan.pia.jp/cocohayashi/ticket/detail/13/"
     - label: "チケットぴあ・两轮先行及受付状态"
       url: "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672537"
+    - label: "FC 官方活动概要・主催、企画制作及协力"
+      url: "https://fan.pia.jp/cocohayashi/news/detail/102/?page=1&ptag=NEWS"
   ticketInfo:
     entries:
       - type: { ja: "林鼓子FC 1次先行（抽選）", en: "Coco Hayashi fan club lottery (round 1)" }
@@ -5357,6 +5359,13 @@
     ja: "椎名立希役"
     en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_9th_hongkong/"
+  editorSources:
+    - label: "BanG Dream! 官方活动页・主催及特别协力"
+      url: "https://bang-dream.com/events/mygo_9th_hongkong/"
+    - label: "林鼓子 FC 出演公告・主催及特别协力"
+      url: "https://fan.pia.jp/cocohayashi/news/detail/89/"
+    - label: "亚洲国际博览馆官方档案・主办单位"
+      url: "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/mygo%21%21%21%21%21-live-in-hong-kong-2027/?ebmsid=27654&event_type=Concert"
   ticketInfo:
     price:
       ja: "スタンディング A HK$1,788／B HK$1,488／C HK$988／D HK$788"
@@ -5407,6 +5416,8 @@
       url: "https://bushiroad.com/2027newyear_launch_event"
     - label: "イープラス・两轮抽选起止时刻及受付状态"
       url: "https://eplus.jp/bushiroad-2027newyear/"
+    - label: "株式会社ブシロード发布的2027年主催活动公告（含本活动和20周年纪念 Live）"
+      url: "https://prtimes.jp/main/html/rd/p/000009640.000014827.html"
   ticketInfo:
     entries:
       - type:
@@ -5479,6 +5490,8 @@
   editorSources:
     - label: "ANISAMA FUKUOKA 2027 官方售票日程及已结束轮次"
       url: "https://anisama.tv/2027/fukuoka/tickets/index.html"
+    - label: "官方 INFORMATION・主催、协赞、后援及协力"
+      url: "https://anisama.tv/2027/fukuoka/"
   ticketInfo:
     price:
       ja: "一般席 10,800〜24,500円／中学生 1,500円／高校生 3,000円／ユニバーサルエリア 12,800円／5人用ボックス 70,000円（税込・各日）"
@@ -5630,6 +5643,10 @@
   editorSources:
     - label: "公演官网・各轮售票、当落、付款期限、座位分区与特典"
       url: "https://www.logproject.jp/roudoku_ginkai/#sec_ticket"
+    - label: "朗读剧官网・原案、企画及制作，2026-12-20 Staff 栏仍待公布"
+      url: "https://www.logproject.jp/roudoku_ginkai/"
+    - label: "正木郁官网2027年1月朗读剧公告・LOG project 原案企画制作及 TOKYO MX 主催"
+      url: "https://masaki-kaoru.com/contents/1131890"
   ticketInfo:
     link: "https://t.pia.jp/pia/event/event.do?eventCd=2645775"
     price:
@@ -5658,6 +5675,9 @@
     ja: "LoveLive! Series 15th Anniversary ラブライブ！フェス Encore in TOKYO DOME"
     en: "LoveLive! Series 15th Anniversary Love Live! Festival Encore in TOKYO DOME"
   link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
+  editorSources:
+    - label: "2026-12-21 公演官网：新官方抽选、两轮升级抽选、出演阵容及日程核对，尚无明确制作署名"
+      url: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
   performances:
     - startAt: "2027-02-13T17:00"
       id: "show-01"
@@ -5701,19 +5721,37 @@
           ja: "三井ショッピングパークチケット先行抽選"
           en: "Mitsui Shopping Park Ticket Pre-sale Lottery"
         startAt: "2026-12-05T12:00"
-        endAt: "2026-12-20"
+        endAt: "2026-12-20T23:59"
         link: "https://ticket.mitsui-shopping-park.com/events/lovelivefest"
+        description:
+          ja: "1公演4枚まで。当落発表は12月26日13:00予定、入金期間は12月26日13:00～12月29日21:00（日本時間）。"
+          en: "Up to four tickets per show. Results scheduled for December 26 at 13:00, payment until December 29 at 21:00 JST."
+      - type: { ja: "オフィシャル抽選", en: "Official advance lottery" }
+        startAt: "2026-12-21T12:00"
+        endAt: "2027-01-03T23:59"
+        link: "https://eplus.jp/ll15th/"
+        price: { ja: "全席指定 15,000円／U-20割引 7,500円（税込）", en: "Reserved seats ¥15,000 / U-20 discount ¥7,500 (tax included)" }
+        description:
+          ja: "どなたでも申込可。1公演4枚まで、U-20は2枚まで（公演当日20歳未満、同伴者も対象年齢）。当落発表は1月9日13:00予定、入金期間は1月9日13:00～1月12日21:00（日本時間）。"
+          en: "Open to everyone. Up to four reserved tickets or two U-20 tickets per show (both attendees must be under 20 on the show date for U-20). Results scheduled for Jan 9 at 13:00, payment until Jan 12 at 21:00 JST."
       - type:
-          ja: "アップグレードチケット抽選"
-          en: "Seat upgrade lottery"
+          ja: "アップグレードチケット1次抽選"
+          en: "Seat upgrade lottery (round 1)"
         price:
           ja: "アリーナS席 ＋15,000円／アリーナA席 ＋10,000円（いずれもグッズ付き）"
           en: "Arena S +¥15,000 / Arena A +¥10,000 (both include merchandise)"
         description:
-          ja: "最速先行抽選で当選し、全席指定チケットを購入した方が対象。"
-          en: "For applicants who won and purchased reserved seats in the earliest advance lottery. "
+          ja: "最速先行で全席指定券を購入した申込者のみ。受付URLはメールで案内。当落発表は12月26日13:00、入金期限は12月29日21:00（日本時間）。"
+          en: "For original applicants who bought reserved seats in the earliest lottery. Application link sent by email. Results Dec 26 at 13:00, payment due Dec 29 at 21:00 JST."
         startAt: "2026-12-12T12:00"
-        endAt: "2026-12-20"
+        endAt: "2026-12-20T23:59"
+      - type: { ja: "アップグレードチケット2次抽選", en: "Seat upgrade lottery (round 2)" }
+        startAt: "2026-12-26T12:00"
+        endAt: "2027-01-03T23:59"
+        price: { ja: "アリーナS席 ＋15,000円／アリーナA席 ＋10,000円（いずれもグッズ付き）", en: "Arena S +¥15,000 / Arena A +¥10,000 (both include merchandise)" }
+        description:
+          ja: "最速先行で全席指定券を購入した申込者のみ。受付URLはメールで案内。1月9日13:00当落発表、クレジットカード決済のみ（日本時間）。"
+          en: "For original applicants who bought reserved seats in the earliest lottery. Application link sent by email. Results Jan 9 at 13:00 JST, credit card only."
     link: "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore"
     price:
       ja: "全席指定：15,000円（税込） U-20割引チケット：7,500円（税込） アリーナS席アップグレードチケット（グッズ付き）：＋15,000円 アリーナA席アップグレードチケット（グッズ付き）：＋10,000円"
@@ -5728,6 +5766,11 @@
     ja: "ブシロード20周年記念ライブ"
     en: "Bushiroad 20th Anniversary Live"
   link: "https://live.bushiroad-music.com/bushiroad_20thlive/"
+  editorSources:
+    - label: "公演官网・2026-12-20 尚无详细 Staff 名单"
+      url: "https://live.bushiroad-music.com/bushiroad_20thlive/"
+    - label: "株式会社ブシロード2027年主催活动公告，20周年纪念 Live 在列"
+      url: "https://prtimes.jp/main/html/rd/p/000009640.000014827.html"
   venueIds:
     - "yokohama-arena"
   description:
@@ -5773,6 +5816,9 @@
     ja: "椎名立希役"
     en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_10th/"
+  editorSources:
+    - label: "BanG Dream! 公演官网・ブシロードミュージック主催 Live 注意事项，尚无详细制作名单"
+      url: "https://bang-dream.com/events/mygo_10th/"
   ticketInfo:
     price:
       ja: "S席 27,500円／A席 16,500円（いずれもグッズ付き）／一般指定席 9,900円／2日通し（一般指定席）12,100円（税込）"
@@ -5794,7 +5840,12 @@
   title:
     ja: "「林鼓子のメゾン・ド・ココ」1周年記念イベント"
     en: "“Koko Hayashi's Maison de Coco” 1st Anniversary Event"
-  link: "https://audee-membership.jp/coco-hayashi/articles/news/areikjnjbEfP3W8QTTKQD6rK"
+  link: "https://audee-membership.jp/coco-hayashi/articles/news/arGGit4KFajF3JYDENWKmNam"
+  editorSources:
+    - label: "节目官方12月16日更新公告・公演咨询窗口为ポッドキャストメンバーシップ事務局，未明确主催或制作"
+      url: "https://audee-membership.jp/coco-hayashi/articles/news/arGGit4KFajF3JYDENWKmNam"
+    - label: "TFM PASS 一般售票及活动咨询窗口"
+      url: "https://www.funity.jp/maison-de-coco-1st-anniv-i2"
   venueIds:
     - "po-minami-aoyama-hall"
   performances:
@@ -5814,15 +5865,19 @@
           ja: "メンバーシップ会員先行抽選"
           en: "Members-Only Priority Lottery"
         scheduleLabel: "2026.11.20 22:00 - 11.27 23:59"
-        startAt: "2026-11-20T20:00"
-        endAt: "2026-11-27"
+        startAt: "2026-11-20T22:00"
+        endAt: "2026-11-27T23:59"
       - type:
           ja: "一般販売"
           en: "General Sales"
-        scheduleLabel: "2026.12.04 22:00-"
         startAt: "2026-12-04T22:00"
-        link: "https://audee-membership.jp/coco-hayashi/articles/news/arUossh6Kwyx7uYzfAqiwfYo"
-    link: "https://audee-membership.jp/coco-hayashi/articles/news/ardj5LzUSTqLXuiVtHs89tve"
+        endAt: "2026-12-24T23:59"
+        link: "https://www.funity.jp/maison-de-coco-1st-anniv-i2"
+        price: { ja: "全席指定 6,600円（税込）", en: "Reserved seating ¥6,600 (tax included)" }
+        description:
+          ja: "ファミリーマート支払いは12月24日18:00まで（日本時間）。予定枚数に達し次第終了。"
+          en: "FamilyMart payment option closes Dec 24 at 18:00 JST. Sales end when tickets sell out."
+    link: "https://audee-membership.jp/coco-hayashi/articles/news/arGGit4KFajF3JYDENWKmNam"
     price:
       ja: "・スペシャル特典付き会員：7700円（税込）・会員一般：5500円（税込）・一般：6600円（税込）"
       en: "・Membership with Special Goods: 7,700 yen (tax included) ・General Membership: 5,500 yen (tax included) ・General Admission: 6,600 yen (tax included)"
@@ -5838,12 +5893,14 @@
     ja: "ミュージカルコンサートの全10公演に出演。"
     en: "Appears in all ten performances of the musical theater concert."
   editorSources:
-    - label: "主办方最新日程、轮换嘉宾与票务"
+    - label: "主办方最新日程、轮换嘉宾与票务、公演官网・最新监修、构成演出、音乐监督、全部 Staff 及主催共催"
       url: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/"
     - label: "粉丝俱乐部先行抽选与公布时间"
       url: "https://fan.pia.jp/cocohayashi/ticket/detail/11/"
     - label: "Ticket Pia 先行抽选与结果时间"
       url: "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672465"
+    - label: "AOI Pro. 主办方公告・首次制作名单"
+      url: "https://www.aoi-pro.com/jp/news/20261102/76679/"
   performances:
     - startAt: "2027-01-09T18:00"
       id: "show-01"
@@ -5941,6 +5998,11 @@
     ja: "百年の手紙"
     en: "A Letter of a Hundred Years"
   link: "https://100years-letter.com"
+  editorSources:
+    - label: "公演官网・主催及製作"
+      url: "https://100years-letter.com"
+    - label: "三越剧场官方售票・脚本、演出"
+      url: "https://mitsukoshi.mistore.jp/bunka/product/7050900000000000000003869289.html"
   description:
     ja: "結衣役"
     en: "As Yui"
@@ -6012,7 +6074,7 @@
   description: { ja: "優木せつ菜役", en: "As Setsuna Yuki" }
   link: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"
   editorSources:
-    - label: "9th Live! 官方日程、会场、出演者及应援出演"
+    - label: "9th Live! 官方日程、会场、出演者及应援出演、2026-12-20 核对：公演官网仍仅公布日程、会场及出演者"
       url: "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive"
 
 - id: "2027-02-movie-final-stage-greeting"
@@ -6036,7 +6098,7 @@
         - { kind: "doors", at: "13:45" }
   link: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
   editorSources:
-    - label: "映画公式・両回とも上映79分＋舞台挨拶50分予定、登壇者、販売期間、全国同時生中継"
+    - label: "映画公式・両回とも上映79分＋舞台挨拶50分予定、登壇者、販売期間、全国同時生中継、2026-12-20 核对映画官网：舞台挨拶未公开专属工作人员或主催署名"
       url: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
     - label: "チケットぴあ・公演概要と販売区分"
       url: "https://t.pia.jp/pia/event/event.do?eventCd=2692073"
