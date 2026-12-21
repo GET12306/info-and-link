@@ -308,6 +308,11 @@
       label:
         ja: "千穐楽を迎えました"
         en: "We've reached the final performance."
+    - url: "https://x.com/cocohayashi515/status/2134931127165194674"
+      date: "2026-12-21"
+      label:
+        ja: "宮本大誠さんへの返信"
+        en: "Reply to Taisei Miyamoto"
 - activityId: "2026-skip-and-loafer-musical"
   kind: "post"
   platform: "x"
@@ -1765,6 +1770,16 @@
       label:
         ja: "宮本大誠"
         en: "Taisei Miyamoto"
+    - url: "https://x.com/kabuto0617/status/2134598954147082687"
+      date: "2026-12-20"
+      label:
+        ja: "葉山昴"
+        en: "Subaru Hayama"
+    - url: "https://x.com/ZuimaroAwashima/status/2134624652718735682"
+      date: "2026-12-20"
+      label:
+        ja: "粟島瑞丸"
+        en: "Mizumaru Awashima"
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"

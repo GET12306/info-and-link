@@ -20,3 +20,344 @@
       roles:
         - ja: "キービジュアル撮影"
           en: "Key Visual Photo Shoot"
+    - staffId: "pia"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+        - { ja: "企画", en: "Planning" }
+        - { ja: "制作", en: "Production" }
+    - staffId: "liberte"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+
+- activityId: "2026-koto-aru-ravel"
+  credits:
+    - staffId: "awashima-zuimaro"
+      roles:
+        - { ja: "脚本", en: "Script" }
+        - { ja: "演出", en: "Direction" }
+    - staffId: "ozawa-tokifumi"
+      roles:
+        - { ja: "音楽", en: "Music" }
+    - staffId: "fukuda-nobuhide"
+      roles:
+        - { ja: "美術", en: "Set design" }
+      detail: "F.A.T STUDIO"
+    - staffId: "hagiwara-kenichiro"
+      roles:
+        - { ja: "照明", en: "Lighting" }
+      detail: { ja: "アルティプラノ", en: "Altiplano" }
+    - staffId: "nakajima-ariki"
+      roles:
+        - { ja: "音響", en: "Sound" }
+      detail: "NAPSworks"
+    - staffId: "sonehara-misa"
+      roles:
+        - { ja: "衣裳", en: "Costumes" }
+    - staffId: "mori-kaori"
+      roles:
+        - { ja: "ヘアメイク", en: "Hair and makeup" }
+    - staffId: "nemoto-yoshie"
+      roles:
+        - { ja: "ヘアメイク", en: "Hair and makeup" }
+    - staffId: "manabe-kosei"
+      roles:
+        - { ja: "演出助手", en: "Assistant director" }
+    - staffId: "nagasaka-kosuke"
+      roles:
+        - { ja: "舞台監督", en: "Stage management" }
+      detail: "GOSHIKI"
+    - staffId: "suda-momoka"
+      roles:
+        - { ja: "スウィング", en: "Swing" }
+    - staffId: "nishida-shinichiro"
+      roles:
+        - { ja: "宣伝美術", en: "Publicity design" }
+      detail: "HAP"
+    - staffId: "kashiwadani-takashi"
+      roles:
+        - { ja: "撮影", en: "Photography" }
+    - staffId: "hap"
+      roles:
+        - { ja: "宣伝写真", en: "Publicity photography" }
+    - staffId: "okamoto-kosuke"
+      roles:
+        - { ja: "WEB", en: "Website" }
+      detail: "BG-BASE"
+    - staffId: "nishikawa-shogo"
+      roles:
+        - { ja: "収録", en: "Recording" }
+      detail: "TWO-FACE"
+    - staffId: "masui-taeko"
+      roles:
+        - { ja: "キャスティング", en: "Casting" }
+      detail: { ja: "シーフォー", en: "c4" }
+    - staffId: "takahata-yuka"
+      roles:
+        - { ja: "制作進行", en: "Production coordination" }
+      detail: "style office"
+    - staffId: "nakagawa-takayo"
+      roles:
+        - { ja: "制作進行", en: "Production coordination" }
+      detail: "style office"
+    - staffId: "yoneda-motoi"
+      roles:
+        - { ja: "制作プロデューサー", en: "Production producer" }
+      detail: "style office"
+    - staffId: "nakamura-kazuo"
+      roles:
+        - { ja: "プロデューサー", en: "Producer" }
+    - staffId: "z-lion"
+      roles:
+        - { ja: "企画", en: "Planning" }
+        - { ja: "制作", en: "Production" }
+    - staffId: "aoni-production"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "amitty"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "geiei"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "ken-on"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "staff-up"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "studio-mars"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "triplet"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "nappos-united"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "blue-yell"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "liberte"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "ruby-sue"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "ladybird"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+
+- activityId: "2027-mygo-9th-live-hong-kong"
+  credits:
+    - staffId: "euphoric-production-hk"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+    - staffId: "neon-lit-music"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+    - staffId: "bushiroad-music"
+      roles:
+        - { ja: "特別協力", en: "Special cooperation" }
+
+- activityId: "new-activity-copy"
+  credits:
+    - staffId: "bushiroad"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+
+- activityId: "2027-anisama-fukuoka-day1"
+  credits:
+    - staffId: "dwango"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+    - staffId: "softbank-hawks"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+    - staffId: "d-anime-store"
+      roles:
+        - { ja: "協賛", en: "Sponsor" }
+    - staffId: "reality"
+      roles:
+        - { ja: "協賛", en: "Sponsor" }
+    - staffId: "avex-pictures"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "kadokawa"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "king-records"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "sony-music-entertainment"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "dive-ii-entertainment"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "nippon-columbia"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "highway-star"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "fireworks"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "bushiroad-music"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "pony-canyon"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "moood-records"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "marvelous"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "universal-sigma"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "lantis"
+      roles:
+        - { ja: "後援", en: "Supporter" }
+    - staffId: "seven-eleven-japan"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "jr-west-group"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "pia"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+    - staffId: "animate"
+      roles:
+        - { ja: "協力", en: "Cooperation" }
+
+- activityId: "2027-01-reading-minamoto"
+  credits:
+    - staffId: "log-project"
+      roles:
+        - { ja: "原案", en: "Original concept" }
+        - { ja: "企画", en: "Planning" }
+        - { ja: "制作", en: "Production" }
+    - staffId: "tokyo-mx"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+
+- activityId: "2027-06-bushiroad-20th-anniversary-live"
+  credits:
+    - staffId: "bushiroad"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+
+- activityId: "2027-04-mygo-10th-live"
+  credits:
+    - staffId: "bushiroad-music"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+
+- activityId: "2026-12-maison-de-coco-1st-anniversary-event"
+  credits:
+    - staffId: "podcasts-membership-office"
+      roles:
+        - { ja: "公演お問い合わせ", en: "Event inquiries" }
+
+- activityId: "2027-01-score-musical-friends"
+  credits:
+    - staffId: "miyashita-yasuhito"
+      roles:
+        - { ja: "監修", en: "Supervision" }
+    - staffId: "nakahara-kazuki"
+      roles:
+        - { ja: "構成", en: "Composition" }
+        - { ja: "演出", en: "Direction" }
+    - staffId: "yoshida-takehiro"
+      roles:
+        - { ja: "構成", en: "Composition" }
+        - { ja: "演出", en: "Direction" }
+    - staffId: "suzuki-eiko"
+      roles:
+        - { ja: "音楽監督", en: "Music director" }
+    - staffId: "kazama-yujiro"
+      roles:
+        - { ja: "振付", en: "Choreography" }
+    - staffId: "kusumoto-yuki"
+      roles:
+        - { ja: "舞台監督", en: "Stage management" }
+    - staffId: "kusaka-yasuyuki"
+      roles:
+        - { ja: "照明", en: "Lighting" }
+    - staffId: "ono-miyuki"
+      roles:
+        - { ja: "音響", en: "Sound" }
+    - staffId: "maruoka-jun"
+      roles:
+        - { ja: "スチール撮影", en: "Still photography" }
+        - { ja: "デザイン", en: "Design" }
+      detail: "Atelier caprice orchestra"
+    - staffId: "arai-mariko"
+      roles:
+        - { ja: "現場制作", en: "On-site production" }
+      detail: "KANA-L AGENT"
+    - staffId: "voice-of-japan"
+      roles:
+        - { ja: "制作協力", en: "Production cooperation" }
+    - staffId: "hosaka-akira"
+      roles:
+        - { ja: "チーフプロデューサー", en: "Chief producer" }
+    - staffId: "chihara-shusuke"
+      roles:
+        - { ja: "チーフプロデューサー", en: "Chief producer" }
+      detail: "AOI Pro."
+    - staffId: "cho-airin"
+      roles:
+        - { ja: "チーフプロデューサー", en: "Chief producer" }
+      detail: { ja: "サンライズプロモーション", en: "Sunrise Promotion" }
+    - staffId: "murai-seira"
+      roles:
+        - { ja: "プロデューサー", en: "Producer" }
+    - staffId: "ito-natsue"
+      roles:
+        - { ja: "プロデューサー", en: "Producer" }
+      detail: "AOI Pro."
+    - staffId: "yoshida-suzuno"
+      roles:
+        - { ja: "プロデューサー", en: "Producer" }
+      detail: { ja: "サンライズプロモーション", en: "Sunrise Promotion" }
+    - staffId: "yoshida-kazuchika"
+      roles:
+        - { ja: "協力プロデューサー", en: "Cooperating producer" }
+      detail: { ja: "ナナガツ", en: "Nanagatsu" }
+    - staffId: "oshita-saaya"
+      roles:
+        - { ja: "アシスタントプロデューサー", en: "Assistant producer" }
+    - staffId: "miura-minasa"
+      roles:
+        - { ja: "アシスタントプロデューサー", en: "Assistant producer" }
+      detail: "AOI Pro."
+    - staffId: "takaya-junko"
+      roles:
+        - { ja: "スーパーバイザー", en: "Supervisor" }
+      detail: { ja: "ヴォイスオブジャパン", en: "Voice of Japan" }
+    - staffId: "sunrise-promotion"
+      roles:
+        - { ja: "共催", en: "Co-organizer" }
+    - staffId: "aoi-pro"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+        - { ja: "製作", en: "Production" }
+
+- activityId: "2027-02-100-years-letter"
+  credits:
+    - staffId: "nosaka-minoru"
+      roles:
+        - { ja: "演出", en: "Direction" }
+    - staffId: "suzuki-tomoharu"
+      roles:
+        - { ja: "脚本", en: "Script" }
+      detail: { ja: "劇団東京都鈴木区", en: "Gekidan Tokyoto Suzukiku" }
+    - staffId: "100-years-letter-committee"
+      roles:
+        - { ja: "主催", en: "Organizer" }
+        - { ja: "製作", en: "Production" }

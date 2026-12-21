@@ -15,3 +15,355 @@
   name:
     ja: "ヨシダショーヘイ "
     en: "Yoshida Shohei"
+
+- id: "awashima-zuimaro"
+  kind: "person"
+  name: { ja: "粟島瑞丸", en: "Zuimaro Awashima" }
+
+- id: "ozawa-tokifumi"
+  kind: "person"
+  name: { ja: "小澤時史", en: "Tokifumi Ozawa" }
+
+- id: "fukuda-nobuhide"
+  kind: "person"
+  name: { ja: "福田暢秀", en: "Nobuhide Fukuda" }
+
+- id: "hagiwara-kenichiro"
+  kind: "person"
+  name: { ja: "萩原賢一郎", en: "Kenichiro Hagiwara" }
+
+- id: "nakajima-ariki"
+  kind: "person"
+  name: "中島有城"
+
+- id: "sonehara-misa"
+  kind: "person"
+  name: "曽根原未彩"
+
+- id: "mori-kaori"
+  kind: "person"
+  name: { ja: "森香織", en: "Kaori Mori" }
+
+- id: "nemoto-yoshie"
+  kind: "person"
+  name: "根本佳枝"
+
+- id: "manabe-kosei"
+  kind: "person"
+  name: { ja: "真辺幸星", en: "Kosei Manabe" }
+
+- id: "nagasaka-kosuke"
+  kind: "person"
+  name: "長坂公介"
+
+- id: "suda-momoka"
+  kind: "person"
+  name: { ja: "須田桃果", en: "Momoka Suda" }
+
+- id: "nishida-shinichiro"
+  kind: "person"
+  name: { ja: "西田慎一朗", en: "Shinichiro Nishida" }
+
+- id: "kashiwadani-takashi"
+  kind: "person"
+  name: { ja: "かしわだにたかし", en: "Takashi Kashiwadani" }
+
+- id: "hap"
+  kind: "organization"
+  name: "HAP"
+
+- id: "okamoto-kosuke"
+  kind: "person"
+  name: "岡本宏輔"
+
+- id: "nishikawa-shogo"
+  kind: "person"
+  name: "西川昌吾"
+
+- id: "masui-taeko"
+  kind: "person"
+  name: { ja: "枡井妙子", en: "Taeko Masui" }
+
+- id: "takahata-yuka"
+  kind: "person"
+  name: "髙畑佑香"
+
+- id: "nakagawa-takayo"
+  kind: "person"
+  name: "中川貴世"
+
+- id: "yoneda-motoi"
+  kind: "person"
+  name: "米田基"
+
+- id: "nakamura-kazuo"
+  kind: "person"
+  name: { ja: "仲村和生", en: "Kazuo Nakamura" }
+
+- id: "z-lion"
+  kind: "organization"
+  name: { ja: "演劇集団Z-Lion", en: "Z-Lion Theatre Company" }
+
+- id: "aoni-production"
+  kind: "organization"
+  name: { ja: "青二プロダクション", en: "Aoni Production" }
+
+- id: "amitty"
+  kind: "organization"
+  name: "amitty"
+
+- id: "geiei"
+  kind: "organization"
+  name: { ja: "芸映", en: "Geiei" }
+
+- id: "ken-on"
+  kind: "organization"
+  name: { ja: "研音", en: "Ken-On" }
+
+- id: "staff-up"
+  kind: "organization"
+  name: "Staff-up"
+
+- id: "studio-mars"
+  kind: "organization"
+  name: "Studio Mars"
+
+- id: "triplet"
+  kind: "organization"
+  name: "TRIPLET"
+
+- id: "nappos-united"
+  kind: "organization"
+  name: { ja: "ナッポス・ユナイテッド", en: "NAPPOS UNITED" }
+
+- id: "blue-yell"
+  kind: "organization"
+  name: { ja: "ブルーエール", en: "Blue Yell" }
+
+- id: "liberte"
+  kind: "organization"
+  name: { ja: "株式会社LIBERTE", en: "LIBERTE Inc." }
+
+- id: "ruby-sue"
+  kind: "organization"
+  name: { ja: "ルビー・スー", en: "Ruby Sue" }
+
+- id: "ladybird"
+  kind: "organization"
+  name: { ja: "レディバード", en: "Ladybird" }
+
+- id: "pia"
+  kind: "organization"
+  name: { ja: "ぴあ株式会社", en: "PIA Corporation" }
+
+- id: "euphoric-production-hk"
+  kind: "organization"
+  name: "EUPHORIC PRODUCTION HK"
+
+- id: "neon-lit-music"
+  kind: "organization"
+  name: "Neon Lit Music"
+
+- id: "bushiroad-music"
+  kind: "organization"
+  name: { ja: "株式会社ブシロードミュージック", en: "Bushiroad Music Inc." }
+
+- id: "bushiroad"
+  kind: "organization"
+  name: { ja: "株式会社ブシロード", en: "Bushiroad Inc." }
+
+- id: "dwango"
+  kind: "organization"
+  name: { ja: "株式会社ドワンゴ", en: "DWANGO Co., Ltd." }
+
+- id: "softbank-hawks"
+  kind: "organization"
+  name: { ja: "福岡ソフトバンクホークス", en: "Fukuoka SoftBank Hawks" }
+
+- id: "d-anime-store"
+  kind: "organization"
+  name: { ja: "dアニメストア", en: "d Anime Store" }
+
+- id: "reality"
+  kind: "organization"
+  name: "REALITY"
+
+- id: "avex-pictures"
+  kind: "organization"
+  name: { ja: "エイベックス・ピクチャーズ", en: "Avex Pictures" }
+
+- id: "kadokawa"
+  kind: "organization"
+  name: "KADOKAWA"
+
+- id: "king-records"
+  kind: "organization"
+  name: { ja: "キングレコード", en: "KING RECORDS" }
+
+- id: "sony-music-entertainment"
+  kind: "organization"
+  name: { ja: "ソニー・ミュージックエンタテインメント", en: "Sony Music Entertainment (Japan)" }
+
+- id: "dive-ii-entertainment"
+  kind: "organization"
+  name: "DIVE II entertainment"
+
+- id: "nippon-columbia"
+  kind: "organization"
+  name: { ja: "日本コロムビア", en: "Nippon Columbia" }
+
+- id: "highway-star"
+  kind: "organization"
+  name: "HIGHWAY STAR"
+
+- id: "fireworks"
+  kind: "organization"
+  name: "FIREWORKS"
+
+- id: "pony-canyon"
+  kind: "organization"
+  name: { ja: "ポニーキャニオン", en: "Pony Canyon" }
+
+- id: "moood-records"
+  kind: "organization"
+  name: "MoooD Records"
+
+- id: "marvelous"
+  kind: "organization"
+  name: { ja: "マーベラス", en: "Marvelous" }
+
+- id: "universal-sigma"
+  kind: "organization"
+  name: "UNIVERSAL SIGMA"
+
+- id: "lantis"
+  kind: "organization"
+  name: "Lantis"
+
+- id: "seven-eleven-japan"
+  kind: "organization"
+  name: { ja: "セブン‐イレブン・ジャパン", en: "Seven-Eleven Japan" }
+
+- id: "jr-west-group"
+  kind: "organization"
+  name: { ja: "JR西日本グループ", en: "JR West Group" }
+
+- id: "animate"
+  kind: "organization"
+  name: { ja: "アニメイト", en: "animate" }
+
+- id: "log-project"
+  kind: "organization"
+  name: "LOG project"
+
+- id: "tokyo-mx"
+  kind: "organization"
+  name: "TOKYO MX"
+
+- id: "podcasts-membership-office"
+  kind: "organization"
+  name: { ja: "ポッドキャストメンバーシップ事務局", en: "Podcasts Membership Office" }
+
+- id: "miyashita-yasuhito"
+  kind: "person"
+  name: { ja: "宮下康仁", en: "Yasuhito Miyashita" }
+
+- id: "nakahara-kazuki"
+  kind: "person"
+  name: { ja: "中原和樹", en: "Kazuki Nakahara" }
+
+- id: "yoshida-takehiro"
+  kind: "person"
+  name: { ja: "吉田武寛", en: "Takehiro Yoshida" }
+
+- id: "suzuki-eiko"
+  kind: "person"
+  name: { ja: "鈴木瑛子", en: "Eiko Suzuki" }
+
+- id: "kazama-yujiro"
+  kind: "person"
+  name: { ja: "風間由次郎", en: "Yujiro Kazama" }
+
+- id: "kusumoto-yuki"
+  kind: "person"
+  name: "楠本祐規"
+
+- id: "kusaka-yasuyuki"
+  kind: "person"
+  name: { ja: "日下靖順", en: "Yasuyuki Kusaka" }
+
+- id: "ono-miyuki"
+  kind: "person"
+  name: { ja: "大野美由紀", en: "Miyuki Ono" }
+
+- id: "maruoka-jun"
+  kind: "person"
+  name: { ja: "圓岡淳", en: "Jun Maruoka" }
+
+- id: "arai-mariko"
+  kind: "person"
+  name: { ja: "新井真理子", en: "Mariko Arai" }
+
+- id: "voice-of-japan"
+  kind: "organization"
+  name: { ja: "ヴォイスオブジャパン", en: "Voice of Japan" }
+
+- id: "hosaka-akira"
+  kind: "person"
+  name: "保坂暁"
+
+- id: "chihara-shusuke"
+  kind: "person"
+  name: "千原秀介"
+
+- id: "cho-airin"
+  kind: "person"
+  name: "張愛隣"
+
+- id: "murai-seira"
+  kind: "person"
+  name: "村井聖羅"
+
+- id: "ito-natsue"
+  kind: "person"
+  name: "伊藤夏恵"
+
+- id: "yoshida-suzuno"
+  kind: "person"
+  name: "吉田涼乃"
+
+- id: "yoshida-kazuchika"
+  kind: "person"
+  name: { ja: "吉田和睦", en: "Kazuchika Yoshida" }
+
+- id: "oshita-saaya"
+  kind: "person"
+  name: "大下沙綾"
+
+- id: "miura-minasa"
+  kind: "person"
+  name: "三浦南沙"
+
+- id: "takaya-junko"
+  kind: "person"
+  name: { ja: "高屋潤子", en: "Junko Takaya" }
+
+- id: "sunrise-promotion"
+  kind: "organization"
+  name: { ja: "サンライズプロモーション", en: "Sunrise Promotion" }
+
+- id: "aoi-pro"
+  kind: "organization"
+  name: "AOI Pro."
+
+- id: "nosaka-minoru"
+  kind: "person"
+  name: { ja: "野坂実", en: "Minoru Nosaka" }
+
+- id: "suzuki-tomoharu"
+  kind: "person"
+  name: { ja: "鈴木智晴", en: "Tomoharu Suzuki" }
+
+- id: "100-years-letter-committee"
+  kind: "organization"
+  name: { ja: "朗読劇『百年の手紙』製作委員会", en: "Hyakunen no Tegami Reading Production Committee" }
