@@ -51,7 +51,7 @@ export default function TicketGroup({
               href={href}
               price={price}
               status={status}
-              activityTimeZone={activity.timeZone}
+              activity={activity}
             />
           )
         })}

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react"
-import { ArrowRight, BookOpen, CalendarDays, Camera, Film, MapPin, Radio, Search, Users, X } from "lucide-react"
+import { ArrowRight, AtSign, BookOpen, CalendarDays, Camera, Film, MapPin, Radio, Search, Users, X } from "lucide-react"
 import { Link, useSearchParams } from "react-router-dom"
 import { PageHeader, PageLayout } from "../components/PageLayout"
 import { CatalogFilterBar } from "../components/ArchiveCatalog"
@@ -22,7 +22,7 @@ export default function Museum({ lang }: { lang: Language }) {
     { value: "programs" as const, to: "/museum/programs", title: t.programs, description: t.museum_programs_description, icon: Radio },
     { value: "media" as const, to: "/museum/media", title: t.media, description: t.museum_media_description, icon: BookOpen },
     { value: "daily-posts" as const, to: "/museum/daily-posts", title: t.daily_posts, description: t.museum_daily_posts_description, icon: Camera },
-    { value: "accounts" as const, to: "/museum/accounts", title: t.archived_accounts, description: t.museum_accounts_description, icon: Users },
+    { value: "accounts" as const, to: "/museum/accounts", title: t.archived_accounts, description: t.museum_accounts_description, icon: AtSign },
   ]
   const collectionLabels = Object.fromEntries(collections.map(({ value, title }) => [value, title])) as Record<MuseumCollection, string>
   const collection = collections.find(({ value }) => value === params.get("collection"))?.value ?? "all"

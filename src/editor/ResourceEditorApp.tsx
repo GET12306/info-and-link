@@ -85,7 +85,8 @@ function createFieldValue(field: EditorField): unknown {
   return field.kind === "select" ? field.options?.[0] ?? "" : ""
 }
 
-export function FieldEditor({ field, path, record, onChange, activityTitles, activityListId }: {
+export function FieldEditor({ field, path, record, onChange, activityTitles, activityListId, onAppend }: {
+  onAppend?: () => void
   field: EditorField
   path: string
   record: RecordValue
@@ -152,7 +153,7 @@ export function FieldEditor({ field, path, record, onChange, activityTitles, act
             /> : null}
       </div>)}</div>
       <div className="list-append-action">
-        <button type="button" className="secondary-button" onClick={() => change([...items, createFieldValue(field.item!)])}><Plus /> 添加</button>
+        <button type="button" className="secondary-button" onClick={onAppend ?? (() => change([...items, createFieldValue(field.item!)]))}><Plus /> 添加</button>
       </div>
     </div>
   }
@@ -441,6 +442,14 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
     setMessage("")
     setEntries(current => current.map((entry, index) => index === selectedIndex ? next : entry))
   }
+  const appendLink = () => {
+    if (!selected || saving || loading) return
+    const links = Array.isArray(selected.links) ? selected.links : []
+    const field = schema.fields.find(item => item.key === "links")
+    if (!field?.item) return
+    updateSelected({ ...selected, links: [...links, createFieldValue(field.item)] })
+    locateUrl(selectedIndex, `links[${links.length}].url`)
+  }
   const add = (activityId?: string, performance?: string) => {
     const entry = schema.create()
     if (isActivityResource && activityId) entry.activityId = activityId
@@ -473,6 +482,8 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
   return <div className="editor-shell">
     <header className="editor-header"><div><p>LOCAL CONTENT TOOL</p><h1>{schema.label} YAML 编辑器</h1><span>{schema.description}</span></div>
       <div className="header-actions">
+        {isActivityResource && selected && <button type="button" className="secondary-button"
+          disabled={loading || saving} onClick={appendLink}><Plus /> 添加链接</button>}
         <button type="button" className="reload-button" disabled={loading || saving} onClick={() => void load()}><RefreshCw /> 载入磁盘最新版本</button>
         <button type="button" className="primary-button" disabled={loading || !dirty || saving || issues.length > 0} onClick={() => void save()}><Save /> {saving ? "保存中…" : "保存 YAML"}</button>
       </div>
@@ -561,6 +572,7 @@ export default function ResourceEditorApp({ documentKey, active }: { documentKey
               ? <CastMembersEditor key={field.key} record={selected} onChange={updateSelected}
                 performers={profileReferences} performances={referencesById.get(selectedActivityId)?.castPerformances} />
               : <FieldEditor key={field.key} field={field} path="" record={selected} onChange={updateSelected}
+              onAppend={isActivityResource && field.key === "links" ? appendLink : undefined}
               activityTitles={activityTitles} activityListId={hasActivityReference ? activityListId : undefined} />)}</div>
         </section>
         {unknownFields.length > 0 && <section className="editor-section warning-section"><h2>尚未配置的字段</h2><p>这些字段会原样保留，但尚无专用输入框：{unknownFields.join(", ")}</p></section>}

@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect } from "react"
-import { HashRouter, Routes, Route, useLocation, Link } from "react-router-dom"
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react"
+import { HashRouter, Routes, Route, useLocation, useNavigationType, Link } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
 import { Globe } from "lucide-react"
 import { useTheme } from "./hooks/useDarkMode"
 import type { Language } from "./types"
+import { PageScroll } from "./components/PageScroll"
 import Loading from "./components/Loading"
 import NavBar from "./components/NavBar"
 import { SiteNavigation } from "./components/SiteNavigation"
@@ -31,6 +32,13 @@ const StaffDetails = lazy(pageLoaders.staffDetails)
 
 function AnimatedRoutes({ lang }: { lang: Language }) {
   const location = useLocation()
+  const action = useNavigationType()
+  const positions = useRef(new Map<string, number>())
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = "manual"
+    return () => { window.history.scrollRestoration = previous }
+  }, [])
   const isHome = location.pathname === "/"
   const isCatalog = location.pathname.startsWith("/museum/")
   useEffect(() => {
@@ -49,29 +57,31 @@ function AnimatedRoutes({ lang }: { lang: Language }) {
             transition={{ duration: 0.4 }}
             className="site-container min-h-[60vh] min-w-0"
           >
-            <div className={isHome || isCatalog ? "w-full" : "max-w-4xl"}>
-              <Routes location={location}>
-                <Route path="/" element={<Home lang={lang} />} />
-                <Route path="/profile" element={<Profile lang={lang} />} />
-                <Route path="/activities/:activityId" element={<ActivityDetails lang={lang} />} />
-                <Route path="/activities" element={<Activities lang={lang} />} />
-                <Route path="/venues/:venueId" element={<VenueDetails lang={lang} />} />
-                <Route path="/museum/venues" element={<VenueArchive lang={lang} />} />
-                <Route path="/museum/performers" element={<PerformerArchive lang={lang} />} />
-                <Route path="/museum/performers/:performerId" element={<PerformerArchive lang={lang} />} />
-                <Route path="/museum/staff/:staffId" element={<StaffDetails lang={lang} />} />
-                <Route path="/museum/activities" element={<PastActivities lang={lang} />} />
-                <Route path="/tickets" element={<TicketInfo lang={lang} />} />
-                <Route path="/museum" element={<Museum lang={lang} />} />
-                <Route path="/museum/credits" element={<Credits lang={lang} />} />
-                <Route path="/museum/programs" element={<Programs lang={lang} />} />
-                <Route path="/museum/programs/:activityId" element={<ProgramDetails lang={lang} />} />
-                <Route path="/museum/daily-posts" element={<DailyPosts lang={lang} />} />
-                <Route path="/museum/accounts" element={<ArchivedAccounts lang={lang} />} />
-                <Route path="/museum/media" element={<Media lang={lang} />} />
-                <Route path="/about" element={<About lang={lang} />} />
-              </Routes>
-            </div>
+            <PageScroll location={location} action={action} positions={positions.current}>
+              <div className={isHome || isCatalog ? "w-full" : "max-w-4xl"}>
+                <Routes location={location}>
+                  <Route path="/" element={<Home lang={lang} />} />
+                  <Route path="/profile" element={<Profile lang={lang} />} />
+                  <Route path="/activities/:activityId" element={<ActivityDetails lang={lang} />} />
+                  <Route path="/activities" element={<Activities lang={lang} />} />
+                  <Route path="/venues/:venueId" element={<VenueDetails lang={lang} />} />
+                  <Route path="/museum/venues" element={<VenueArchive lang={lang} />} />
+                  <Route path="/museum/performers" element={<PerformerArchive lang={lang} />} />
+                  <Route path="/museum/performers/:performerId" element={<PerformerArchive lang={lang} />} />
+                  <Route path="/museum/staff/:staffId" element={<StaffDetails lang={lang} />} />
+                  <Route path="/museum/activities" element={<PastActivities lang={lang} />} />
+                  <Route path="/tickets" element={<TicketInfo lang={lang} />} />
+                  <Route path="/museum" element={<Museum lang={lang} />} />
+                  <Route path="/museum/credits" element={<Credits lang={lang} />} />
+                  <Route path="/museum/programs" element={<Programs lang={lang} />} />
+                  <Route path="/museum/programs/:activityId" element={<ProgramDetails lang={lang} />} />
+                  <Route path="/museum/daily-posts" element={<DailyPosts lang={lang} />} />
+                  <Route path="/museum/accounts" element={<ArchivedAccounts lang={lang} />} />
+                  <Route path="/museum/media" element={<Media lang={lang} />} />
+                  <Route path="/about" element={<About lang={lang} />} />
+                </Routes>
+              </div>
+            </PageScroll>
           </motion.div>
         </AnimatePresence>
       </Suspense>

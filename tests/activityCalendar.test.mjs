@@ -15,6 +15,7 @@ const {
   getAvailableCalendarEventKinds,
   getCalendarOccurrences,
   buildActivityCalendar,
+  buildTicketCalendar,
   occurrenceHasCalendarEventKinds,
 } = await server.ssrLoadModule("/src/utils/activityCalendar.ts")
 const { compareActivitiesByStart } = await server.ssrLoadModule("/src/utils/activityStatus.ts")
@@ -318,4 +319,36 @@ test("UIDs are deterministic across language, metadata changes, download time an
   assert.deepEqual(first, second)
   assert.deepEqual(first, afterMetadataChange)
   assert.equal(new Set(first).size, 2)
+})
+
+test("lottery deadlines use the viewer's day, a one-day alarm and the specific application link", async () => {
+  const entry = {
+    type: { ja: "先行抽選", en: "Advance lottery" },
+    endAt: "2027-01-01T00:30", timeZone: "Asia/Tokyo", link: "https://example.com/apply",
+  }
+  const event = { ...activity, timeZone: "America/New_York" }
+  const viewer = { ...options, timeZone: "America/Los_Angeles" }
+  const ics = unfold(await buildTicketCalendar(event, entry, "en", viewer))
+  assert.match(ics, /DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101/)
+  assert.match(ics, /BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-P1D/)
+  assert.match(ics, /2026-12-31 07:30 \(America\/Los_Angeles\)/)
+  assert.match(ics, /2027-01-01 00:30 \(Asia\/Tokyo\)/)
+  assert.ok(ics.includes("URL:" + entry.link))
+  assert.doesNotMatch(ics, /LOCATION:/)
+  const uid = text => text.match(/UID:(.*)/)[1]
+  assert.equal(uid(ics), uid(unfold(await buildTicketCalendar(event, entry, "ja", options))))
+  const second = { ...entry, type: { ja: "二次抽選", en: "Second lottery" } }
+  assert.notEqual(uid(ics), uid(unfold(await buildTicketCalendar(event, second, "en", viewer))))
+})
+
+test("date-only lottery deadlines stay on the authored date and invalid or missing deadlines are skipped", async () => {
+  const entry = { type: { ja: "抽選", en: "Lottery" }, endAt: "2027-03-14" }
+  const event = { ...activity, timeZone: "America/New_York" }
+  const ics = await buildTicketCalendar(event, entry, "ja", options)
+  assert.match(ics, /DTSTART;VALUE=DATE:20270314\r\nDTEND;VALUE=DATE:20270315/)
+  for (const endAt of [undefined, "2027-02-30", "2027-03-14T02:30"]) {
+    assert.equal(await buildTicketCalendar(event, { ...entry, endAt }, "ja", options), null)
+  }
+  const sale = { ...entry, type: { ja: "一般発売（先着）", en: "General sale" } }
+  assert.equal(await buildTicketCalendar(event, sale, "ja", options), null)
 })

@@ -53,7 +53,7 @@ export default function AddToCalendar({ activity, lang, now, extraAction, extraP
     })
   }
 
-  if (!displayOccurrences.length) return extraAction ? <div className="mt-3">{extraAction}{extraPanel}</div> : null
+  if (!displayOccurrences.length) return extraAction ? <div className="mt-4">{extraAction}{extraPanel}</div> : null
 
   return (
     <ActivityPerformanceDetails
@@ -79,7 +79,7 @@ export default function AddToCalendar({ activity, lang, now, extraAction, extraP
         )}
       </>}</>}
       toolbarPanel={<>{extraPanel}{settingsOpen && availableEventKinds.length > 1 && (
-        <fieldset id={settingsId} className="mt-3 rounded border grid-line bg-coco-ink/2.5 px-3 py-3 dark:bg-white/2.5">
+        <fieldset id={settingsId} className="activity-disclosure-panel mt-3 px-3 py-3">
           <legend className="sr-only">{t.calendar_options}</legend>
           <div className="flex flex-wrap gap-2">
             {availableEventKinds.map((kind) => {
@@ -108,7 +108,7 @@ export default function AddToCalendar({ activity, lang, now, extraAction, extraP
         if (!canMark && !canExport) return null
         const label = [key.replace("T", " "), occurrence.label?.[lang]].filter(Boolean).join(" · ")
         return (
-          <div className="flex min-w-0 max-w-full flex-wrap items-start gap-x-1">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1">
             {canMark && <button type="button" aria-pressed={saved}
               aria-label={`${t.attendance_toggle} · ${label}`}
               className={`${rowActionClass} focus-visible:outline-violet-500 ${saved ? "bg-violet-500/10 text-violet-700 hover:bg-violet-500/15 dark:text-violet-300" : "text-coco-ink/65 hover:bg-violet-500/8"}`}

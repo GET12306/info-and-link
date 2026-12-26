@@ -367,6 +367,11 @@
       date: "2026-12-11"
     - url: "https://x.com/cocohayashi515/status/2133906321514918140"
       date: "2026-12-18"
+    - url: "https://x.com/cocohayashi515/status/2136435680012382568"
+      date: "2026-12-25"
+      label:
+        ja: "いよいよ、イベント当日"
+        en: "The day of the event is finally here"
 - activityId: "2026-liberte-first-act"
   kind: "photo"
   platform: "x"
@@ -1356,6 +1361,11 @@
       label:
         ja: "コメント到着"
         en: "Comment from Coco"
+    - url: "https://x.com/aoi_score2027/status/2136034716885410252"
+      date: "2026-12-24"
+      label:
+        ja: " 稽古場からお写真"
+        en: " Photos from the rehearsal space"
 - activityId: "2027-01-score-musical-friends"
   kind: "post"
   platform: "x"
@@ -1493,6 +1503,11 @@
       label:
         ja: "お知らせ"
         en: "Announcement"
+    - url: "https://x.com/cocohayashi515/status/2136769714672255058"
+      date: "2026-12-26"
+      label:
+        ja: "1周年記念イベント ありがとうございました"
+        en: "Thank You for Attending 1st Anniversary Event"
 - activityId: "2026-piano-bar-claps-2"
   kind: "post"
   platform: "x"
@@ -1780,6 +1795,11 @@
       label:
         ja: "粟島瑞丸"
         en: "Mizumaru Awashima"
+    - url: "https://x.com/koyamamomoyo/status/2135377594711429129"
+      date: "2026-12-22"
+      label:
+        ja: "ここちゃんと写真集を交換"
+        en: "Exchanging photo books with Coco chan"
 - activityId: "2027-01-reading-minamoto"
   kind: "post"
   platform: "x"
@@ -2019,3 +2039,39 @@
       label:
         ja: "必ず、会いましょう"
         en: "Let's definitely meet up."
+- activityId: "maison-de-coco"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "公式ポスト"
+    en: "Official Posts"
+  links:
+    - url: "https://x.com/PodcastsMs_jp/status/2136386472659874191"
+      date: "2026-12-25"
+      label:
+        ja: "明日は南青山に集合"
+        en: "Let's meet in Minami-Aoyama tomorrow."
+- activityId: "maison-de-coco"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "ココポスト"
+    en: "Coco's Posts"
+  links:
+    - url: "https://x.com/cocohayashi515/status/2136450141557272739"
+      date: "2026-12-25"
+      label:
+        ja: "メゾココ内で語っているようなクリスマスは送れておりません。"
+        en: "I haven't been able to celebrate Christmas the way it's described in the radio."
+- activityId: "2026-12-maison-de-coco-1st-anniversary-event"
+  kind: "post"
+  platform: "x"
+  title:
+    ja: "事務所ポスト"
+    en: "Agency Posts"
+  links:
+    - url: "https://x.com/LIBERTE__2024/status/2136761876575064064"
+      date: "2026-12-26"
+      label:
+        ja: "2027年もよろしくお願いいたします"
+        en: "We look forward to your continued support in 2027."

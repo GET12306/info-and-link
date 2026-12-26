@@ -129,11 +129,11 @@ function PerformanceSchedulePanel({ displayPerformances, lang, startLabel, rende
     return groups
   }, [])
 
-  return <div className="overflow-hidden rounded border grid-line bg-coco-ink/2.5 dark:bg-white/2.5">
+  return <div className="activity-disclosure-panel @container overflow-hidden">
     {performancesByDate.map(([date, datePerformances]) => (
       <div
         key={date}
-        className="grid gap-2 border-b grid-line px-4 py-3 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5"
+        className="grid gap-2 border-b grid-line px-4 py-3 last:border-b-0 @2xl:grid-cols-[9rem_minmax(0,1fr)] @2xl:items-center @2xl:gap-5"
       >
         <time
           dateTime={date}
@@ -141,16 +141,16 @@ function PerformanceSchedulePanel({ displayPerformances, lang, startLabel, rende
         >
           {formatDate(date, lang)}
         </time>
-        <ul className="space-y-1.5">
+        <ul className="min-w-0">
           {datePerformances.map((performance) => {
             const timeItems = getTimeItems(performance, lang, startLabel)
             const { link, status, description } = performance.occurrence
             return (
               <li
                 key={`${performance.startAt ?? performance.date}-${performance.label ?? ""}`}
-                className="flex flex-wrap items-start gap-x-3 gap-y-0.5 border-b grid-line py-2 first:pt-0 last:border-b-0 last:pb-0"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b grid-line py-3 first:pt-0 last:border-b-0 last:pb-0"
               >
-                <div className={`min-w-0 space-y-1 ${renderPerformanceAction ? "flex-[1_1_13rem]" : "flex-[1_1_9rem]"}`}>
+                <div className={`min-w-0 space-y-1 ${renderPerformanceAction ? "basis-full @2xl:flex-[1_1_13rem]" : "flex-[1_1_9rem]"}`}>
                   {link && status !== "expired" && isHttpUrl(link) ? (
                     <ExternalAnchor href={link} className="block text-xs font-medium text-coco-ink/65 transition-colors hover:text-coco-accent">
                       {performance.label ?? TRANSLATIONS[lang].performance_schedule}
@@ -164,14 +164,14 @@ function PerformanceSchedulePanel({ displayPerformances, lang, startLabel, rende
                     {timeItems.map((item) => (
                       <span
                         key={`${item.dateTime}-${item.label}`}
-                        className="inline-flex items-baseline gap-1.5"
+                        className="inline-flex min-w-0 items-center gap-1.5"
                       >
                         <span className="text-xs text-coco-ink/45">
                           {item.label}
                         </span>
                         <time
                           dateTime={item.dateTime}
-                          className="text-sm leading-6 text-coco-ink/65"
+                          className="text-sm leading-6 tabular-nums text-coco-ink/65"
                         >
                           {item.time}
                         </time>

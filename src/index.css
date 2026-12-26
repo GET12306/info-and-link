@@ -84,6 +84,91 @@
 .catalog-toolbar select, .catalog-toolbar input { width: 100%; min-width: 0; min-height: 2.5rem; border: 1px solid color-mix(in srgb, var(--color-coco-ink) 15%, transparent); border-radius: .25rem; padding: .375rem .625rem; background: var(--color-coco-bg); color: var(--color-coco-ink); font-size: .8125rem; }
 @container (min-width: 46rem) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.activity-actions .catalog-disclosure > summary {
-  @apply min-h-11 rounded-md bg-coco-ink/5 px-3 py-3 text-sm leading-5;
+.activity-disclosure-panel {
+  @apply rounded border border-coco-ink/5 bg-coco-ink/2.5 dark:bg-white/2.5;
+}
+
+.activity-resources {
+  @apply grid min-w-0 grid-cols-1 gap-3;
+  container-type: inline-size;
+}
+
+.activity-resources .resource-entry {
+  @apply grid-cols-1 gap-2 last:pb-0;
+}
+
+.activity-resources .resource-meta {
+  @apply flex-row items-center self-start;
+}
+
+.activity-resources .resource-meta > span {
+  @apply leading-5;
+}
+
+.activity-resources .resource-single > li {
+  @apply py-0;
+}
+
+.activity-resources .catalog-disclosure {
+  @apply min-w-0 rounded-lg bg-coco-ink/5;
+  container-type: inline-size;
+}
+
+.activity-resources .resource-entry .catalog-disclosure {
+  @apply mt-2;
+}
+
+.activity-resources .catalog-disclosure > summary {
+  @apply flex min-h-11 list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm leading-5 text-coco-ink/75 hover:bg-coco-ink/5 hover:text-coco-accent;
+  overflow-wrap: anywhere;
+}
+
+.activity-resources summary::-webkit-details-marker {
+  display: none;
+}
+
+.activity-resources summary::after {
+  content: "";
+  @apply mr-1 h-2 w-2 shrink-0 rotate-45 border-r border-b opacity-70;
+}
+
+.activity-resources details[open] > summary::after {
+  @apply -rotate-135;
+}
+
+.activity-resources .catalog-disclosure > div {
+  @apply mx-3 border-t border-coco-ink/10 py-3;
+}
+
+.activity-resources .resource-links {
+  @apply grid-cols-1 gap-y-0;
+}
+
+.activity-resources .resource-links > li {
+  @apply relative flex min-h-11 items-center rounded-md py-1 hover:bg-coco-ink/5;
+}
+
+.activity-resources .resource-links a::after {
+  content: "";
+  @apply absolute inset-0;
+}
+
+.activity-resources .catalog-disclosure:has(> div > .resource-links) > div {
+  @apply py-1;
+}
+
+@container (min-width: 30rem) {
+  .activity-resources .resource-entry {
+    @apply grid-cols-[6.5rem_minmax(0,1fr)] gap-3;
+  }
+
+  .activity-resources .resource-meta {
+    @apply flex-col items-start;
+  }
+}
+
+@container (min-width: 35rem) {
+  .activity-resources .resource-links {
+    @apply grid-cols-2;
+  }
 }

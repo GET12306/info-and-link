@@ -2,6 +2,7 @@ import type { Activity, TicketEntry } from "../types"
 import { getCurrentActivities } from "./activityStatus"
 import { getJapanDateTimeKey, normalizeJapanDateTimeKey } from "./japanTime"
 import { dateTimeForViewer, instantFromSourceKey, sourceTimeZone, viewerTimeZone } from "./timeZone"
+import { isCalendarDate, isCalendarDateTime } from "./contentValidation"
 import { formatScheduleDateTime } from "./scheduleDisplay"
 
 export type TicketStatus = "upcoming" | "open" | "past" | "tba"
@@ -26,15 +27,25 @@ export function getTicketEntryPrice(activity: Activity, entry: TicketEntry) {
   return entry.price ?? activity.ticketInfo?.price
 }
 
+// A date without a time is a calendar day, not midnight in the source zone.
+function ticketTimeForViewer(value: string, sourceZone: string, viewerZone: string) {
+  if (isCalendarDate(value)) return value
+  if (!isCalendarDateTime(value)) return null
+  const instant = instantFromSourceKey(value, sourceZone)
+  return instant === null ? null : dateTimeForViewer(instant, viewerZone)
+}
+
+export function getLotteryDeadline(entry: TicketEntry, activityTimeZone?: string, viewerZone = viewerTimeZone()) {
+  if (!entry.endAt || !(/抽選|抽せん|プレリザーブ/.test(entry.type.ja) || /\blottery\b/i.test(entry.type.en))) return null
+  return ticketTimeForViewer(entry.endAt, sourceTimeZone(entry.timeZone ?? activityTimeZone), viewerZone)
+}
+
 export function getTicketDisplaySchedule(entry: TicketEntry, activityTimeZone?: string) {
-  const timeZone = sourceTimeZone(entry.timeZone ?? activityTimeZone)
-  const format = (value: string, boundary: "start" | "end") => {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return formatScheduleDateTime(value)
-    const instant = instantFromSourceKey(value, timeZone, boundary)
-    return formatScheduleDateTime(instant === null ? value : dateTimeForViewer(instant, viewerTimeZone()))
-  }
-  const start = entry.startAt ? format(entry.startAt, "start") : null
-  const end = entry.endAt ? format(entry.endAt, "end") : null
+  const zone = sourceTimeZone(entry.timeZone ?? activityTimeZone)
+  const viewer = viewerTimeZone()
+  const format = (value: string) => formatScheduleDateTime(ticketTimeForViewer(value, zone, viewer) ?? value)
+  const start = entry.startAt ? format(entry.startAt) : null
+  const end = entry.endAt ? format(entry.endAt) : null
   return start && end ? `${start} – ${end}` : start ?? end
 }
 

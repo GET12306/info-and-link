@@ -121,7 +121,16 @@ svg { width: 16px; height: 16px; flex: 0 0 auto; }
   transition: .16s ease;
   white-space: nowrap;
 }
-.editor-header .secondary-button, .editor-header a { border-color: #4e4743; color: #f4efeb; }
+.editor-header a { border-color: #4e4743; color: #f4efeb; }
+.editor-header .secondary-button {
+  border-color: #f5d1d8;
+  background: #fce8ec;
+  color: #8e1733;
+}
+.editor-header .secondary-button:hover:not(:disabled) {
+  border-color: #f4acbc;
+  background: #f9d6df;
+}
 .editor-header .reload-button {
   border-color: #fff;
   background: #fff;
@@ -130,7 +139,7 @@ svg { width: 16px; height: 16px; flex: 0 0 auto; }
 }
 .editor-header .reload-button svg { color: var(--accent); }
 .primary-button { border-color: var(--accent) !important; background: var(--accent) !important; color: white !important; }
-.secondary-button { background: var(--panel) !important; }
+button.secondary-button { background: var(--panel); }
 .danger-button { color: var(--danger) !important; background: #fff8f7 !important; border-color: #f2c7c2 !important; }
 button:hover:not(:disabled), .header-actions a:hover { transform: translateY(-1px); border-color: var(--accent); }
 button:disabled { opacity: .42; cursor: not-allowed; }

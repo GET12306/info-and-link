@@ -1,4 +1,4 @@
-import { useId, useState } from "react"
+import { useId, useState, type ReactNode } from "react"
 import { Radio } from "lucide-react"
 import { Link } from "react-router-dom"
 import type { Activity, ActivityPerformance, Language } from "../types"
@@ -27,7 +27,7 @@ function EpisodeDate({ episode, activity, lang }: { episode: ActivityPerformance
   </time>
 }
 
-export default function ProgramEpisodes({ activity, lang, full = false, compact = false, selectedPublishedAt, scope = "published", showResources = true }: {
+export default function ProgramEpisodes({ activity, lang, full = false, compact = false, selectedPublishedAt, scope = "published", showResources = true, extraAction, extraPanel }: {
   activity: Activity
   lang: Language
   full?: boolean
@@ -36,6 +36,8 @@ export default function ProgramEpisodes({ activity, lang, full = false, compact 
   scope?: "published" | "all"
   /** Disable when the parent already renders the complete grouped resources. */
   showResources?: boolean
+  extraAction?: ReactNode
+  extraPanel?: ReactNode
 }) {
   const t = TRANSLATIONS[lang]
   const now = useJapanNow()
@@ -57,7 +59,7 @@ export default function ProgramEpisodes({ activity, lang, full = false, compact 
     <button type="button" disabled={currentPage === pageCount - 1} onClick={() => setPage(currentPage + 1)} className="min-h-11 rounded border grid-line px-3 transition-colors hover:text-coco-accent disabled:cursor-default disabled:opacity-35">{t.program_episode_next}</button>
   </nav>
 
-  const list = <ol className="overflow-hidden rounded border grid-line bg-coco-ink/2.5 dark:bg-white/2.5">
+  const list = <ol className="activity-disclosure-panel overflow-hidden">
     {visibleEpisodes.map(episode => {
       const url = programEpisodeLink(episode)
       const key = performanceDateKey(episode)
@@ -97,13 +99,18 @@ export default function ProgramEpisodes({ activity, lang, full = false, compact 
   if (compact) return <CatalogDisclosure deferMount label={disclosureLabel}>{recentPanel}</CatalogDisclosure>
 
   return <div className="mt-4 min-w-0">
-    <ActivityDisclosureButton
-      label={disclosureLabel}
-      icon={<Radio className="h-3.5 w-3.5" aria-hidden="true" />}
-      open={open}
-      panelId={panelId}
-      onClick={() => setOpen(!open)}
-    />
+    <div className="flex flex-wrap items-center gap-2">
+      <ActivityDisclosureButton
+        label={disclosureLabel}
+        shortLabel={scope === "all" && lang === "en" ? t.performance_schedule_short : disclosureLabel}
+        icon={<Radio className="h-3.5 w-3.5" aria-hidden="true" />}
+        open={open}
+        panelId={panelId}
+        onClick={() => setOpen(!open)}
+      />
+      {extraAction}
+    </div>
     <div id={panelId} hidden={!open} className="mt-3">{open && recentPanel()}</div>
+    {extraPanel}
   </div>
 }

@@ -1475,8 +1475,10 @@
   editorSources:
     - label: "林鼓子FC・首次先行公告"
       url: "https://fan.pia.jp/cocohayashi/ticket/detail/13/"
-    - label: "チケットぴあ・两轮先行及受付状态"
+    - label: "チケットぴあ・两轮抽选及 FC 先到先得"
       url: "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672537"
+    - label: "チケットぴあ・FC 先到先得，昼夜两场与发售期间"
+      url: "https://t.pia.jp/pia/ticketInformation.do?eventCd=2645584&rlsCd=002"
     - label: "FC 官方活动概要・主催、企画制作及协力"
       url: "https://fan.pia.jp/cocohayashi/news/detail/102/?page=1&ptag=NEWS"
   ticketInfo:
@@ -1495,6 +1497,13 @@
         description:
           ja: "林鼓子公式ファンクラブ有料会員限定。12月23日18:00頃から順次当落発表（日本時間）。"
           en: "Paid fan club members only. Results from around 18:00 JST on Dec 23."
+      - type: { ja: "林鼓子FC先行（先着）", en: "Coco Hayashi fan club presale (first come, first served)" }
+        startAt: "2026-12-24T12:00"
+        endAt: "2027-01-11T23:59"
+        link: "https://t.pia.jp/pia/ticketInformation.do?eventCd=2645584&rlsCd=002"
+        description:
+          ja: "ファンクラブ会員向け。昼・夜の両公演が対象。予定枚数に達し次第終了。"
+          en: "For fan club members. Both the matinee and evening shows are eligible, while tickets last."
     price:
       ja: "チケット：8,000円(全席指定・税込) ※来場者プレゼント/お見送り付き"
       en: "Tickets: 8,000 yen (all reserved seating, tax included) *Includes a gift and a send-off"
@@ -5360,12 +5369,16 @@
     en: "As Taki Shiina"
   link: "https://bang-dream.com/events/mygo_9th_hongkong/"
   editorSources:
-    - label: "BanG Dream! 官方活动页・主催及特别协力"
+    - label: "BanG Dream! 官方活动页・主催、特别协力及 KKTIX／携程公开发售安排"
       url: "https://bang-dream.com/events/mygo_9th_hongkong/"
     - label: "林鼓子 FC 出演公告・主催及特别协力"
       url: "https://fan.pia.jp/cocohayashi/news/detail/89/"
     - label: "亚洲国际博览馆官方档案・主办单位"
       url: "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/mygo%21%21%21%21%21-live-in-hong-kong-2027/?ebmsid=27654&event_type=Concert"
+    - label: "KKTIX 选票页・2026-12-26 核查 A–D 四档售罄；11 月 25 日 13:00 为站内显示截止，实际停售时间未公布"
+      url: "https://kktix.com/events/mygo-9th-live-2027/registrations/new"
+    - label: "Trip.com 选票页・2026-12-26 核查 A–D 四档售罄"
+      url: "https://hk.trip.com/t/mygo-hk"
   ticketInfo:
     price:
       ja: "スタンディング A HK$1,788／B HK$1,488／C HK$988／D HK$788"
@@ -5381,11 +5394,23 @@
           en: "Name-verified lottery, one application per person, up to two tickets."
         link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
       - type:
-          ja: "一般発売（先着）"
-          en: "General sale (first come, first served)"
+          ja: "KKTIX 一般発売（先着・完売）"
+          en: "KKTIX general sale (first come, first served, sold out)"
         startAt: "2026-11-25T12:00"
-        endAt: "2026-12-01"
         link: "https://asiaworld-expo.kktix.cc/events/mygo-9th-live-2027"
+        description:
+          ja: "12月26日時点でA〜Dの全券種が完売。"
+          en: "All four ticket tiers (A–D) were sold out when checked on Dec 26."
+        endAt: "2026-11-25T13:00"
+      - type:
+          ja: "携程／Trip.com 第1次一般発売（先着）"
+          en: "Ctrip / Trip.com first general sale (first come, first served)"
+        startAt: "2026-11-25T12:00"
+        endAt: "2026-12-17T12:00"
+        link: "https://hk.trip.com/t/mygo-hk"
+        description:
+          ja: "予定枚数に達し次第終了。公演当日に本人確認書類と購入時のQRコードを提示し、会場で実券に引き換え。12月26日時点でA〜Dの全券種が完売。"
+          en: "Sale subject to availability. Present the registered ID and booking QR code at the venue on show day to collect the physical ticket. All four tiers were sold out when checked on Dec 26."
 
 - id: "2026-10-bang-dream-our-notes-daran-tv-1"
   category: "Program"
@@ -5412,9 +5437,9 @@
           at: "11:30"
   venueIds: [ "kanadevia-hall" ]
   editorSources:
-    - label: "主办方・两部共通票、附赠品与两轮抽选"
+    - label: "主办方・两部共通票、附赠品、先行抽选及一般发售"
       url: "https://bushiroad.com/2027newyear_launch_event"
-    - label: "イープラス・两轮抽选起止时刻及受付状态"
+    - label: "イープラス・各轮申请时段及一般发售截止时刻"
       url: "https://eplus.jp/bushiroad-2027newyear/"
     - label: "株式会社ブシロード发布的2027年主催活动公告（含本活动和20周年纪念 Live）"
       url: "https://prtimes.jp/main/html/rd/p/000009640.000014827.html"
@@ -5430,6 +5455,9 @@
           en: "Second advance lottery"
         startAt: "2026-11-19T12:00"
         endAt: "2026-12-06T23:59"
+      - type: { ja: "一般発売（先着）", en: "General sale (first come, first served)" }
+        startAt: "2026-12-26T12:00"
+        endAt: "2027-01-08T12:30"
     price:
       ja: "第1部・第2部共通 3,000円（税込・別途ドリンク代必須）。20周年記念卓上カレンダー付き。"
       en: "¥3,000 for both parts, including tax and a 20th anniversary desk calendar. A separate drink fee is required."
@@ -5490,6 +5518,8 @@
   editorSources:
     - label: "ANISAMA FUKUOKA 2027 官方售票日程及已结束轮次"
       url: "https://anisama.tv/2027/fukuoka/tickets/index.html"
+    - label: "日本旅行・tabiwa 旅行套票受理截止及满额结束条件"
+      url: "https://www.nta.co.jp/jrodekakenet/pia/event/anisama-fukuoka/"
     - label: "官方 INFORMATION・主催、协赞、后援及协力"
       url: "https://anisama.tv/2027/fukuoka/"
   ticketInfo:
@@ -5559,6 +5589,7 @@
           en: "For wheelchair or assistance dog users, pregnant attendees and people with physical disabilities. Up to 2 tickets including 1 companion. Show proof at Gate 5. Results around noon Jan 15. Payment due Jan 18 at 23:59 JST. Cards charged immediately upon selection."
       - type: { ja: "アニサマ公式ツアー「tabiwaトラベル」（先着）", en: "Official tabiwa Travel packages (first come, first served)" }
         startAt: "2026-12-18T12:00"
+        endAt: "2027-02-28"
         link: "https://www.nta.co.jp/jrodekakenet/pia/event/anisama-fukuoka/"
         price: { ja: "出発地・席種・旅行プランにより異なります", en: "Varies by departure point, seat and package" }
         description:
@@ -5767,7 +5798,7 @@
     en: "Bushiroad 20th Anniversary Live"
   link: "https://live.bushiroad-music.com/bushiroad_20thlive/"
   editorSources:
-    - label: "公演官网・2026-12-20 尚无详细 Staff 名单"
+    - label: "公演官网・最速先行申请券随纪念书发售，受理期间待公布；2026-12-20 尚无详细 Staff 名单"
       url: "https://live.bushiroad-music.com/bushiroad_20thlive/"
     - label: "株式会社ブシロード2027年主催活动公告，20周年纪念 Live 在列"
       url: "https://prtimes.jp/main/html/rd/p/000009640.000014827.html"
@@ -5780,11 +5811,11 @@
     entries:
       - type:
           ja: "最速先行抽選"
-          en: "First Lottery"
-        scheduleLabel: "2027-01-08"
+          en: "Earliest advance lottery"
+        scheduleLabel: "TBA"
         description:
-          ja: "申込の詳細は後日公開いたします。"
-          en: "Details will be announced at a later date."
+          ja: "2027年1月8日発売の「ブシロード20周年記念 アニバーサリーブック」に申込券を封入。受付期間・チケット料金は後日発表。"
+          en: "An application voucher is included in the Bushiroad 20th Anniversary Book, out January 8, 2027. Application dates and ticket prices are to be announced."
     link: "https://live.bushiroad-music.com/bushiroad_20thlive/"
   startDate: "2027-06-12"
   endDate: "2027-06-13"
@@ -5893,12 +5924,16 @@
     ja: "ミュージカルコンサートの全10公演に出演。"
     en: "Appears in all ten performances of the musical theater concert."
   editorSources:
-    - label: "主办方最新日程、轮换嘉宾与票务、公演官网・最新监修、构成演出、音乐监督、全部 Staff 及主催共催"
+    - label: "公演官网・日程、轮换嘉宾、Staff、主催共催及当日券"
       url: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/"
     - label: "粉丝俱乐部先行抽选与公布时间"
       url: "https://fan.pia.jp/cocohayashi/ticket/detail/11/"
-    - label: "Ticket Pia 先行抽选与结果时间"
+    - label: "Ticket Pia・先行抽选、结果时间及一般发售截止"
       url: "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672465"
+    - label: "ローチケ・一般发售及网上受理截止"
+      url: "https://l-tike.com/score/"
+    - label: "イープラス・一般发售分场截止"
+      url: "https://eplus.jp/score/"
     - label: "AOI Pro. 主办方公告・首次制作名单"
       url: "https://www.aoi-pro.com/jp/news/20261102/76679/"
   performances:
@@ -5984,13 +6019,35 @@
         description:
           ja: "チケットぴあ、ローソンチケット、イープラスで受付。"
           en: "Apply through Ticket Pia, Lawson Ticket, or eplus."
-      - type:
-          ja: "一般発売（先着）"
-          en: "General sale (first come, first served)"
+      - type: { ja: "チケットぴあ一般発売（先着）", en: "Ticket Pia general sale (first come, first served)" }
         startAt: "2026-12-19T10:00"
+        endAt: "2027-01-12T23:59"
+        link: "https://w.pia.jp/t/score/"
         description:
-          ja: "チケットぴあ（Pコード：546-564）／ローソンチケット（Lコード：33046）／イープラス。未就学児入場不可。"
-          en: "Ticket Pia (P code 546-564) / Lawson Ticket (L code 33046) / eplus. Preschool children are not admitted."
+          ja: "Pコード：546-564。未就学児入場不可。"
+          en: "P code 546-564. Preschool children are not admitted."
+      - type: { ja: "ローソンチケット一般発売（先着）", en: "Lawson Ticket general sale (first come, first served)" }
+        startAt: "2026-12-19T10:00"
+        endAt: "2027-01-12T22:00"
+        link: "https://l-tike.com/score/"
+        description:
+          ja: "Lコード：33046。Web受付は1月12日22:00まで。販売期間は同日23:59まで。未就学児入場不可。"
+          en: "L code 33046. Online sales close at 22:00 JST on Jan 12. The overall sale ends at 23:59 that day. Preschool children are not admitted."
+      - type: { ja: "イープラス一般発売（先着）", en: "eplus general sale (first come, first served)" }
+        startAt: "2026-12-19T10:00"
+        endAt: "2027-01-12T18:00"
+        link: "https://eplus.jp/score/"
+        description:
+          ja: "各回の締切は18:00。1月9日公演は1月6日、1月10日・11日・13日公演は1月7日、1月14日公演は1月11日、1月15日公演は1月12日まで。未就学児入場不可。"
+          en: "All cutoffs are at 18:00 JST. Jan 9 show: Jan 6. Jan 10, 11 and 13 shows: Jan 7. Jan 14 show: Jan 11. Jan 15 shows: Jan 12. Preschool children are not admitted."
+      - type: { ja: "会場当日券（先着）", en: "Same-day tickets at the venue (first come, first served)" }
+        startAt: "2027-01-09"
+        endAt: "2027-01-15"
+        link: "https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/#faq"
+        price: { ja: "当日券料金は未発表", en: "Same-day prices TBA" }
+        description:
+          ja: "公演日のみ、各回の開演45分前から会場受付で販売。現金のみ。公演によって取り扱いがない場合あり。"
+          en: "On show days, sales begin at the venue desk 45 minutes before each performance. Cash only. Some performances may have no same-day tickets."
 - id: "2027-02-100-years-letter"
   category: "Reading"
   scheduleLabel: "2027.02.22-02.23"
@@ -6003,10 +6060,16 @@
       url: "https://100years-letter.com"
     - label: "三越剧场官方售票・脚本、演出"
       url: "https://mitsukoshi.mistore.jp/bunka/product/7050900000000000000003869289.html"
+    - label: "チケットぴあ・一般发售截止"
+      url: "https://t.pia.jp/pia/event/event.do?eventCd=2645394"
+    - label: "ローチケ・一般发售截止"
+      url: "https://l-tike.com/100yearsletter/"
+    - label: "イープラス・林鼓子出演场次的一般发售截止"
+      url: "https://eplus.jp/100years-letter/"
   description:
     ja: "結衣役"
     en: "As Yui"
-  venueIds: ["mitsukoshi-theater"]
+  venueIds: [ "mitsukoshi-theater" ]
   performances:
     - startAt: "2027-02-22T13:00"
       id: "show-01"
@@ -6035,11 +6098,21 @@
         startAt: "2026-11-24T18:00"
         endAt: "2026-11-29T23:59"
         scheduleLabel: "2026.11.24 18:00–11.29 23:59"
-      - type:
-          ja: "一般発売"
-          en: "General Sale"
+      - type: { ja: "チケットぴあ一般発売（先着）", en: "Ticket Pia general sale (first come, first served)" }
         startAt: "2026-12-12T12:00"
-        scheduleLabel: "2026.12.12 12:00"
+        endAt: "2027-02-04T23:59"
+        link: "https://t.pia.jp/pia/event/event.do?eventCd=2645394"
+      - type: { ja: "ローソンチケット一般発売（先着）", en: "Lawson Ticket general sale (first come, first served)" }
+        startAt: "2026-12-12T12:00"
+        endAt: "2027-01-31T22:00"
+        link: "https://l-tike.com/100yearsletter/"
+      - type: { ja: "イープラス一般発売（先着）", en: "eplus general sale (first come, first served)" }
+        startAt: "2026-12-12T12:00"
+        endAt: "2027-02-22T18:00"
+        link: "https://eplus.jp/100years-letter/"
+        description:
+          ja: "林鼓子出演回の締切：2月22日の昼・夜公演は2月21日18:00、2月23日の昼・夜公演は2月22日18:00。"
+          en: "For Coco Hayashi's performances, the Feb 22 shows close Feb 21 at 18:00 JST and the Feb 23 shows close Feb 22 at 18:00 JST."
 - id: "2026-11-mygo-radio-advertise-cafe"
   category: "Program"
   title:
@@ -6098,7 +6171,7 @@
         - { kind: "doors", at: "13:45" }
   link: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
   editorSources:
-    - label: "映画公式・両回とも上映79分＋舞台挨拶50分予定、登壇者、販売期間、全国同時生中継、2026-12-20 核对映画官网：舞台挨拶未公开专属工作人员或主催署名"
+    - label: "映画公式・両回とも上映79分＋舞台挨拶50分予定、登壇者、会场及全国同步转播票价与发售安排、2026-12-20 核对映画官网：舞台挨拶未公开专属工作人员或主催署名"
       url: "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php"
     - label: "チケットぴあ・公演概要と販売区分"
       url: "https://t.pia.jp/pia/event/event.do?eventCd=2692073"
@@ -6119,10 +6192,10 @@
         startAt: "2027-01-16T10:00"
         endAt: "2027-02-06T16:00"
         description: { ja: "1申込み2枚まで。予定枚数に達し次第終了。", en: "Up to 2 tickets per order, while supplies last." }
-      - type: { ja: "全国同時生中継ライブビューイング", en: "Nationwide cinema live viewing" }
+      - type: { ja: "全国同時生中継ライブビューイング（先着）", en: "Nationwide cinema live viewing (first come, first served)" }
         startAt: "2027-02-02T00:00"
         price: { ja: "一律 2,500円（税込）", en: "¥2,500 (tax included)" }
         link: "https://eigakan.org/theaterpage/schedule.php?t=nijigakumovie3"
         description:
-          ja: "両回の舞台挨拶を生中継。実施劇場は1月21日頃発表予定。各劇場で順次販売。ムビチケ・前売券は利用不可。"
-          en: "Both stage greetings will be broadcast live. Participating cinemas are due to be announced around Jan 21. Sales start separately at each cinema. Advance movie tickets, including MoviTicke, are not accepted."
+          ja: "両回の舞台挨拶を生中継。実施劇場は1月21日頃発表予定。2月2日0:00（日本時間）以降、各劇場で順次販売。予定枚数に達し次第終了。ムビチケ・前売券は利用不可。"
+          en: "Both stage greetings will be broadcast live. Participating cinemas are due to be announced around Jan 21. Sales begin from midnight JST on Feb 2, with times varying by cinema. Advance movie tickets, including MoviTicke, are not accepted."

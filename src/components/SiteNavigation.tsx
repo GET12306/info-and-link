@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from "react"
+import { createContext, useContext, useState, useLayoutEffect, useRef, type ReactNode } from "react"
+import { useIsPresent } from "motion/react"
 import { ArrowLeft } from "lucide-react"
 import { createPath, Link, useLocation, useNavigate, useNavigationType } from "react-router-dom"
 import { TRANSLATIONS } from "../i18n"
@@ -32,7 +33,13 @@ export function SiteBackLink({ lang, fallback, className }: {
 }) {
   const previous = usePreviousSitePage()
   const navigate = useNavigate()
-  const destination = previous ? { to: createPath(previous.entry), label: TRANSLATIONS[lang].back } : fallback
+  const isPresent = useIsPresent()
+  const currentDestination = previous ? { to: createPath(previous.entry), label: TRANSLATIONS[lang].back } : fallback
+  const lastDestination = useRef(currentDestination)
+  useLayoutEffect(() => {
+    if (isPresent) lastDestination.current = currentDestination
+  }, [currentDestination, isPresent])
+  const destination = isPresent ? currentDestination : lastDestination.current
   if (!destination) return null
 
   return <Link to={destination.to} replace className={className} onClick={event => {

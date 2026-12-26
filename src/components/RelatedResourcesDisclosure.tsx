@@ -39,8 +39,8 @@ function ResourceEntry({ resource, lang }: { resource: RelatedResource; lang: La
     (resourceLinkDetails(b).date ?? "").localeCompare(resourceLinkDetails(a).date ?? "")) : []
   const title = archiveText(resource.title, lang)
   const description = archiveText(resource.description, lang)
-  return <section className="grid gap-2 py-3 first:pt-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-3">
-    <div className="flex flex-wrap items-center gap-2 text-xs text-coco-ink/50 sm:flex-col sm:items-start">
+  return <section className="resource-entry grid gap-2 py-3 first:pt-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-3">
+    <div className="resource-meta flex flex-wrap items-center gap-2 text-xs text-coco-ink/50 sm:flex-col sm:items-start">
       {resource.date && <time dateTime={resource.date}>{resource.date}</time>}
       <span className="rounded-full bg-coco-accent/5 px-2 py-0.5 text-coco-ink/55">
         {t[`resource_kind_${resource.kind}`]}
@@ -51,11 +51,11 @@ function ResourceEntry({ resource, lang }: { resource: RelatedResource; lang: La
         ? <CatalogItemTitle>{title}</CatalogItemTitle>
         : <CatalogItemTitle href={resource.url} suffix={<ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 opacity-45" aria-hidden="true" />}>{title}</CatalogItemTitle>}
       {description && <p className="mt-1 text-xs leading-5 text-coco-ink/60">{description}</p>}
-      {collection && sortedLinks.length === 1 && <ul className="mt-1 min-w-0">
+      {collection && sortedLinks.length === 1 && <ul className="resource-single mt-1 min-w-0">
         <ResourceLink link={sortedLinks[0]} resource={resource} lang={lang} />
       </ul>}
       {collection && sortedLinks.length > 1 && <CatalogDisclosure nested label={t.related_resource_collection.replace("{count}", String(sortedLinks.length))}>
-        <ul className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
+        <ul className="resource-links grid min-w-0 grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
           {sortedLinks.map((link, index) => <ResourceLink key={`${resourceLinkDetails(link).url}-${index}`} link={link} index={index} resource={resource} lang={lang} />)}
         </ul>
       </CatalogDisclosure>}

@@ -1,6 +1,9 @@
+import { useLocation } from "react-router-dom"
+import { useRestoredLocation } from "../components/PageScroll"
 import { useEffect, useState } from "react"
 
 export function useActivityHighlight(activityId: string | undefined, prefix: string, navigationState: unknown) {
+  const restored = useRestoredLocation(useLocation().key)
   const [highlighted, setHighlighted] = useState<string | null>(null)
   useEffect(() => {
     if (!activityId) return
@@ -8,7 +11,7 @@ export function useActivityHighlight(activityId: string | undefined, prefix: str
     const frame = requestAnimationFrame(() => {
       const element = document.getElementById(`${prefix}${activityId}`)
       if (!element) return
-      element.scrollIntoView({ behavior: "smooth", block: "center" })
+      if (!restored) element.scrollIntoView({ behavior: "smooth", block: "center" })
       setHighlighted(activityId)
       timeout = window.setTimeout(() => setHighlighted(null), 2000)
     })
@@ -16,6 +19,6 @@ export function useActivityHighlight(activityId: string | undefined, prefix: str
       cancelAnimationFrame(frame)
       window.clearTimeout(timeout)
     }
-  }, [activityId, prefix, navigationState])
+  }, [activityId, prefix, navigationState, restored])
   return highlighted
 }

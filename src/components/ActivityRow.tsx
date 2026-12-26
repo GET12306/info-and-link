@@ -54,8 +54,8 @@ export default function ActivityRow({
               {categoryLabel}
             </div>
           )}
-          <div className="flex flex-wrap items-center gap-x-4">
-            <Link to={`/activities/${activity.id}`} className="break-words font-serif text-xl leading-relaxed hover:text-coco-accent">
+          <div className="flex min-w-0 flex-col items-start">
+            <Link to={`/activities/${activity.id}`} className="max-w-full break-words font-serif text-xl leading-relaxed hover:text-coco-accent">
               {activity.title[lang]} <ChevronRight className="inline h-4 w-4 text-coco-ink/50" aria-hidden="true" />
             </Link>
             <ExternalAnchor href={activity.link} className="inline-flex min-h-11 items-center gap-1 text-xs text-coco-ink/65 hover:text-coco-accent">

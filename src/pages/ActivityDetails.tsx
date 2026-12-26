@@ -44,13 +44,13 @@ export function ActivityOverview({ activity, lang, now }: { activity: Activity; 
     <header>
       <p className={heading}>{getActivityCategoryLabel(activity.category, t)} · {getActivityDisplaySchedule(activity) ?? activity.scheduleLabel}</p>
       <h1 className="font-serif text-3xl leading-snug sm:text-4xl">{activity.title[lang]}</h1>
-      {activity.description && <p className="mt-3 text-sm leading-6 text-coco-ink/65">{activity.description[lang]}</p>}
-      <div className="mt-2 flex flex-wrap gap-x-6">
+      <div className="flex flex-wrap gap-x-6">
         <ExternalAnchor className={link} href={activity.link}>{t.activity_site}<ArrowUpRight size={16} /></ExternalAnchor>
         {hasCurrentTicketInfo(activity, now) && <Link className={link} to="/tickets" state={{ ticketActivityId: activity.id }}>
           <Tickets size={16} />{t.ticket_info}
         </Link>}
       </div>
+      {activity.description && <p className="text-sm leading-6 text-coco-ink/65">{activity.description[lang]}</p>}
       <ActivityReferenceActions activity={activity} lang={lang} now={now} />
     </header>
     {(venues.length > 0 || activity.venueNote || activity.venue) && <section className="border-t grid-line pt-6">

@@ -6,6 +6,7 @@ import type { Activity, Language } from "../types"
 import { getPastActivities } from "../utils/activityStatus"
 import { ArchiveCatalog, CatalogDisclosure, CatalogFilterBar, CatalogGrid } from "../components/ArchiveCatalog"
 import ArchivedActivityEntry from "../components/ArchivedActivityEntry"
+import { useRestoredLocation } from "../components/PageScroll"
 import Loading from "../components/Loading"
 import useJapanNow from "../hooks/useJapanNow"
 import { ACTIVITY_CATEGORY_ORDER, type ActivityCategory } from "../config/activityCategories"
@@ -20,6 +21,7 @@ export default function PastActivities({ lang }: { lang: Language }) {
   const [params, setParams] = useSearchParams()
   const requestedActivityId = params.get("activity")
   const locationKey = useLocation().key
+  const restored = useRestoredLocation(locationKey)
   const filter = requestedActivityId ? "all" : ACTIVITY_CATEGORY_ORDER.find(category => category === params.get("category")) ?? "all"
   const activities = useMemo(() => getPastActivities(ACTIVITIES as Activity[], now), [now])
   const visible = filter === "all" ? activities : activities.filter(activity => activity.category === filter)
@@ -31,9 +33,9 @@ export default function PastActivities({ lang }: { lang: Language }) {
   ]
 
   useEffect(() => {
-    if (!requestedActivityId) return
+    if (!requestedActivityId || restored) return
     document.getElementById(`archive-activity-${requestedActivityId}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [requestedActivityId, locationKey])
+  }, [requestedActivityId, locationKey, restored])
 
   const setFilter = (category: ActivityFilter) => {
     const next = new URLSearchParams(params)

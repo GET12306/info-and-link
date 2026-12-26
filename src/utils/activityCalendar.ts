@@ -1,4 +1,6 @@
-import type { Activity, Language } from "../types"
+import { getLotteryDeadline, getTicketEntryLink } from "./ticketStatus"
+import { TRANSLATIONS } from "../i18n"
+import type { Activity, Language, TicketEntry } from "../types"
 import { isCalendarDate as validDate, isCalendarDateTime as validDateTime } from "./contentValidation"
 import { getActivityOccurrences, getWeeklyPerformances, type ActivityOccurrence } from "./activitySchedule"
 import {
@@ -268,6 +270,8 @@ interface CalendarExportEvent {
   allDay: boolean
   startInstant?: number
   endInstant?: number
+  description?: string
+  remindDayBefore?: boolean
 }
 
 export async function buildActivityCalendar(
@@ -334,6 +338,41 @@ export async function buildActivityCalendar(
   }
   if (!events.length) return null
 
+  return serializeCalendar(events, activity.link, getActivityCalendarLocation(activity, lang), options)
+}
+
+export async function buildTicketCalendar(
+  activity: Activity,
+  entry: TicketEntry,
+  lang: Language,
+  options: { generatedAt?: Date; timeZone?: string } = {}
+) {
+  const timeZone = getTimeZone(options.timeZone)
+  const deadline = getLotteryDeadline(entry, activity.timeZone, timeZone)
+  if (!deadline || !entry.endAt) return null
+  const source = sourceTimeZone(entry.timeZone ?? activity.timeZone)
+  const url = getTicketEntryLink(activity, entry)
+  const label = TRANSLATIONS[lang].ticket_deadline
+  const details = [deadline.includes("T") ? `${deadline.replace("T", " ")} (${timeZone})` : deadline]
+  if (source !== timeZone && deadline.includes("T")) {
+    details.push(`${entry.endAt.replace("T", " ")} (${source})`)
+  }
+  return serializeCalendar([{
+    identity: ["ticket", activity.id, entry.type.ja, entry.startAt, entry.endAt, source],
+    title: `${label} · ${entry.type[lang]} — ${activity.title[lang]}`,
+    description: [label, ...details, url].join("\n"),
+    allDay: true,
+    endAt: deadline,
+    remindDayBefore: true,
+  }], url, undefined, { ...options, timeZone })
+}
+
+async function serializeCalendar(
+  events: CalendarExportEvent[],
+  url: string,
+  location: string | undefined,
+  options: { generatedAt?: Date; timeZone?: string }
+) {
   const stamp = utcStamp(options.generatedAt ?? new Date())
   const timeZone = getTimeZone(options.timeZone)
   const timedDates = events.flatMap((event) => event.startInstant !== undefined && event.endInstant !== undefined
@@ -348,8 +387,8 @@ export async function buildActivityCalendar(
   for (const event of events) {
     lines.push("BEGIN:VEVENT", `UID:${await calendarEventUid(event.identity)}`, `DTSTAMP:${stamp}`,
       `SUMMARY:${escapeText(event.title)}`,
-      `URL:${new URL(activity.link).href}`)
-    const location = getActivityCalendarLocation(activity, lang)
+      `URL:${new URL(url).href}`)
+    if (event.description) lines.push(`DESCRIPTION:${escapeText(event.description)}`)
     if (location) lines.push(`LOCATION:${escapeText(location)}`)
     if (event.allDay) {
       const date = event.endAt.substring(0, 10)
@@ -362,6 +401,10 @@ export async function buildActivityCalendar(
         `DTSTART;TZID=${timeZone}:${zonedStamp(new Date(event.startInstant!), timeZone)}`,
         `DTEND;TZID=${timeZone}:${zonedStamp(new Date(event.endInstant!), timeZone)}`
       )
+    }
+    if (event.remindDayBefore) {
+      lines.push("TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P1D",
+        `DESCRIPTION:${escapeText(event.title)}`, "END:VALARM")
     }
     lines.push("END:VEVENT")
   }

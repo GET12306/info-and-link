@@ -26,17 +26,17 @@ export default function ActivityReferenceActions({ activity, lang, now }: {
     panelId={id}
     onClick={() => setOpen(value => !value)}
   />
-  const panel = button && <div id={id} hidden={!open} className="mt-3 rounded border grid-line p-3">
-    {open && <ActivityResourceList activityId={activity.id} resources={resources} lang={lang} />}
+  const panel = button && <div id={id} hidden={!open} className="activity-disclosure-panel mt-3 p-3 sm:p-4">
+    {open && <div className="activity-resources">
+      <ActivityResourceList activityId={activity.id} resources={resources} lang={lang} />
+    </div>}
   </div>
   const episodes = hasEpisodeArchive(activity)
   return <div className="activity-actions">
     {!episodes && !activity.recurrence
       ? <AddToCalendar activity={activity} lang={lang} now={now} extraAction={button} extraPanel={panel} />
-      : <>
-        {episodes && activity.program?.showSchedule !== false &&
-          <ProgramEpisodes activity={activity} lang={lang} scope="all" showResources={false} />}
-        {button && <div className="mt-3">{button}{panel}</div>}
-      </>}
+      : episodes && activity.program?.showSchedule !== false
+        ? <ProgramEpisodes activity={activity} lang={lang} scope="all" showResources={false} extraAction={button} extraPanel={panel} />
+        : button && <div className="mt-4">{button}{panel}</div>}
   </div>
 }
