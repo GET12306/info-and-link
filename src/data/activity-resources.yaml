@@ -1812,6 +1812,11 @@
       label:
         ja: "キャラクタービジュアル公開"
         en: "Character Art Revealed"
+    - url: "https://x.com/LOGproject_info/status/2137873780689297411"
+      date: "2026-12-29"
+      label:
+        ja: "チケット一般発売スタート"
+        en: "General Ticket Sales Begin"
 - activityId: "2024-01-first-haohao-sports-day"
   kind: "post"
   platform: "x"
